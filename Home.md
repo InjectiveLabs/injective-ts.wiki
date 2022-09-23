@@ -8,10 +8,10 @@ _Access Limitless DeFi Markets with Zero Barriers._
 
 | Topic                                                 | Description                                                  |
 | ----------------------------------------------------- | ------------------------------------------------------------ |
-| [Querying](Querying.md)                             | Querying data from the chain/api                             |
-| [Transactions](Transactions.md)                     | Preparing/Signing/Broadcasting transactions                  |
-| [Wallets](03-wallets)                               | Wallet integrations and usage                                |
-| [Contracts](03-contracts)                           | Contracts execution/querying (TODO)                          |
+| [Querying](01Querying.md)                             | Querying data from the chain/api                             |
+| [Transactions](02Transactions.md)                     | Preparing/Signing/Broadcasting transactions                  |
+| [Wallets](03Wallet.md)                                | Wallet integrations and usage                                |
+| [Contracts](04Contracts.md)                           | Contracts execution/querying (TODO)                          |
 
 ---
 

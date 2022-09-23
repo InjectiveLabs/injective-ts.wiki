@@ -1,12 +1,11 @@
 # Home
-- [Examples](Home.md#examples)	 
-- [Support](Home.md#support)	 
-- [License](Home.md#license)	 
+- [Examples](Home#examples)	 
+- [Support](Home#support)	 
+- [License](Home#license)	 
 
 # Querying
-## [Overview](01-Querying.md)
-### [Chain](01-Querying-Chain.md)
-- [gRPC](01-Querying-Chain.md#using-grpc)
-  - [Bank Module](01-Querying-Chain.md#querying-the-bank-module)
-- [rest](01-Querying-Chain.md#using-reset)
-g
+## [Overview](01Querying)
+### [Chain](01QueryingChain)
+- [gRPC](01QueryingChain#using-grpc)
+  - [Bank Module](01Querying-Chain#querying-the-bank-module)
+- [rest](01QueryingChain#using-reset)
