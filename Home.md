@@ -1,5 +1,3 @@
-# 🌟 Injective's TypeScript Monorepo
-
 [![Total alerts](https://img.shields.io/lgtm/alerts/g/InjectiveLabs/injective-ts.svg?logo=lgtm&logoWidth=18)](https://lgtm.com/projects/g/InjectiveLabs/injective-ts/alerts/) [![Language grade: JavaScript](https://img.shields.io/lgtm/grade/javascript/g/InjectiveLabs/injective-ts.svg?logo=lgtm&logoWidth=18)](https://lgtm.com/projects/g/InjectiveLabs/injective-ts/context:javascript)
 
 _Access Limitless DeFi Markets with Zero Barriers._
@@ -8,7 +6,7 @@ _Access Limitless DeFi Markets with Zero Barriers._
 
 ---
 
-## 📚 Documentation and Examples
+## Documentation and Examples
 
 | Topic                                                 | Description                                                  |
 | ----------------------------------------------------- | ------------------------------------------------------------ |
@@ -19,7 +17,7 @@ _Access Limitless DeFi Markets with Zero Barriers._
 
 ---
 
-## ⛑ Support
+## Support
 
 Reach out to us at one of the following places!
 

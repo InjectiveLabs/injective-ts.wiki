@@ -1,4 +1,4 @@
-# 🌟 Querying 
+# Querying 
 
 There are 2 data sources that can be accessed through the `sdk-ts`:
 
