@@ -7,5 +7,6 @@
 ## [Overview](01Querying)
 ### [Chain](01QueryingChain)
 - [gRPC](01QueryingChain#using-grpc)
-  - [Bank Module](01Querying-Chain#querying-the-bank-module)
-- [rest](01QueryingChain#using-reset)
+  - [Bank Module](01QueryingChain#querying-the-bank-module)
+- [rest](01QueryingChain#using-http-rest)
+g
