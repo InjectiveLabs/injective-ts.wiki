@@ -33,8 +33,3 @@ Reach out to us at one of the following places!
 ## 🔓 License
 
 This software is licensed under the MIT license. See [LICENSE](./LICENSE) for full disclosure.
-
-<p>&nbsp;</p>
-<div align="center">
-  <sub><em>Powering the future of decentralized finance.</em></sub>
-</div>
