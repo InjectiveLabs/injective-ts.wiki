@@ -9,4 +9,4 @@
 - [gRPC](01QueryingChain#using-grpc)
   - [Bank Module](01QueryingChain#querying-the-bank-module)
 - [rest](01QueryingChain#using-http-rest)
-g
+gi
