@@ -1,8 +1,12 @@
-# Querying the Bank Module using gRPC
+# Querying the Chain 
+
+## Using gRPC
+
+### Querying the Bank Module
 
 Example code snippets to query the bank module on the chain using the gRPC protocol.
 
-## Fetching accounts balances
+- Fetching accounts balances
 
 ```ts
 import { ChainGrpcBankApi } from '@injectivelabs/sdk-ts'
@@ -16,3 +20,6 @@ const balances = await chainGrpcBankApi.fetchBalances(injectiveAddress)
 
 console.log(balances)
 ```
+
+
+## Using HTTP REST
