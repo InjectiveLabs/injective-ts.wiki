@@ -13,3 +13,14 @@ For each of the data sources there are two ways that they can be queried:
 We also have a GraphQL consumer of the Peggy subgraph on Ethereum (used only for tracking deposits and withdrawals on Ethereum).
 
 For the 2 main data sources, there are abstraction classes that developers can use to access specific modules of the Injective Chain **or** specific modules within the Exchange API. The responses of these requests are always mapped into normal JavaScript objects (regardless of the data source type) and served to the end user.
+
+---
+
+## Examples
+
+| Topic                                                 | Description                                                  |
+| ----------------------------------------------------- | ------------------------------------------------------------ |
+| [Querying the Chain](01QueryingChain.md)              | Querying data from the chain                                 |
+| [Querying the Indexer API](01QueryingAPI.md)          | Querying data from the Indexer API                           |
+
+---

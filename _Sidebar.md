@@ -7,4 +7,4 @@
 ## [Chain](01QueryingChain)
 ### [Using gRPC](01QueryingChain#using-grpc)
   - [Bank Module](01QueryingChain#querying-the-bank-module)
-### [Usingrest](01QueryingChain#using-http-rest)
+### [Using REST](01QueryingChain#using-http-rest)
