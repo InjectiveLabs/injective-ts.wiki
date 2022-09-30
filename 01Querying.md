@@ -1,5 +1,3 @@
-# Querying 
-
 There are 2 data sources that can be accessed through the `sdk-ts`:
 
 - The Injective chain itself through a sentry node,
@@ -16,7 +14,7 @@ For the 2 main data sources, there are abstraction classes that developers can u
 
 ---
 
-## Examples
+## Topics
 
 | Topic                                                 | Description                                                  |
 | ----------------------------------------------------- | ------------------------------------------------------------ |

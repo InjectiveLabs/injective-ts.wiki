@@ -4,7 +4,7 @@ _Access Limitless DeFi Markets with Zero Barriers._
 
 ---
 
-## Examples
+## Topics
 
 | Topic                                               | Description                                                  |
 | --------------------------------------------------- | ------------------------------------------------------------ |

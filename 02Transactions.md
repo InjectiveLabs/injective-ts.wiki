@@ -1,5 +1,3 @@
-# Transactions
-
 *Pre-requisite reading:* [Cosmos SDK Transactions](https://docs.cosmos.network/master/core/transactions.html)
 
 State changes on Injective can be done through transactions. Users create transactions, sign them and broadcast them to Injective. 
