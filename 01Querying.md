@@ -20,7 +20,7 @@ For the 2 main data sources, there are abstraction classes that developers can u
 
 | Topic                                                 | Description                                                  |
 | ----------------------------------------------------- | ------------------------------------------------------------ |
-| [Querying the Chain](01QueryingChain.md)              | Querying data from the chain                                 |
-| [Querying the Indexer API](01QueryingAPI.md)          | Querying data from the Indexer API                           |
-
+| [Querying the Chain](01QueryingChain)                 | Querying data from the chain                                 |
+| [Querying the Indexer API](01QueryingAPI)             | Querying data from the Indexer API                           |
+| [Steaming from the Indexer API](01StreamingAPI)       | Streaming data from the Indexer API                           |
 ---

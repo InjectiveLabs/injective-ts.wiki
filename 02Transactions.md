@@ -1,6 +1,6 @@
 # Transactions
 
-*Pre-requisite reading: * [Cosmos SDK Transactions](https://docs.cosmos.network/master/core/transactions.html)
+*Pre-requisite reading:* [Cosmos SDK Transactions](https://docs.cosmos.network/master/core/transactions.html)
 
 State changes on Injective can be done through transactions. Users create transactions, sign them and broadcast them to Injective. 
 
@@ -25,3 +25,14 @@ Besides Message(s), every transaction has context. These details include `fees`,
 ## Transaction Flow
 
 Every transaction we want to broadcast to Injective has the same flow. The flow consists of three steps: preparing, signing and broadcasting the transaction. 
+
+---
+
+## Examples
+
+| Topic                                                 | Description                                                  |
+| ----------------------------------------------------- | ------------------------------------------------------------ |
+| [Using the Ethereum approach](02TransactionsEthereum) | Prepare/Sign EIP712 typed data then broadcast                |
+| [Using the Cosmos approach](02TransactionsCosmos)     | Prepare/Sign/Broadcast Cosmos transactions                   |
+
+---

@@ -6,12 +6,12 @@ _Access Limitless DeFi Markets with Zero Barriers._
 
 ## Examples
 
-| Topic                                                 | Description                                                  |
-| ----------------------------------------------------- | ------------------------------------------------------------ |
-| [Querying](01Querying)                             | Querying data from the chain/api                             |
-| [Transactions](02Transactions)                     | Preparing/Signing/Broadcasting transactions                  |
-| [Wallets](03Wallet)                                | Wallet integrations and usage                                |
-| [Contracts](04Contracts)                           | Contracts execution/querying (TODO)                          |
+| Topic                                               | Description                                                  |
+| --------------------------------------------------- | ------------------------------------------------------------ |
+| [Querying](01Querying)                              | Querying data from the chain/api                             |
+| [Transactions](02Transactions)                      | Preparing/Signing/Broadcasting transactions                  |
+| [Wallets](03Wallet)                                 | Wallet integrations and usage                                |
+| [Contracts](04Contracts)                            | Contracts execution/querying (TODO)                          |
 
 ---
 
