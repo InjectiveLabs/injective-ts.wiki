@@ -31,7 +31,7 @@
   
 ### Bridge
 - [Overview](05Bridge)
-- [Ethereum](05BridgeEthereum)
-  - [From Ethereum](05BridgeEthereum#fromEthereumToInjective)
-  - [To Ethereum](05BridgeEthereum#fromInjectiveToEthereum) 
-- [IBC](05BridgeIBC)
+- [Injective <> Ethereum](05BridgeEthereum)
+  - [To Injective](05BridgeEthereum#from-ethereum-to-injective)
+  - [From Ethereum](05BridgeEthereum#from-injective-to-ethereum) 
+- [Injective <> IBC](05BridgeIBC)
