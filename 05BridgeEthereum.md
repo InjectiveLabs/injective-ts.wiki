@@ -56,13 +56,15 @@ Here is an example implementation that prepares the transaction, uses a privateK
 
 ```ts
 import { getNetworkInfo, Network } from "@injectivelabs/networks";
-import { ChainRestAuthApi } from "@injectivelabs/sdk-ts";
-import { PrivateKey } from "@injectivelabs/sdk-ts";
-import { MsgSendToEth, DEFAULT_STD_FEE } from "@injectivelabs/sdk-ts";
-import { createTransaction } from "@injectivelabs/tx-ts";
-import { TxRestClient, TxClient } from "@injectivelabs/tx-ts/dist/client";
+import { 
+  TxClient,
+  PrivateKey, 
+  TxRestClient, 
+  MsgSendToEth, 
+  DEFAULT_STD_FEE, 
+  ChainRestAuthApi, 
+  createTransaction } from "@injectivelabs/sdk-ts";
 import { BigNumberInBase } from "@injectivelabs/utils";
-import { TxError } from "@injectivelabs/tx-ts/dist/types/tx-rest-client";
 
 /** MsgSendToEth Example */
 (async () => {
@@ -132,7 +134,7 @@ import { TxError } from "@injectivelabs/tx-ts/dist/types/tx-rest-client";
   /** Broadcast transaction */
   const txResponse = await txService.broadcast(txRaw);
 
-  if ((txResponse as TxError).code !== 0) {
+  if (txResponse.code !== 0) {
     console.log(`Transaction failed: ${txResponse.rawLog}`);
   } else {
     console.log(
