@@ -18,9 +18,6 @@ const indexerGrpcAccountStream = new IndexerGrpcAccountStream(endpoints.sentryGr
 const [subaccountId] = await indexerGrpcAccountApi.fetchSubaccountsList(
   injectiveAddress
 );
-const balances = await indexerGrpcAccountApi.fetchSubaccountBalancesList(
-  subaccount
-);
 
 await indexerGrpcAccountStream.streamSubaccountBalance({
   subaccountId,

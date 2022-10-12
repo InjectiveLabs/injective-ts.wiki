@@ -10,8 +10,9 @@ _Access Limitless DeFi Markets with Zero Barriers._
 | --------------------------------------------------- | ------------------------------------------------------------ |
 | [Querying](01Querying)                              | Querying data from the chain/api                             |
 | [Transactions](02Transactions)                      | Preparing/Signing/Broadcasting transactions                  |
-| [Wallets](03Wallet)                                 | Wallet integrations and usage                                |
+| [Wallets](03Wallet)                                 | Wallet integrations and usage (TODO)                         |
 | [Contracts](04Contracts)                            | Contracts execution/querying (TODO)                          |
+| [Bridge](05Bridge)                                  | Bridges to/from Injective                                    |
 
 ---
 
