@@ -28,7 +28,10 @@
   - [Using the Web3Gateway](02TransactionsWeb3Gateway) 
   - [Ledger Support](02TransactionsLedgerSupport)
 - [Cosmos](02TransactionsCosmos)
-  
+- [Web3Gateway](02TransactionsWeb3Gateway)
+  - [Fee Delegation](02TransactionsWeb3Gateway#fee-delegation)
+  - [API](02TransactionsWeb3Gateway#web3gateway-api)
+
 ### Bridge
 - [Overview](05Bridge)
 - [Injective <> Ethereum](05BridgeEthereum)

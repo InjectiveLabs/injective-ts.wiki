@@ -1,4 +1,4 @@
-*Pre-requisite reading:* [Cosmos SDK Transactions](https://docs.cosmos.network/master/core/transactions.html)
+*Pre-requisite reading:* [Cosmos SDK Transactions](https://docs.cosmos.network/main/core/transactions.html)
 
 State changes on Injective can be done through transactions. Users create transactions, sign them and broadcast them to Injective. 
 
@@ -8,12 +8,16 @@ When broadcasted and only after every validation is successfully passed (these v
 
 Messages are the instructions included in transactions to specify the state change the user want to do. Every transaction has to have at least one message. Messages are module-specific objects that trigger state transitions within the scope of the module they belong to. We can pack multiple messages within the same transaction. 
 
-There is an abstraction class (MsgBase) that we export from the `@injectivelabs/sdk-ts` and every message extends the `MsgBase` interface, which has couple of mapping functionalities:
+There is an abstraction class (*MsgBase*) that we export from the `@injectivelabs/sdk-ts` and every message extends the `MsgBase` interface, which has couple of mapping functionalities:
+
 - `toData` -> Converts the Message to a simple Object representation,
 - `toProto` -> Returns a proto representation of the Message,
-- `toDirectSign` -> Converts the Message to a proto representation (ready to be used in the normal Cosmos way of handling transactions),
-- `toAmino` -> Converts the Message to a amino representation + type (usually used to covert the message to EIP712 typed data to be signable in Ethereum native wallets),
-- `toWeb3` -> same as toAmino, the only difference being the type path
+- `toDirectSign` -> Converts the Message to a proto representation,
+- `toAmino` -> Converts the Message to a amino representation + type,
+- `toWeb3` -> alternative for `toAmino`, with the difference of the Message path type,
+- `toEip712Types` -> Generates the EIP712 types for the Message,
+- `toEip712` -> Generates the Message EIP712 value 
+- `toJSON` -> Converts the message to a JSON representation,
 
 ## Transaction Context
 
@@ -32,5 +36,5 @@ Every transaction we want to broadcast to Injective has the same flow. The flow 
 | ----------------------------------------------------- | ------------------------------------------------------------ |
 | [Using the Ethereum approach](02TransactionsEthereum) | Prepare/Sign EIP712 typed data then broadcast                |
 | [Using the Cosmos approach](02TransactionsCosmos)     | Prepare/Sign/Broadcast Cosmos transactions                   |
-
+| [Web3Gateway Microservice](02TransactionsWeb3Gateway) | A microservice for supporting fee Delegation                 |
 ---
