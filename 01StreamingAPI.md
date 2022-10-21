@@ -7,7 +7,7 @@ Example code snippets to stream the accounts module on the chain using the gRPC 
 - Streaming accounts balances
   
 ```ts
-import { IndexerGrpcAccountApi, IndexerGrpcAccountStream } from '@injectivelabs/sdk-ts'
+import { IndexerGrpcAccountApi, IndexerGrpcAccountStream } from "@injectivelabs/sdk-ts"
 import { getEndpointsForNetwork, Network } from "@injectivelabs/networks";
 
 const endpoints = getEndpointsForNetwork(Network.TestnetK8s);

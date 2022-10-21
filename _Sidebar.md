@@ -13,6 +13,7 @@
    - [Using gRPC](01QueryingAPI#using-grpc)
      - [Accounts Module](01QueryingAPI#querying-the-accounts-module)
      - [Explorer Module](01QueryingAPI#querying-the-explorer-module)
+     - [Spot Module](01QueryingAPI#querying-the-spot-module)
    - [Using REST](01QueryingAPI#using-http-rest)
      - [Accounts Module](01QueryingAPI#querying-the-accounts-module-1)
      - [Explorer Module](01QueryingAPI#query-the-explorer-module-1)
