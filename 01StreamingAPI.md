@@ -12,8 +12,8 @@ import { getEndpointsForNetwork, Network } from "@injectivelabs/networks";
 
 const endpoints = getEndpointsForNetwork(Network.TestnetK8s);
 const injectiveAddress = 'inj14au322k9munkmx5wrchz9q30juf5wjgz2cfqku'
-const indexerGrpcAccountApi = new IndexerGrpcAccountApi(endpoints.sentryGrpcApi)
-const indexerGrpcAccountStream = new IndexerGrpcAccountStream(endpoints.sentryGrpcApi)
+const indexerGrpcAccountApi = new IndexerGrpcAccountApi(endpoints.indexerApi)
+const indexerGrpcAccountStream = new IndexerGrpcAccountStream(endpoints.indexerApi)
 
 const [subaccountId] = await indexerGrpcAccountApi.fetchSubaccountsList(
   injectiveAddress
