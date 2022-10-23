@@ -8,11 +8,14 @@ _Access Limitless DeFi Markets with Zero Barriers._
 
 | Topic                                               | Description                                                  |
 | --------------------------------------------------- | ------------------------------------------------------------ |
+| [Technical Concepts](00TechnicalConcepts)           | Understanding Technical Concepts related to Injective        |
 | [Querying](01Querying)                              | Querying data from the chain/api                             |
 | [Transactions](02Transactions)                      | Preparing/Signing/Broadcasting transactions                  |
 | [Wallets](03Wallet)                                 | Wallet integrations and usage (TODO)                         |
 | [Contracts](04Contracts)                            | Contracts execution/querying (TODO)                          |
 | [Bridge](05Bridge)                                  | Bridges to/from Injective                                    |
+| [Networks](06Networks)                              | Different Networks/environments on Injective                 |
+| [Building a DEX](07BuildingADex)                    | Example series in building a dex on Injective                |
 
 ---
 

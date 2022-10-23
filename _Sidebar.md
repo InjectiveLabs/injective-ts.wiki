@@ -2,6 +2,9 @@
 - [Topics](Home#topics)	 
 - [Support](Home#support)	 
 - [License](Home#license)	 
+  
+### Technical Concepts
+- 
 
 ### Querying
 - [Overview](01Querying)
@@ -39,3 +42,11 @@
   - [To Injective](05BridgeEthereum#from-ethereum-to-injective)
   - [From Ethereum](05BridgeEthereum#from-injective-to-ethereum) 
 - [Injective <> IBC](05BridgeIBC)
+
+### Networks
+- [Overview](06Networks)
+- 
+### Building a DEX
+- [Overview](07BuildingADex)
+- [Setup](07BuildingADex#setup)
+- [Wallet Connection](07BuildingADex#connect-to-the-users-wallet)
