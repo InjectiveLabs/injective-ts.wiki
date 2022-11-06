@@ -1,3 +1,0 @@
-## Sentry 
-
-## Indexer API

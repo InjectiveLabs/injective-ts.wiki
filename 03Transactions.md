@@ -34,7 +34,7 @@ Every transaction we want to broadcast to Injective has the same flow. The flow 
 
 | Topic                                                 | Description                                                  |
 | ----------------------------------------------------- | ------------------------------------------------------------ |
-| [Using the Ethereum approach](02TransactionsEthereum) | Prepare/Sign EIP712 typed data then broadcast                |
-| [Using the Cosmos approach](02TransactionsCosmos)     | Prepare/Sign/Broadcast Cosmos transactions                   |
-| [Web3Gateway Microservice](02TransactionsWeb3Gateway) | A microservice for supporting fee Delegation                 |
+| [Using the Ethereum approach](03TransactionsEthereum) | Prepare/Sign EIP712 typed data then broadcast                |
+| [Using the Cosmos approach](03TransactionsCosmos)     | Prepare/Sign/Broadcast Cosmos transactions                   |
+| [Web3Gateway Microservice](03TransactionsWeb3Gateway) | A microservice for supporting fee Delegation                 |
 ---

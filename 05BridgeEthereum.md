@@ -46,7 +46,7 @@ const contract = new PeggyContract({
 
 Now that you have the ERC20 version of INJ transferred over to Injective, the native `inj` denom on the Injective Chain is minted and it is the canonical version of the INJ token. To withdraw `inj` from Injective to Ethereum we have to prepare, sign and then broadcast a native Cosmos transaction on the Injective Chain. 
 
-If you are not familiar with how Transactions (and Messages) work on Cosmos you can find more information [here](02Transactions.md). The Message we need to pack into a transaction to instruct Injective to withdraw funds from Injective to Ethereum is `MsgSendToEth`. 
+If you are not familiar with how Transactions (and Messages) work on Cosmos you can find more information [here](03Transactions.md). The Message we need to pack into a transaction to instruct Injective to withdraw funds from Injective to Ethereum is `MsgSendToEth`. 
 
 When `MsgSendToEth` is called on the chain, some of the validators will pick up the transaction, batch multiple `MsgSendToEth` requests into one and: burn the assets being withdrawn on Injective, unlock these funds on the Peggy Smart Contract on Ethereum and send them to the respective address. 
 

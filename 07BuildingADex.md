@@ -11,7 +11,7 @@ The series will include:
 
 ## Setup
 
-To get started, we need to setup the API clients and the environment. To build our DEX we are going to [query](01Querying) data from both the Injective Chain and the Indexer API. In this example, we are going to use the existing **testnet** [environment](06Networks). 
+To get started, we need to setup the API clients and the environment. To build our DEX we are going to [query](02Querying) data from both the Injective Chain and the Indexer API. In this example, we are going to use the existing **testnet** [environment](06Networks). 
 
 To establish connection, we can use the following code snippet: 
 

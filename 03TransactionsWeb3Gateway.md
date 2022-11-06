@@ -1,6 +1,6 @@
 *Pre-requisite reading #1:* [Transaction Lifecycle](https://docs.cosmos.network/main/basics/tx-lifecycle)
 
-*Pre-requisite reading #2:* [Transactions on Injective](02Transactions)
+*Pre-requisite reading #2:* [Transactions on Injective](03Transactions)
 
 The Web3Gateway microservice exposes an API to the end user with the main purpose of providing fee delegation for transactions that happen on Injective. This allows users to enjoy a gasless environment while interacting with Injective as the gas is being paid by the runner of the Web3Gateway service. 
 
@@ -27,7 +27,7 @@ This microservice exposes an API containing two core methods:
 
 ### PrepareTx
 
-The `PrepareTx` method accepts a [Message(s)](02Transactions#messages) including context for the transaction the user wants to execute (`chainId`, `signerAddress`, `timeoutHeight`, etc), and returns an EIP712 typed data of the particular message which includes the `feePayer` and its signature within the EIP712 typed data. We can use this EIP712 typed data to sign it using any Ethereum native wallet and get the signature for the user that wants to interact with Injective. 
+The `PrepareTx` method accepts a [Message(s)](03Transactions#messages) including context for the transaction the user wants to execute (`chainId`, `signerAddress`, `timeoutHeight`, etc), and returns an EIP712 typed data of the particular message which includes the `feePayer` and its signature within the EIP712 typed data. We can use this EIP712 typed data to sign it using any Ethereum native wallet and get the signature for the user that wants to interact with Injective. 
 
 The EIP712 typed data is generated from the proto definition of the Message we pass to the `PrepareTx` method. 
 
