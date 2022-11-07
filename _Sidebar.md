@@ -47,7 +47,12 @@
 ### Networks
 - [Overview](06Networks)
 
+### Core Modules
+- [Overview](07CoreModules)
+- [Bank](08CoreModulesBank)
+- [Exchange](08CoreModulesExchange)
+
 ### Building a DEX
-- [Overview](07BuildingADex)
-- [Setup](07BuildingADex#setup)
-- [Wallet Connection](07BuildingADex#connect-to-the-users-wallet)
+- [Overview](08BuildingADex)
+- [Setup](08BuildingADex#setup)
+- [Wallet Connection](08BuildingADex#connect-to-the-users-wallet)

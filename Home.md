@@ -19,8 +19,8 @@ _Access Limitless DeFi Markets with Zero Barriers._
 | [Contracts](04Contracts)                            | Contracts execution/querying (TODO)                          |
 | [Bridge](05Bridge)                                  | Bridges to/from Injective                                    |
 | [Networks](06Networks)                              | Different Networks/environments on Injective                 |
-| [Building a DEX](07BuildingADex)                    | Example series in building a dex on Injective                |
-
+| [Core Modules](07CoreModules)                       | Injective Chain Modules and transaction examples             |
+| [Building a DEX](08BuildingADex)                    | Example series in building a dex on Injective                |
 ---
 
 ## Packages Overview
