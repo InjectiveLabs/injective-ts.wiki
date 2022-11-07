@@ -37,6 +37,14 @@
   - [Fee Delegation](03TransactionsWeb3Gateway#fee-delegation)
   - [API](03TransactionsWeb3Gateway#web3gateway-api)
 
+### Core Modules
+- [Overview](07CoreModules)
+- [Bank](08CoreModulesBank)
+- [Exchange](08CoreModulesExchange)
+- 
+### Contracts
+- [Overview](04Contracts)
+
 ### Bridge
 - [Overview](05Bridge)
 - [Injective <> Ethereum](05BridgeEthereum)
@@ -46,11 +54,6 @@
 
 ### Networks
 - [Overview](06Networks)
-
-### Core Modules
-- [Overview](07CoreModules)
-- [Bank](08CoreModulesBank)
-- [Exchange](08CoreModulesExchange)
 
 ### Building a DEX
 - [Overview](08BuildingADex)

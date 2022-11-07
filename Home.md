@@ -16,10 +16,10 @@ _Access Limitless DeFi Markets with Zero Barriers._
 | [Wallets](01Wallet)                                 | Wallet integrations and usage                                |
 | [Querying](02Querying)                              | Querying data from the chain/api                             |
 | [Transactions](03Transactions)                      | Preparing/Signing/Broadcasting transactions                  |
+| [Core Modules](07CoreModules)                       | Injective Chain Modules and transaction examples             |
 | [Contracts](04Contracts)                            | Contracts execution/querying (TODO)                          |
 | [Bridge](05Bridge)                                  | Bridges to/from Injective                                    |
 | [Networks](06Networks)                              | Different Networks/environments on Injective                 |
-| [Core Modules](07CoreModules)                       | Injective Chain Modules and transaction examples             |
 | [Building a DEX](08BuildingADex)                    | Example series in building a dex on Injective                |
 ---
 
