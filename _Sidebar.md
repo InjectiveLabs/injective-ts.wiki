@@ -41,7 +41,7 @@
 - [Overview](07CoreModules)
 - [Bank](08CoreModulesBank)
 - [Exchange](08CoreModulesExchange)
-- 
+  
 ### Contracts
 - [Overview](04Contracts)
 
