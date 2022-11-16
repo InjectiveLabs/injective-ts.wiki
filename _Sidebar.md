@@ -29,7 +29,7 @@
 - [Overview](03Transactions)
 - [Messages](03Transactions#messages)
 - [Ethereum](03TransactionsEthereum)
-  - [Using EIP712 TypedData](03TransactionsEthereumEip712)
+  - [Using EIP712 TypedData](03TransactionsEthereum)
   - [Using Ledger](03TransactionsEthereumLedger)
 - [Cosmos](03TransactionsCosmos)
 - [Web3Gateway](03TransactionsWeb3Gateway)
