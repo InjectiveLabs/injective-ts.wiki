@@ -101,7 +101,6 @@ import { BigNumberInBase } from "@injectivelabs/utils";
   /** Prepare the Transaction **/
   const { signBytes, txRaw } = createTransaction({
     message: msg.toDirectSign(),
-    memo: "",
     fee: DEFAULT_STD_FEE,
     pubKey: publicKey,
     sequence: parseInt(accountDetails.account.base_account.sequence, 10),

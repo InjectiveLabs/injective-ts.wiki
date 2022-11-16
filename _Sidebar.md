@@ -25,13 +25,13 @@
    - [Using gRPC](01StreamingAPI#using-grpc)
      - [Accounts Module](01StreamingAPI#streaming-from-accounts-module)
 
-### Transactions
+### Make Transactions
 - [Overview](03Transactions)
 - [Messages](03Transactions#messages)
 - [Ethereum](03TransactionsEthereum)
   - [Using EIP712 TypedData](03TransactionsEthereumEip712)
   - [Using the Web3Gateway](03TransactionsWeb3Gateway) 
-  - [Ledger Support](03TransactionsLedgerSupport)
+  - [Using Ledger](03TransactionsLedgerSupport)
 - [Cosmos](03TransactionsCosmos)
 - [Web3Gateway](03TransactionsWeb3Gateway)
   - [Fee Delegation](03TransactionsWeb3Gateway#fee-delegation)
