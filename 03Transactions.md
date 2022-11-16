@@ -30,7 +30,7 @@ Every transaction we want to broadcast to Injective has the same flow. The flow 
 
 ---
 
-## Examples
+## Topics
 
 | Topic                                                 | Description                                                  |
 | ----------------------------------------------------- | ------------------------------------------------------------ |
@@ -38,3 +38,7 @@ Every transaction we want to broadcast to Injective has the same flow. The flow 
 | [Using the Cosmos approach](03TransactionsCosmos)     | Prepare/Sign/Broadcast Cosmos transactions                   |
 | [Web3Gateway Microservice](03TransactionsWeb3Gateway) | A microservice for supporting fee Delegation                 |
 ---
+
+---
+
+**The messages that are available (and examples) can be found in [Core Modules](07CoreModules) section of the Wiki.**
