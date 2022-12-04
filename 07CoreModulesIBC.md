@@ -9,50 +9,88 @@ In this example, we will transfer ATOM from Injective to CosmosHub
 
 ```ts
 import {
-  makeTimeoutTimestampInNs,
-  MsgTransfer,
+  ChainGrpcBankApi,
   ChainRestTendermintApi,
+  makeTimeoutTimestampInNs,
+  MsgBroadcasterLocal,
+  MsgTransfer,
 } from "@injectivelabs/sdk-ts";
-import { createTransactionAndCosmosSignDocForAddressAndMsg } from "@injectivelabs/sdk-ts/dist/core/transaction";
 import {
   cosmosNativeDenomsFromChainId,
-  getGasPriceForChainId,
+  TokenService,
+  UiBankTransformer,
 } from "@injectivelabs/sdk-ui-ts";
-import {
-  getEndpointsFromChainId,
-  MsgBroadcaster,
-} from "@injectivelabs/wallet-ts";
+import { getEndpointsFromChainId } from "@injectivelabs/wallet-ts";
 import { BigNumberInBase } from "@injectivelabs/utils";
-import { CosmosChainId } from "@injectivelabs/ts-types";
+import { ChainId, CosmosChainId } from "@injectivelabs/ts-types";
 import { getEndpointsForNetwork, Network } from "@injectivelabs/networks";
+import { IbcToken, Token } from "@injectivelabs/token-metadata";
+
+const tokenService = new TokenService({
+  chainId: ChainId.Mainnet,
+  network: Network.Mainnet,
+});
 
 const destinationChainId = CosmosChainId["Cosmoshub"];
 const injectiveChainId = CosmosChainId["Injective"];
 
-const denom = cosmosNativeDenomsFromChainId[destinationChainId];
+const endpointsForNetwork = getEndpointsForNetwork(Network.Mainnet);
+const bankService = new ChainGrpcBankApi(endpointsForNetwork.sentryGrpcApi);
+
+// fetch ibc assets in bank module and format to token
+const { supply } = await bankService.fetchTotalSupply();
+const uiSupply = UiBankTransformer.supplyToUiSupply(supply);
+const ibcSupplyWithToken = (await tokenService.getIbcSupplyWithToken(
+  uiSupply.ibcBankSupply
+)) as IbcToken[];
+
+/* get metadata for canonical denoms available for transfer between chains */
+const cosmosHubBaseDenom = "uatom";
+const tokenMeta = cosmosNativeDenomsFromChainId[destinationChainId];
+const atomToken = (
+  Array.isArray(tokenMeta)
+    ? tokenMeta.find((token) => token.denom === cosmosHubBaseDenom)
+    : tokenMeta
+) as Token;
+
+/* find the ibd denom hash for the canonical denom */
+const injectiveToCosmosHubChannelId = "channel-1";
+const atomDenomFromSupply = ibcSupplyWithToken.find(
+  ({ channelId, baseDenom }) =>
+    channelId === injectiveToCosmosHubChannelId && baseDenom === atomToken.denom
+) as IbcToken;
+const canonicalDenomHash = atomDenomFromSupply.denom;
+
+/* format amount for transfer */
 const amount = {
-  denom,
-  amount: new BigNumberInBase(1).toWei(),
+  denom: canonicalDenomHash,
+  amount: new BigNumberInBase(0.001)
+    .toWei(atomDenomFromSupply.decimals)
+    .toString(),
 };
-const injectiveAddress = "inj1...";
-const destinationAddress = "cosmo...";
+
+const injectiveAddress = "inj...";
+const destinationAddress = "cosmos...";
 const port = "transfer";
-const channelId = "channel-1";
 const timeoutTimestamp = makeTimeoutTimestampInNs();
 
 /* get the latestBlock from the origin chain */
-const endpoints = getEndpointsFromChainId(injectiveChainId);
-const tendermintRestApi = new ChainRestTendermintApi(endpoints.rest);
+const endpointsForChainId = getEndpointsFromChainId(injectiveChainId);
+const tendermintRestApi = new ChainRestTendermintApi(endpointsForChainId.rest);
 
 /* Block details from the origin chain */
 const latestBlock = await tendermintRestApi.fetchLatestBlock();
+const latestHeight = latestBlock.header.height;
+const timeoutHeight = new BigNumberInBase(latestHeight).plus(
+  30 // default block timeout height
+);
 
 /* create message in proto format */
 const msg = MsgTransfer.fromJSON({
   port,
   sender: injectiveAddress,
   receiver: destinationAddress,
-  channelId,
+  channelId: injectiveToCosmosHubChannelId,
   timeout: timeoutTimestamp,
   height: {
     revisionHeight: timeoutHeight.toNumber(),
@@ -63,84 +101,14 @@ const msg = MsgTransfer.fromJSON({
 
 const privateKey = "0x...";
 
-// todo: determine if can use MsgBroadcasterLocal for cosmos transfers. seems like you would need to be connected to a wallet and use wallet strategy
+/* broadcast transaction */
 const txHash = await new MsgBroadcasterLocal({
   privateKey,
-  chainId: injectiveChainId,
-  endpoints: getEndpointsForNetwork(Network.Mainnet),
+  chainId: ChainId.Mainnet,
+  endpoints: endpointsForNetwork,
 }).broadcast({
   msgs: msg,
   injectiveAddress,
-});
-
-console.log(txHash);
-```
-
-In this example, we will transfer ATOM from CosmosHub to Injective
-
-```ts
-import {
-  makeTimeoutTimestampInNs,
-  MsgTransfer,
-  ChainRestTendermintApi,
-} from "@injectivelabs/sdk-ts";
-import { createTransactionAndCosmosSignDocForAddressAndMsg } from "@injectivelabs/sdk-ts/dist/core/transaction";
-import {
-  cosmosNativeDenomsFromChainId,
-  getGasPriceForChainId,
-} from "@injectivelabs/sdk-ui-ts";
-import {
-  getEndpointsFromChainId,
-  MsgBroadcaster,
-} from "@injectivelabs/wallet-ts";
-import { BigNumberInBase } from "@injectivelabs/utils";
-import { CosmosChainId } from "@injectivelabs/ts-types";
-import { getEndpointsForNetwork, Network } from "@injectivelabs/networks";
-
-const destinationChainId = CosmosChainId["Injective"];
-const cosmosHubChainId = CosmosChainId["CosmosHub"];
-const denom = cosmosNativeDenomsFromChainId[destinationChainId];
-const amount = {
-  denom,
-  amount: new BigNumberInBase(1).toWei(),
-};
-const destinationAddress = "inj...";
-const originAddress = "cosmo...";\
-const port = "transfer";
-const channelId = "channel-220";
-const timeoutTimestamp = makeTimeoutTimestampInNs();
-const endpoints = getEndpointsFromChainId(cosmosHubChainId);
-
-// todo: determine if there is difference between rest and grpc tendermintApis responses
-const tendermintRestApi = new ChainRestTendermintApi(endpoints.rest);
-
-/* Block details from the origin chain */
-const latestBlock = await tendermintRestApi.fetchLatestBlock();
-
-/* create message in proto format */
-const msg = MsgTransfer.fromJSON({
-  port,
-  sender: cosmosHubAddress,
-  receiver: destinationAddress,
-  channelId,
-  timeout: timeoutTimestamp,
-  height: {
-    revisionHeight: timeoutHeight.toNumber(),
-    revisionNumber: parseInt(latestBlock.header.version.block, 10),
-  },
-  amount,
-});
-
-const privateKey = "0x...";
-
-// todo: determine if MsgBroadcasterLocal works for IBC transfers, since seems like you would need to be connected to a wallet and use walletStrategy
-const txHash = await new MsgBroadcasterLocal({
-  privateKey,
-  chainId: injectiveChainId,
-  endpoints: getEndpointsForNetwork(Network.Mainnet), // todo: determine if this should be endpoints for CosmosHubAddress. if so, find how to get them
-}).broadcast({
-  msgs: msg,
-  injectiveAddress, // todo: determine if this should be injectiveAddress or cosmosHubAddress
 });
 
 console.log(txHash);
