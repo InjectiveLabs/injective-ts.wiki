@@ -1,5 +1,19 @@
 Injective defines its own custom Account type that uses Ethereum's ECDSA secp256k1 curve for keys. This satisfies the [EIP84](https://github.com/ethereum/EIPs/issues/84) for full [BIP44](https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki) paths. The root HD path for Injective-based accounts is `m/44'/60'/0'/0.`
 
+## Address conversion
+
+You can easily convert between an Injective address and Ethereum address by using our utility functions in the `@injectivelabs/sdk-ts` package:
+
+```ts
+import { getInjectiveAddress, getEthereumAddress } from '@injectivelabs/sdk-ts'
+
+const injectiveAddress = 'inj1...'
+const ethereumAddress = '0x..'
+
+console.log('Injective address from Ethereum address => ', getInjectiveAddress(ethereumAddress))
+console.log('Ethereum address from Injective address => ', getEthereumAddress(ethereumAddress))
+```
+
 ## Deriving wallets 
 
 **Using Injective utility classes**
