@@ -13,10 +13,9 @@ import {
   ChainRestTendermintApi,
   BaseAccount,
   DEFAULT_STD_FEE,
-  DEFAULT_TIMEOUT_HEIGHT,
   getEip712TypedData,
 } from '@injectivelabs/sdk-ts'
-import { DEFAULT_STD_FEE } from '@injectivelabs/utils'
+import { DEFAULT_STD_FEE, DEFAULT_BLOCK_TIMEOUT_HEIGHT } from '@injectivelabs/utils'
 import { ChainId } from '@injectivelabs/ts-types'
 import { Network, getEndpointsForNetwork } from '@injectivelabs/networks'
 
@@ -45,7 +44,7 @@ const chainRestTendermintApi = new ChainRestTendermintApi(
 const latestBlock = await chainRestTendermintApi.fetchLatestBlock()
 const latestHeight = latestBlock.header.height
 const timeoutHeight = new BigNumberInBase(latestHeight).plus(
-  DEFAULT_TIMEOUT_HEIGHT,
+  DEFAULT_BLOCK_TIMEOUT_HEIGHT,
 )
 
 /** Preparing the transaction */
@@ -144,10 +143,9 @@ import {
   ChainRestTendermintApi,
   BaseAccount,
   DEFAULT_STD_FEE,
-  DEFAULT_TIMEOUT_HEIGHT,
   getEip712TypedData,
 } from '@injectivelabs/sdk-ts'
-import { DEFAULT_STD_FEE } from '@injectivelabs/utils'
+import { DEFAULT_STD_FEE, DEFAULT_BLOCK_TIMEOUT_HEIGHT } from '@injectivelabs/utils'
 import { ChainId } from '@injectivelabs/ts-types'
 import { Network, getEndpointsForNetwork } from '@injectivelabs/networks'
 
@@ -176,7 +174,7 @@ const chainRestTendermintApi = new ChainRestTendermintApi(
 const latestBlock = await chainRestTendermintApi.fetchLatestBlock()
 const latestHeight = latestBlock.header.height
 const timeoutHeight = new BigNumberInBase(latestHeight).plus(
-  DEFAULT_TIMEOUT_HEIGHT,
+  DEFAULT_BLOCK_TIMEOUT_HEIGHT,
 )
 
 /** Preparing the transaction */

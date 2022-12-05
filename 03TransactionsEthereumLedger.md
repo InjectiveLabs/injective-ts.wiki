@@ -135,18 +135,17 @@ return signature;
 Now that we have the signature, we can prepare the transaction using the default cosmos approach. 
 
 ```ts
-import { ChainRestAuthApi,
+import { 
+  ChainRestAuthApi,
   ChainRestTendermintApi,
   BaseAccount,
   DEFAULT_STD_FEE,
-  DEFAULT_TIMEOUT_HEIGHT
-} from '@injectivelabs/sdk-ts'
-import {
   createTransaction,
   createTxRawEIP712,
   createWeb3Extension,
   SIGN_AMINO
-} from '@injectivelabs/sdk-ts/dist/core/transaction'
+} from '@injectivelabs/sdk-ts'
+import { DEFAULT_BLOCK_TIMEOUT_HEIGHT } from '@injectivelabs/utils'
 
 const msg: MsgSend /* from Step 1 */
 
@@ -167,7 +166,7 @@ const chainRestTendermintApi = new ChainRestTendermintApi(
 const latestBlock = await chainRestTendermintApi.fetchLatestBlock()
 const latestHeight = latestBlock.header.height
 const timeoutHeight = new BigNumberInBase(latestHeight).plus(
-  DEFAULT_TIMEOUT_HEIGHT,
+  DEFAULT_BLOCK_TIMEOUT_HEIGHT,
 )
 
 const { txRaw } = createTransaction({
@@ -205,15 +204,12 @@ import {
   ChainRestAuthApi,
   ChainRestTendermintApi,
   BaseAccount,
-  DEFAULT_STD_FEE,
-  DEFAULT_TIMEOUT_HEIGHT
-} from '@injectivelabs/sdk-ts'
-import {
+  DEFAULT_STD_FEE
   createTransaction,
   createTxRawEIP712,
   createWeb3Extension,
   SIGN_AMINO
-} from '@injectivelabs/sdk-ts/dist/core/transaction'
+} from '@injectivelabs/sdk-ts'
 import { TypedDataUtils } from 'eth-sig-util'
 import { bufferToHex, addHexPrefix } from 'ethereumjs-util'
 import EthereumApp from '@ledgerhq/hw-app-eth'
@@ -223,7 +219,7 @@ import {
    Eip712ConvertFeeArgs
 } from '@injectivelabs/sdk-ts/dist/core/eip712'
 import { EtherumChainId, CosmosChainId } from '@injectivelabs/ts-types'
-import { BigNumberInBase } from '@injectivelabs/utils'
+import { BigNumberInBase, DEFAULT_BLOCK_TIMEOUT_HEIGHT } from '@injectivelabs/utils'
 
 const domainHash = (message: any) =>
 TypedDataUtils.hashStruct('EIP712Domain', message.domain, message.types, true)
@@ -272,7 +268,7 @@ const getTimeoutHeight = () => {
 	)
 	const latestBlock = await chainRestTendermintApi.fetchLatestBlock()
 	const latestHeight = latestBlock.header.height
-	const timeoutHeight = latestHeight + DEFAULT_TIMEOUT_HEIGHT
+	const timeoutHeight = latestHeight + DEFAULT_BLOCK_TIMEOUT_HEIGHT
 
   return timeoutHeight
 }
