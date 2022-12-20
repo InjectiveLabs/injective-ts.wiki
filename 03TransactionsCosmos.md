@@ -19,11 +19,11 @@ import {
 } from '@injectivelabs/sdk-ts'
 import { DEFAULT_STD_FEE, DEFAULT_BLOCK_TIMEOUT_HEIGHT } from '@injectivelabs/utils'
 import { ChainId } from '@injectivelabs/ts-types'
-import { Network, getEndpointsForNetwork } from '@injectivelabs/networks'
+import { Network, getNetworkEndpoints } from '@injectivelabs/networks'
 
 const injectiveAddress = 'inj1'
 const chainId = 'injective-1' /* ChainId.Mainnet */
-const restEndpoint = 'https://lcd.injective.network' /* getEndpointsForNetwork(Network.Mainnet).sentryHttpApi */
+const restEndpoint = 'https://lcd.injective.network' /* getNetworkEndpoints(Network.Mainnet).rest */
 const amount = {
   amount: new BigNumberInBase(0.01).toWei().toFixed(),
   denom: "inj",
@@ -105,7 +105,7 @@ Once we have the signature ready, we need to broadcast the transaction to the In
 ```ts
 import { ChainId } from '@injectivelabs/ts-types'
 import { createTxRawFromDirectSignResponse, TxRestClient } from '@injectivelabs/sdk-ts'
-import { Network, getEndpointsForNetwork } from '@injectivelabs/networks'
+import { Network, getNetworkEndpoints } from '@injectivelabs/networks'
 
 /** 
  * IMPORTANT NOTE: 
@@ -154,7 +154,7 @@ const txHash = await broadcastTx(ChainId.Mainnet, txRaw)
  * it can happen that it's still in the mempool so we need to query 
  * the chain to see when the transaction will be included
  */
-const restEndpoint = 'https://lcd.injective.network' /* getEndpointsForNetwork(Network.Mainnet).sentryHttpApi */
+const restEndpoint = 'https://lcd.injective.network' /* getNetworkEndpoints(Network.Mainnet).rest */
 const txRestClient = new TxRestClient(restEndpoint)
 
  /** This will poll querying the transaction and await for it's inclusion in the block */
@@ -176,7 +176,7 @@ import {
 } from '@injectivelabs/sdk-ts'
 import { DEFAULT_STD_FEE, DEFAULT_BLOCK_TIMEOUT_HEIGHT } from '@injectivelabs/utils'
 import { ChainId } from '@injectivelabs/ts-types'
-import { Network, getEndpointsForNetwork } from '@injectivelabs/networks'
+import { Network, getNetworkEndpoints } from '@injectivelabs/networks'
 
 const getKeplr = async (chainId) => {
   await window.keplr.enable(chainId);
@@ -208,7 +208,7 @@ const broadcastTx = async (chainId, txRaw) => {
 
 const injectiveAddress = 'inj1'
 const chainId = 'injective-1' /* ChainId.Mainnet */
-const restEndpoint = 'https://lcd.injective.network' /* getEndpointsForNetwork(Network.Mainnet).sentryHttpApi */
+const restEndpoint = 'https://lcd.injective.network' /* getNetworkEndpoints(Network.Mainnet).rest */
 const amount = {
   amount: new BigNumberInBase(0.01).toWei().toFixed(),
   denom: "inj",

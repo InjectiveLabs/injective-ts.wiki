@@ -8,12 +8,12 @@ Example code snippets to stream the accounts module on the chain using the gRPC 
   
 ```ts
 import { IndexerGrpcAccountApi, IndexerGrpcAccountStream } from "@injectivelabs/sdk-ts"
-import { getEndpointsForNetwork, Network } from "@injectivelabs/networks";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getEndpointsForNetwork(Network.TestnetK8s);
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
 const injectiveAddress = 'inj14au322k9munkmx5wrchz9q30juf5wjgz2cfqku'
-const indexerGrpcAccountApi = new IndexerGrpcAccountApi(endpoints.indexerApi)
-const indexerGrpcAccountStream = new IndexerGrpcAccountStream(endpoints.indexerApi)
+const indexerGrpcAccountApi = new IndexerGrpcAccountApi(endpoints.indexer)
+const indexerGrpcAccountStream = new IndexerGrpcAccountStream(endpoints.indexer)
 
 const [subaccountId] = await indexerGrpcAccountApi.fetchSubaccountsList(
   injectiveAddress

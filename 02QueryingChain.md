@@ -8,11 +8,11 @@ Example code snippets to query the bank module on the chain using the gRPC proto
 
 ```ts
 import { ChainGrpcBankApi } from '@injectivelabs/sdk-ts'
-import { getEndpointsForNetwork, Network } from "@injectivelabs/networks";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getEndpointsForNetwork(Network.TestnetK8s);
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
 const injectiveAddress = 'inj14au322k9munkmx5wrchz9q30juf5wjgz2cfqku'
-const chainGrpcBankApi = new ChainGrpcBankApi(endpoints.sentryGrpcApi)
+const chainGrpcBankApi = new ChainGrpcBankApi(endpoints.grpc)
 
 const balances = await chainGrpcBankApi.fetchBalances(injectiveAddress)
 
@@ -29,11 +29,11 @@ Example code snippets to query the bank module on the chain using the REST proto
 
 ```ts
 import { ChainRestBankApi } from '@injectivelabs/sdk-ts'
-import { getEndpointsForNetwork, Network } from "@injectivelabs/networks";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getEndpointsForNetwork(Network.TestnetK8s);
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
 const injectiveAddress = 'inj14au322k9munkmx5wrchz9q30juf5wjgz2cfqku'
-const chainRestBankApi = new ChainRestBankApi(endpoints.sentryHttpApi)
+const chainRestBankApi = new ChainRestBankApi(endpoints.rest)
 
 const balances = await chainGrpcBankApi.fetchBalances(injectiveAddress)
 

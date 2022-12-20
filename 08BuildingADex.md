@@ -23,16 +23,16 @@ import {
   IndexerGrpcSpotApi,
   IndexerGrpcAccountApi
 } from '@injectivelabs/sdk-ts'
-import { getEndpointsForNetwork, Network } from '@injectivelabs/networks'
+import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
 
 // Getting the pre-defined endpoints for the Testnet environment
 // (using TestnetK8s here because we want to use the Kubernetes infra)
-export const endpoints = getEndpointsForNetwork(Network.TestnetK8s)
+export const endpoints = getNetworkEndpoints(Network.TestnetK8s)
 
-export const chainBankApi = new ChainGrpcBankApi(endpoints.sentryGrpcApi)
-export const indexerDerivativesApi = new IndexerGrpcDerivativesApi(endpoints.indexerApi)
-export const indexerSpotApi = new IndexerGrpcSpotApi(endpoints.indexerApi)
-export const indexerAccountApi = new IndexerGrpcAccountApi(endpoints.indexerApi)
+export const chainBankApi = new ChainGrpcBankApi(endpoints.grpc)
+export const indexerDerivativesApi = new IndexerGrpcDerivativesApi(endpoints.indexer)
+export const indexerSpotApi = new IndexerGrpcSpotApi(endpoints.indexer)
+export const indexerAccountApi = new IndexerGrpcAccountApi(endpoints.indexer)
 ```
 
 Then, we also need to setup a wallet connection to allow the user to connect to our DEX and start signing transactions. To make this happen we are going to use our `@injectivelabs/wallet-ts` package which allows users to connect with a various of different wallet providers and use them to sign transactions on Injective. 
@@ -45,44 +45,34 @@ import { ChainId, EthereumChainId } from '@injectivelabs/ts-types'
 const chainId = ChainId.Testnet // The Injective Chain chainId
 const ethereumChainId = EthereumChainId.Goerli // The Ethereum Chain ID
 
-export const getRpcUrlsForChainIds = (): Record<EthereumChainId, string> => {
-  return {
-    [EthereumChainId.Ganache]: 'http://localhost:8545',
-    [EthereumChainId.HardHat]: 'http://localhost:8545',
-    [EthereumChainId.Goerli]: `https://eth-goerli.alchemyapi.io/v2/${process.env.APP_ALCHEMY_GOERLI_KEY}`,
-    [EthereumChainId.Kovan]: `https://eth-kovan.alchemyapi.io/v2/${process.env.APP_ALCHEMY_KOVAN_KEY}`,
-    [EthereumChainId.Mainnet]: `https://eth-mainnet.alchemyapi.io/v2/${process.env.APP_ALCHEMY_KEY}`,
-    [EthereumChainId.Injective]: '',
-    [EthereumChainId.Rinkeby]: '',
-    [EthereumChainId.Ropsten]: ''
-  }
-}
+export const alchemyRpcEndpoint =
+  IS_TESTNET
+    ? `https://eth-goerli.alchemyapi.io/v2/${process.env.APP_ALCHEMY_GOERLI_KEY}`
+    : `https://eth-mainnet.alchemyapi.io/v2/${process.env.APP_ALCHEMY_KEY}`
 
-export const getRpcWsUrlsForChainIds = (): Record<EthereumChainId, string> => {
-  return {
-    [EthereumChainId.Ganache]: 'ws://localhost:1318',
-    [EthereumChainId.HardHat]: 'ws://localhost:1318',
-    [EthereumChainId.Goerli]: `wss://eth-goerli.ws.alchemyapi.io/v2/${process.env.APP_ALCHEMY_GOERLI_KEY}`,
-    [EthereumChainId.Kovan]: `wss://eth-kovan.ws.alchemyapi.io/v2/${process.env.APP_ALCHEMY_KOVAN_KEY}`,
-    [EthereumChainId.Mainnet]: `wss://eth-mainnet.ws.alchemyapi.io/v2/${process.env.APP_ALCHEMY_KEY}`,
-    [EthereumChainId.Injective]: '',
-    [EthereumChainId.Rinkeby]: '',
-    [EthereumChainId.Ropsten]: ''
-  }
-}
+const rpcUrl =
+  IS_TESTNET
+    ? `https://eth-goerli.alchemyapi.io/v2/${process.env.APP_ALCHEMY_GOERLI_KEY}`
+    : `https://eth-mainnet.alchemyapi.io/v2/${process.env.APP_ALCHEMY_KEY}`
 
-// We need to connect to Web3 as well as we might broadcast transactions 
-// on Ethereum as well, for example bridging assets over from Ethereum to Injective
-const rpcUrls = getRpcUrlsForChainIds()
-const wsRpcUrls = getRpcWsUrlsForChainIds()
+const wsRpcUrl =
+  IS_TESTNET
+    ? `wss://eth-goerli.ws.alchemyapi.io/v2/${process.env.APP_ALCHEMY_GOERLI_KEY}`
+    : `https://eth-mainnet.ws.alchemyapi.io/v2/${process.env.APP_ALCHEMY_KEY}`
+
+export const alchemyKey = (
+  IS_TESTNET
+    ? process.env.APP_ALCHEMY_GOERLI_KEY
+    : process.env.APP_ALCHEMY_KEY
+) as string
 
 export const walletStrategy = new WalletStrategy({
-  chainId,
-  ethereumChainId,
-  options: {
-    rpcUrls,
-    wsRpcUrls,
-    disabledWallets: [Wallet.WalletConnect] // A way to disable instantiating particular wallets
+  chainId: CHAIN_ID,
+  ethereumOptions: {
+    rpcUrl,
+    wsRpcUrl,
+    ethereumChainId: ETHEREUM_CHAIN_ID,
+    disabledWallets: [Wallet.WalletConnect]
   }
 })
 ```

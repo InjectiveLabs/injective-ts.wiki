@@ -8,11 +8,11 @@ Example code snippets to query the accounts module on the API using the gRPC pro
 
 ```ts
 import { IndexerGrpcAccountApi } from "@injectivelabs/sdk-ts"
-import { getEndpointsForNetwork, Network } from "@injectivelabs/networks";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getEndpointsForNetwork(Network.TestnetK8s);
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
 const injectiveAddress = 'inj14au322k9munkmx5wrchz9q30juf5wjgz2cfqku'
-const indexerGrpcAccountApi = new IndexerGrpcAccountApi(endpoints.indexerApi)
+const indexerGrpcAccountApi = new IndexerGrpcAccountApi(endpoints.indexer)
 
 const subaccountLists = await indexerGrpcAccountApi.fetchSubaccountsList(
   injectiveAddress
@@ -25,11 +25,11 @@ console.log(subaccountLists);
 
 ```ts
 import { IndexerGrpcAccountApi } from "@injectivelabs/sdk-ts"
-import { getEndpointsForNetwork, Network } from "@injectivelabs/networks";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getEndpointsForNetwork(Network.TestnetK8s);
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
 const injectiveAddress = 'inj14au322k9munkmx5wrchz9q30juf5wjgz2cfqku'
-const indexerGrpcAccountApi = new IndexerGrpcAccountApi(endpoints.indexerApi)
+const indexerGrpcAccountApi = new IndexerGrpcAccountApi(endpoints.indexer)
 
 const [subaccountId] = await indexerGrpcAccountApi.fetchSubaccountsList(
   injectiveAddress
@@ -49,11 +49,11 @@ Example code snippets to query the explorer module on the API using the gRPC pro
 
 ```ts
 import { IndexerGrpcExplorerApi } from "@injectivelabs/sdk-ts"
-import { getEndpointsForNetwork, Network } from "@injectivelabs/networks";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getEndpointsForNetwork(Network.TestnetK8s);
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
 const network = getNetworkInfo(Network.TestnetK8s);
-const indexerGrpcExplorerApi = new IndexerGrpcExplorerApi(endpoints.indexerApi)
+const indexerGrpcExplorerApi = new IndexerGrpcExplorerApi(endpoints.indexer)
 
 const injectiveAddress = 'inj14au322k9munkmx5wrchz9q30juf5wjgz2cfqku'
 const limit = 10
@@ -74,11 +74,11 @@ Example code snippets to query the spot module on the API using the gRPC protoco
 
 ```ts
 import { IndexerGrpcSpotApi } from "@injectivelabs/sdk-ts";
-import { getEndpointsForNetwork, Network } from "@injectivelabs/networks";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
 (async () => {
-  const endpoints = getEndpointsForNetwork(Network.TestnetK8s);
-  const indexerGrpcSpotApi = new IndexerGrpcSpotApi(endpoints.indexerApi);
+  const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+  const indexerGrpcSpotApi = new IndexerGrpcSpotApi(endpoints.indexer);
 
   const marketIds = [""]; // Your marketIds in an array
   const orderbook = await indexerGrpcSpotApi.fetchOrderbooks(marketIds);
@@ -99,11 +99,11 @@ Example code snippets to query the explorer module on the API using the REST pro
 
 ```ts
 import { IndexerRestExplorerApi } from "@injectivelabs/sdk-ts"
-import { getEndpointsForNetwork, Network } from "@injectivelabs/networks";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getEndpointsForNetwork(Network.TestnetK8s);
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
 const network = getNetworkInfo(Network.TestnetK8s);
-const indexerRestExplorerApi = new IndexerRestExplorerApi(endpoints.sentryHttpApi)
+const indexerRestExplorerApi = new IndexerRestExplorerApi(endpoints.indexer)
 
 const injectiveAddress = 'inj14au322k9munkmx5wrchz9q30juf5wjgz2cfqku'
 const limit = 10

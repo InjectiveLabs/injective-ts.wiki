@@ -12,7 +12,7 @@ import {
   ChainGrpcBankApi,
   ChainRestTendermintApi,
   makeTimeoutTimestampInNs,
-  MsgBroadcasterLocal,
+  MsgBroadcasterWiki,
   MsgTransfer,
 } from "@injectivelabs/sdk-ts";
 import {
@@ -23,7 +23,7 @@ import {
 import { getEndpointsFromChainId } from "@injectivelabs/wallet-ts";
 import { BigNumberInBase } from "@injectivelabs/utils";
 import { ChainId, CosmosChainId } from "@injectivelabs/ts-types";
-import { getEndpointsForNetwork, Network } from "@injectivelabs/networks";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 import { IbcToken, Token } from "@injectivelabs/token-metadata";
 
 const tokenService = new TokenService({
@@ -34,8 +34,8 @@ const tokenService = new TokenService({
 const destinationChainId = CosmosChainId["Cosmoshub"];
 const injectiveChainId = CosmosChainId["Injective"];
 
-const endpointsForNetwork = getEndpointsForNetwork(Network.Mainnet);
-const bankService = new ChainGrpcBankApi(endpointsForNetwork.sentryGrpcApi);
+const endpointsForNetwork = getNetworkEndpoints(Network.Mainnet);
+const bankService = new ChainGrpcBankApi(endpointsForNetwork.grpc);
 
 // fetch ibc assets in bank module and format to token
 const { supply } = await bankService.fetchTotalSupply();
@@ -102,7 +102,7 @@ const msg = MsgTransfer.fromJSON({
 const privateKey = "0x...";
 
 /* broadcast transaction */
-const txHash = await new MsgBroadcasterLocal({
+const txHash = await new MsgBroadcasterWiki({
   privateKey,
   chainId: ChainId.Mainnet,
   endpoints: endpointsForNetwork,

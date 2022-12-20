@@ -17,11 +17,11 @@ import {
 } from '@injectivelabs/sdk-ts'
 import { DEFAULT_STD_FEE, DEFAULT_BLOCK_TIMEOUT_HEIGHT } from '@injectivelabs/utils'
 import { ChainId } from '@injectivelabs/ts-types'
-import { Network, getEndpointsForNetwork } from '@injectivelabs/networks'
+import { Network, getNetworkEndpoints } from '@injectivelabs/networks'
 
 const injectiveAddress = 'inj1'
 const chainId = 'injective-1' /* ChainId.Mainnet */
-const restEndpoint = 'https://lcd.injective.network' /* getEndpointsForNetwork(Network.Mainnet).sentryHttpApi */
+const restEndpoint = 'https://lcd.injective.network' /* getNetworkEndpoints(Network.Mainnet).rest */
 const amount = {
   amount: new BigNumberInBase(0.01).toWei().toFixed(),
   denom: "inj",
@@ -94,7 +94,7 @@ Once we have the signature ready, we need to broadcast the transaction to the In
 ```ts
 import { ChainId } from '@injectivelabs/ts-types'
 import { createTransaction, TxRestClient } from '@injectivelabs/sdk-ts'
-import { SIGN_AMINO, Network, getEndpointsForNetwork } from '@injectivelabs/networks'
+import { SIGN_AMINO, Network, getNetworkEndpoints } from '@injectivelabs/networks'
 
 const { txRaw } = createTransaction({
   message: msgs.map((m) => m.toDirectSign()),
@@ -116,7 +116,7 @@ const txRawEip712 = createTxRawEIP712(txRaw, web3Extension)
 txRawEip712.setSignaturesList([signatureBuff /* From previous step */])
 
 /** Broadcast the Transaction */
-const restEndpoint = 'https://lcd.injective.network' /* getEndpointsForNetwork(Network.Mainnet).sentryHttpApi */
+const restEndpoint = 'https://lcd.injective.network' /* getNetworkEndpoints(Network.Mainnet).rest */
 const txRestClient = new TxRestClient(restEndpoint)
 
 const txHash = await txRestClient.broadcast(txRawEip712)
@@ -147,11 +147,11 @@ import {
 } from '@injectivelabs/sdk-ts'
 import { DEFAULT_STD_FEE, DEFAULT_BLOCK_TIMEOUT_HEIGHT } from '@injectivelabs/utils'
 import { ChainId } from '@injectivelabs/ts-types'
-import { Network, getEndpointsForNetwork } from '@injectivelabs/networks'
+import { Network, getNetworkEndpoints } from '@injectivelabs/networks'
 
 const injectiveAddress = 'inj1'
 const chainId = 'injective-1' /* ChainId.Mainnet */
-const restEndpoint = 'https://lcd.injective.network' /* getEndpointsForNetwork(Network.Mainnet).sentryHttpApi */
+const restEndpoint = 'https://lcd.injective.network' /* getNetworkEndpoints(Network.Mainnet).rest */
 const amount = {
   amount: new BigNumberInBase(0.01).toWei().toFixed(),
   denom: "inj",
