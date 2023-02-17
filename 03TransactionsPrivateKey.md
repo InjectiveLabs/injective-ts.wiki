@@ -222,7 +222,7 @@ import { BigNumberInBase, DEFAULT_STD_FEE } from "@injectivelabs/utils";
 You can use the `MsgBroadcasterWithPk` class from the `@injectivelabs/sdk-ts` package which abstracts away most of the logic written above into a single class. 
 
 ```ts
-import { MsgSend, MsgBroadcasterWiki } from '@injectivelabs/sdk-ts'
+import { MsgSend, MsgBroadcasterWithPk } from '@injectivelabs/sdk-ts'
 import { BigNumberInBase } from '@injectivelabs/utils'
 import { ChainId } from '@injectivelabs/ts-types'
 import { Network, getNetworkEndpoints } from '@injectivelabs/networks'
@@ -239,7 +239,7 @@ const msg = MsgSend.fromJSON({
   dstInjectiveAddress: injectiveAddress,
 });
 
-const txHash = await new MsgBroadcasterWiki({
+const txHash = await new MsgBroadcasterWithPk({
   privateKey,
   chainId: ChainId.Testnet,
   endpoints: getNetworkEndpoints(Network.Testnet)

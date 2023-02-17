@@ -12,7 +12,7 @@ import {
   ChainGrpcBankApi,
   ChainRestTendermintApi,
   makeTimeoutTimestampInNs,
-  MsgBroadcasterWiki,
+  MsgBroadcasterWithPk,
   MsgTransfer,
 } from "@injectivelabs/sdk-ts";
 import {
@@ -102,7 +102,7 @@ const msg = MsgTransfer.fromJSON({
 const privateKey = "0x...";
 
 /* broadcast transaction */
-const txHash = await new MsgBroadcasterWiki({
+const txHash = await new MsgBroadcasterWithPk({
   privateKey,
   chainId: ChainId.Mainnet,
   endpoints: endpointsForNetwork,
