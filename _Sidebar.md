@@ -10,6 +10,7 @@
 ### Wallets / Accounts
 - [Overview](01Wallet)
 - [Accounts](01WalletAccounts)
+- [Wallet Strategy](01WalletStrategy)
 
 ### Querying
 - [Overview](02Querying)
@@ -39,6 +40,7 @@
 - [Web3Gateway](03TransactionsWeb3Gateway)
   - [Fee Delegation](03TransactionsWeb3Gateway#fee-delegation)
   - [API](03TransactionsWeb3Gateway#web3gateway-api)
+- [PrivateKey](03TransactionsPrivateKey)
 
 ### Core Modules
 - [Overview](07CoreModules)
