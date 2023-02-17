@@ -6,7 +6,7 @@
 ### Getting Started 
 - [Overview](00GettingStarted)
 - [Technical Concepts](00GettingStarted#technical-concepts)
-- 
+  
 ### Wallets / Accounts
 - [Overview](01Wallet)
 - [Accounts](01WalletAccounts)
