@@ -10,17 +10,17 @@ _Access Limitless DeFi Markets with Zero Barriers._
 
 ## Topics
 
-| Topic                                               | Description                                                  |
-| --------------------------------------------------- | ------------------------------------------------------------ |
-| [Getting Started](00GettingStarted)                 | --> START YOUR JOURNEY HERE <--                              |
-| [Wallets](01Wallet)                                 | Wallet integrations and usage                                |
-| [Querying](02Querying)                              | Querying data from the chain/api                             |
-| [Transactions](03Transactions)                      | Preparing/Signing/Broadcasting transactions                  |
-| [Core Modules](04CoreModules)                       | Injective Chain Modules and transaction examples             |
-| [Contracts](07Contracts)                            | Contracts execution/querying (TODO)                          |
-| [Bridge](05Bridge)                                  | Bridges to/from Injective                                    |
-| [Networks](06Networks)                              | Different Networks/environments on Injective                 |
-| [Building a DEX](08BuildingADex)                    | Example series in building a dex on Injective                |
+| Topic                                               | Description                                               |
+| --------------------------------------------------- | --------------------------------------------------------- |
+| [Getting Started](00GettingStarted)                 | 🥷🏻 Your journey starts here! 🥷🏻                           |
+| [Wallets](01Wallet)                                 | Wallet integrations and usage                             |
+| [Querying](02Querying)                              | Querying data from the chain/api                          |
+| [Transactions](03Transactions)                      | Preparing/Signing/Broadcasting transactions               |
+| [Core Modules](04CoreModules)                       | Injective Chain Modules and transaction examples          |
+| [Contracts](07Contracts)                            | Contracts execution/querying (TODO)                       |
+| [Bridge](05Bridge)                                  | Bridges to/from Injective                                 |
+| [Networks](06Networks)                              | Different Networks/environments on Injective              |
+| [Building a DEX](08BuildingADex)                    | Example series in building a dex on Injective             |
 ---
 
 ## Packages Overview
