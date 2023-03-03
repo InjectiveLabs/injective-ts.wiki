@@ -6,7 +6,8 @@
 ### Getting Started 
 - [Overview](00GettingStarted)
 - [Technical Concepts](00GettingStarted#technical-concepts)
-  
+  - [Denoms](00GettingStarted#denoms)
+
 ### Wallets / Accounts
 - [Overview](01Wallet)
 - [Accounts](01WalletAccounts)
@@ -30,7 +31,7 @@
    - [Using gRPC](01StreamingAPI#using-grpc)
      - [Accounts Module](01StreamingAPI#streaming-from-accounts-module)
 
-### Make Transactions
+### Transactions
 - [Overview](03Transactions)
 - [Messages](03Transactions#messages)
 - [Ethereum](03TransactionsEthereum)
@@ -43,20 +44,20 @@
 - [PrivateKey](03TransactionsPrivateKey)
 
 ### Core Modules
-- [Overview](07CoreModules)
-- [Exchange](07CoreModulesExchange)
-- [Bank](07CoreModulesBank)
-- [IBC](07CoreModulesIBC)
-- [Auction](07CoreModulesAuction)
-- [Gov](07CoreModulesGov)
-- [Staking](07CoreModulesStaking)
-- [Insurance](07CoreModulesInsurance)
-- [Wasm](07CoreModulesWasm)
-- [Distribution](07CoreModulesDistribution)
-- [Peggy](07CoreModulesPeggy)
+- [Overview](04CoreModules)
+- [Exchange](04CoreModulesExchange)
+- [Bank](04CoreModulesBank)
+- [IBC](04CoreModulesIBC)
+- [Auction](04CoreModulesAuction)
+- [Gov](04CoreModulesGov)
+- [Staking](04CoreModulesStaking)
+- [Insurance](04CoreModulesInsurance)
+- [Wasm](04CoreModulesWasm)
+- [Distribution](04CoreModulesDistribution)
+- [Peggy](04CoreModulesPeggy)
   
 ### Contracts
-- [Overview](04Contracts)
+- [Overview](07Contracts)
 
 ### Bridge
 - [Overview](05Bridge)

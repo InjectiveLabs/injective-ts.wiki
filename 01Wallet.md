@@ -9,6 +9,5 @@ Injective is built on top of the CosmosSDK. This means that (with some modificat
 | Topic                                                 | Description                                                  |
 | ----------------------------------------------------- | ------------------------------------------------------------ |
 | [Accounts on Injective](01WalletAccounts)             | Accounts/Wallets definition on Injective                     |
-| [Wallet Connections](01WalletConnections)             | TODO                                                         |
+| [Wallet Connections](01WalletConnections)             | Connecting directly using Metamask or Keplr                  |
 | [Wallet Strategy](01WalletStrategy)                   | Using the WalletStrategy to connect using different wallets  |
----

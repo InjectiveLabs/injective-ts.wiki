@@ -28,51 +28,20 @@ Lets have a look at the methods that `WalletStrategy` strategy exposes and what 
 
 ```ts
 import { WalletStrategy } from '@injectivelabs/wallet-ts'
-import { EthereumChainId } from '@injectivelabs/ts-types'
+import { EthereumChainId, ChainId } from '@injectivelabs/ts-types'
 import { CHAIN_ID, ETHEREUM_CHAIN_ID, IS_TESTNET } from '~/app/utils/constants'
 
+export const alchemyRpcEndpoint = `https://eth-mainnet.alchemyapi.io/v2/${process.env.ALCHEMY_KEY}`
+export const alchemyWsRpcEndpoint = `wss://eth-mainnet.ws.alchemyapi.io/v2/${process.env.ALCHEMY_KEY}`
+
 export const walletStrategy = new WalletStrategy({
-  chainId: CHAIN_ID,
-  /** optional, if you want to use ethereum native wallets */
-  ethereumOptions: getEthereumOptions()
+  chainId: ChainId.Mainnet,
+  ethereumOptions: {
+    ethereumChainId: EthereumChainId.Mainnet,
+    wsRpcUrl: alchemyWsRpcEndpoint,
+    rpcUrl: alchemyRpcEndpoint
+  }
 })
-
-export const getEthereumOptions = () => {
-  const getRpcUrlsForChainIds = (): Record<EthereumChainId, string> => {
-    return {
-      [EthereumChainId.Ganache]: 'http://localhost:8545',
-      [EthereumChainId.HardHat]: 'http://localhost:8545',
-      [EthereumChainId.Goerli]: `https://eth-goerli.alchemyapi.io/v2/${process.env.APP_ALCHEMY_GOERLI_KEY}`,
-      [EthereumChainId.Kovan]: `https://eth-kovan.alchemyapi.io/v2/${process.env.APP_ALCHEMY_KOVAN_KEY}`,
-      [EthereumChainId.Mainnet]: `https://eth-mainnet.alchemyapi.io/v2/${process.env.APP_ALCHEMY_KEY}`,
-      [EthereumChainId.Injective]: '',
-      [EthereumChainId.Rinkeby]: '',
-      [EthereumChainId.Ropsten]: ''
-    }
-  }
-
-  const getRpcWsUrlsForChainIds = (): Record<EthereumChainId, string> => {
-    return {
-      [EthereumChainId.Ganache]: 'ws://localhost:1318',
-      [EthereumChainId.HardHat]: 'ws://localhost:1318',
-      [EthereumChainId.Goerli]: `wss://eth-goerli.ws.alchemyapi.io/v2/${process.env.APP_ALCHEMY_GOERLI_KEY}`,
-      [EthereumChainId.Kovan]: `wss://eth-kovan.ws.alchemyapi.io/v2/${process.env.APP_ALCHEMY_KOVAN_KEY}`,
-      [EthereumChainId.Mainnet]: `wss://eth-mainnet.ws.alchemyapi.io/v2/${process.env.APP_ALCHEMY_KEY}`,
-      [EthereumChainId.Injective]: '',
-      [EthereumChainId.Rinkeby]: '',
-      [EthereumChainId.Ropsten]: ''
-    }
-  }
-
-  const rpcUrls = getRpcUrlsForChainIds()
-  const wsRpcUrls = getRpcWsUrlsForChainIds()
-
-  return {
-    ethereumChainId: ETHEREUM_CHAIN_ID,
-    wsRpcUrls,
-    rpcUrls
-  },
-}
 
 // Get wallet's addresses
 export const getAddresses = async (): Promise<string[]> => {

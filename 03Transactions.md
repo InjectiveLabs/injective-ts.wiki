@@ -42,4 +42,4 @@ Every transaction we want to broadcast to Injective has the same flow. The flow 
 
 ---
 
-**The messages that are available (and examples) can be found in [Core Modules](07CoreModules) section of the Wiki.**
+**The messages that are available (and examples) can be found in [Core Modules](04CoreModules) section of the Wiki.**

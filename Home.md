@@ -12,12 +12,12 @@ _Access Limitless DeFi Markets with Zero Barriers._
 
 | Topic                                               | Description                                                  |
 | --------------------------------------------------- | ------------------------------------------------------------ |
-| [Getting Started](00GettingStarted)                 | Getting started in developing dApps on Injective             |
+| [Getting Started](00GettingStarted)                 | --> START YOUR JOURNEY HERE <--                              |
 | [Wallets](01Wallet)                                 | Wallet integrations and usage                                |
 | [Querying](02Querying)                              | Querying data from the chain/api                             |
 | [Transactions](03Transactions)                      | Preparing/Signing/Broadcasting transactions                  |
-| [Core Modules](07CoreModules)                       | Injective Chain Modules and transaction examples             |
-| [Contracts](04Contracts)                            | Contracts execution/querying (TODO)                          |
+| [Core Modules](04CoreModules)                       | Injective Chain Modules and transaction examples             |
+| [Contracts](07Contracts)                            | Contracts execution/querying (TODO)                          |
 | [Bridge](05Bridge)                                  | Bridges to/from Injective                                    |
 | [Networks](06Networks)                              | Different Networks/environments on Injective                 |
 | [Building a DEX](08BuildingADex)                    | Example series in building a dex on Injective                |
