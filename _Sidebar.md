@@ -44,8 +44,16 @@
 
 ### Core Modules
 - [Overview](07CoreModules)
-- [Bank](07CoreModulesBank)
 - [Exchange](07CoreModulesExchange)
+- [Bank](07CoreModulesBank)
+- [IBC](07CoreModulesIBC)
+- [Auction](07CoreModulesAuction)
+- [Gov](07CoreModulesGov)
+- [Staking](07CoreModulesStaking)
+- [Insurance](07CoreModulesInsurance)
+- [Wasm](07CoreModulesWasm)
+- [Distribution](07CoreModulesDistribution)
+- [Peggy](07CoreModulesPeggy)
   
 ### Contracts
 - [Overview](04Contracts)
