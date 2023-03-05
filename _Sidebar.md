@@ -6,7 +6,14 @@
 ### Getting Started 
 - [Overview](00GettingStarted)
 - [Technical Concepts](00GettingStarted#technical-concepts)
-  - [Denoms](00GettingStarted#denoms)
+  - [gRPC/Protobuff](00GettingStarted#grpc--protobuf)
+  - [Sentry Node](00GettingStarted#sentry-node)
+  - [Indexer API](00GettingStarted#indexer-api)
+  - [TXs and Messages](00GettingStarted#transaction--messages)
+  - [Denom](00GettingStarted#denom)
+  - [Token](00GettingStarted#token)
+  - [Trading Account](00GettingStarted#trading-account)
+- [Application Concepts](00GettingStarted#application-concepts)
 
 ### Wallets / Accounts
 - [Overview](01Wallet)
@@ -16,20 +23,13 @@
 ### Querying
 - [Overview](02Querying)
 - [Chain](02QueryingChain)
-   - [Using gRPC](02QueryingChain#using-grpc)
-     - [Bank Module](02QueryingChain#querying-the-bank-module)
-   - [Using REST](02QueryingChain#using-http-rest)
+   - [Bank Module](02QueryingChain#querying-the-bank-module)
 - [Indexer API](02QueryingAPI)
-   - [Using gRPC](02QueryingAPI#using-grpc)
-     - [Accounts Module](02QueryingAPI#querying-the-accounts-module)
-     - [Explorer Module](02QueryingAPI#querying-the-explorer-module)
-     - [Spot Module](02QueryingAPI#querying-the-spot-module)
-   - [Using REST](02QueryingAPI#using-http-rest)
-     - [Accounts Module](02QueryingAPI#querying-the-accounts-module-1)
-     - [Explorer Module](02QueryingAPI#query-the-explorer-module-1)
+   - [Accounts Module](02QueryingAPI#querying-the-accounts-module)
+   - [Explorer Module](02QueryingAPI#querying-the-explorer-module)
+   - [Spot Module](02QueryingAPI#querying-the-spot-module)
 - [Indexer API Streaming](01StreamingAPI)
-   - [Using gRPC](01StreamingAPI#using-grpc)
-     - [Accounts Module](01StreamingAPI#streaming-from-accounts-module)
+   - [Accounts Module](01StreamingAPI#streaming-from-accounts-module)
 
 ### Transactions
 - [Overview](03Transactions)

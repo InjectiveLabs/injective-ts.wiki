@@ -1,6 +1,7 @@
-## Using gRPC
 
-### Querying the Bank Module
+## Querying the Bank Module
+
+### Using gRPC
 
 Example code snippets to query the bank module on the chain using the gRPC protocol.
 
@@ -19,9 +20,7 @@ const balances = await chainGrpcBankApi.fetchBalances(injectiveAddress)
 console.log(balances)
 ```
 
----
-
-## Using HTTP REST
+### Using HTTP REST
 
 Example code snippets to query the bank module on the chain using the REST protocol.
 
@@ -39,3 +38,5 @@ const balances = await chainGrpcBankApi.fetchBalances(injectiveAddress)
 
 console.log(balances)
 ```
+
+---

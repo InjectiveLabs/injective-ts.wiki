@@ -1,6 +1,7 @@
-## Using gRPC
 
 ## Streaming from Accounts Module
+
+### Using gRPC
 
 Example code snippets to stream the accounts module on the chain using the gRPC protocol.
 

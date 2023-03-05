@@ -1,6 +1,6 @@
-## Using gRPC
+## Querying the Accounts Module
 
-### Querying the Accounts Module
+### Using gRPC
 
 Example code snippets to query the accounts module on the API using the gRPC protocol.
 
@@ -41,7 +41,11 @@ const balances = await indexerGrpcAccountApi.fetchSubaccountBalancesList(
 console.log(balances);
 ```
 
-### Querying the Explorer Module 
+### Using HTTP
+
+---
+
+## Querying the Explorer Module 
 
 Example code snippets to query the explorer module on the API using the gRPC protocol.
 
@@ -66,32 +70,8 @@ const txs = await indexerGrpcExplorerApi.fetchAccountTransactions({
 console.log(txs);
 ```
 
-### Querying the Spot Module
+### Using HTTP
 
-Example code snippets to query the spot module on the API using the gRPC protocol.
-
-- Fetching orderbooks for an array of marketIds
-
-```ts
-import { IndexerGrpcSpotApi } from "@injectivelabs/sdk-ts";
-import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
-
-(async () => {
-  const endpoints = getNetworkEndpoints(Network.TestnetK8s);
-  const indexerGrpcSpotApi = new IndexerGrpcSpotApi(endpoints.indexer);
-
-  const marketIds = [""]; // Your marketIds in an array
-  const orderbook = await indexerGrpcSpotApi.fetchOrderbooks(marketIds);
-
-  console.log(orderbook);
-})();
-```
-
----
-
-## Using HTTP REST
-
-### Query the Explorer Module 
 
 Example code snippets to query the explorer module on the API using the REST protocol.
 
@@ -114,4 +94,27 @@ const txs = await indexerRestExplorerApi.fetchAccountTransactions({
 });
 
 console.log(txs);
+```
+
+---
+
+## Querying the Spot Module
+
+Example code snippets to query the spot module on the API using the gRPC protocol.
+
+- Fetching orderbooks for an array of marketIds
+
+```ts
+import { IndexerGrpcSpotApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
+
+(async () => {
+  const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+  const indexerGrpcSpotApi = new IndexerGrpcSpotApi(endpoints.indexer);
+
+  const marketIds = [""]; // Your marketIds in an array
+  const orderbook = await indexerGrpcSpotApi.fetchOrderbooks(marketIds);
+
+  console.log(orderbook);
+})();
 ```
