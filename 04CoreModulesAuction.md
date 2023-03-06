@@ -4,8 +4,6 @@ The `auction` module is heart of the `buy-back-and-burn` on chain mechanism, whe
 
 This message is used to submit a bid on the [auction](https://hub.injective.network/auction/) held weekly to allow members to use INJ to bid for the basket of trading fees (60%) collected by Injective that week.
 
-In this example, we will submit a msgBid.
-
 ```ts
 import {
   MsgBid,
@@ -14,13 +12,13 @@ import {
 } from "@injectivelabs/sdk-ts";
 import { ChainId } from "@injectivelabs/ts-types";
 import { BigNumberInBase } from "@injectivelabs/utils";
-import { getEndpointsFromChainId } from "@injectivelabs/wallet-ts";
 import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 import { INJ_DENOM, UiAuctionTransformer } from "@injectivelabs/sdk-ui-ts";
 
 const endpointsForNetwork = getNetworkEndpoints(Network.Mainnet);
 const auctionApi = new ChainGrpcAuctionApi(endpointsForNetwork.grpc);
 
+const injectiveAddress = "inj1...";
 /* format amount for bid, note that bid amount has to be higher than the current highest bid */
 const amount = {
   denom: INJ,
