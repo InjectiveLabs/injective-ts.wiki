@@ -41,8 +41,7 @@ console.log(txHash);
 ```
 
 ## MsgWithdrawValidatorCommission
-
-This message is used to withdraw all available delegator staking rewards to the validator.
+This message is used to by the validator to withdraw the commission earned.
 
 ```ts
 import {
