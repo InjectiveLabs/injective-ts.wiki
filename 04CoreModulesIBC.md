@@ -88,6 +88,7 @@ const timeoutHeight = new BigNumberInBase(latestHeight).plus(
 /* create message in proto format */
 const msg = MsgTransfer.fromJSON({
   port,
+  memo: `IBC transfer from ${injectiveChainId} to ${destinationChainId}`,
   sender: injectiveAddress,
   receiver: destinationAddress,
   channelId: injectiveToCosmosHubChannelId,
@@ -96,7 +97,7 @@ const msg = MsgTransfer.fromJSON({
     revisionHeight: timeoutHeight.toNumber(),
     revisionNumber: parseInt(latestBlock.header.version.block, 10),
   },
-  amount,
+  amount
 });
 
 const privateKey = "0x...";

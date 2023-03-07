@@ -11,7 +11,7 @@ This Message is used to Redelegate staked INJ from one validator to another.
 ```ts
 import {
   MsgBeginRedelegate,
-  MsgBroadcasterWithPk,
+  MsgBroadcasterWithPk
 } from "@injectivelabs/sdk-ts";
 import { BigNumberInBase } from "@injectivelabs/utils";
 import { ChainId } from "@injectivelabs/ts-types";
