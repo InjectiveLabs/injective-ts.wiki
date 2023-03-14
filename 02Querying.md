@@ -6,7 +6,7 @@ There are 2 data sources that can be accessed through the `sdk-ts`:
 For each of the data sources there are two ways that they can be queried:
 
 - using the gRPC protocol,
-- using REST
+- Using HTTP REST
 
 We also have a GraphQL consumer of the Peggy subgraph on Ethereum (used only for tracking deposits and withdrawals on Ethereum).
 
