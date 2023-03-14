@@ -23,7 +23,17 @@
 ### Querying
 - [Overview](02Querying)
 - [Chain](02QueryingChain)
-   - [Bank Module](02QueryingChain#querying-the-bank-module)
+   - [Auction Module](09QueryingChainAuction#querying-the-auction-module)
+   - [Auth Module](09QueryingChainAuth#querying-the-auth-module)
+   - [Bank Module](09QueryingChainBank#querying-the-bank-module)
+   - [Distribution Api](09QueryingChainBank#querying-via-the-distribution-api)
+   - [Exchange Module](09QueryingChainExchange#querying-the-exchange-module)
+   - [Governance Module](09QueryingChainGov#querying-the-governance-module)
+   - [IBC Api](09QueryingChainIBC#querying-via-the-IBC-api)
+   - [Insurance Fund Api](09QueryingChainInsuranceFund#querying-via-the-insurance-fund-api)
+   - [Mint Module](09QueryingChainMint#querying-the-mint-module)
+   - [Oracle Api](09QueryingChainOracle#querying-via-the-oracle-api)
+
 - [Indexer API](02QueryingAPI)
    - [Accounts Module](02QueryingAPI#querying-the-accounts-module)
    - [Explorer Module](02QueryingAPI#querying-the-explorer-module)
