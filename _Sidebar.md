@@ -33,6 +33,11 @@
    - [Insurance Fund Api](09QueryingChainInsuranceFund#querying-via-the-insurance-fund-api)
    - [Mint Module](09QueryingChainMint#querying-the-mint-module)
    - [Oracle Api](09QueryingChainOracle#querying-via-the-oracle-api)
+   - [Peggy Api](09QueryingChainPeggy#querying-via-the-peggy-api)
+   - [Staking Module](09QueryingChainStaking#querying-the-staking-module)
+   - [Wasm Module](09QueryingChainWasm#querying-the-wasm-module)
+   - [Wasmx Module](09QueryingChainWasmX#querying-the-wasmX-module)
+   - [Tendermint Api](09QueryingChainTendermint#querying-via-the-tendermint-api)
 
 - [Indexer API](02QueryingAPI)
    - [Accounts Module](02QueryingAPI#querying-the-accounts-module)
