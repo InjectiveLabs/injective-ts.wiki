@@ -1,9 +1,9 @@
 ### Home
-- [Topics](Home#topics)	 
-- [Support](Home#support)	 
-- [License](Home#license)	 
-  
-### Getting Started 
+- [Topics](Home#topics)
+- [Support](Home#support)
+- [License](Home#license)
+
+### Getting Started
 - [Overview](00GettingStarted)
 - [Technical Concepts](00GettingStarted#technical-concepts)
   - [gRPC/Protobuff](00GettingStarted#grpc--protobuf)
@@ -40,11 +40,27 @@
    - [Tendermint Api](09QueryingChainTendermint#querying-via-the-tendermint-api)
 
 - [Indexer API](02QueryingAPI)
-   - [Accounts Module](02QueryingAPI#querying-the-accounts-module)
-   - [Explorer Module](02QueryingAPI#querying-the-explorer-module)
-   - [Spot Module](02QueryingAPI#querying-the-spot-module)
-- [Indexer API Streaming](01StreamingAPI)
-   - [Accounts Module](01StreamingAPI#streaming-from-accounts-module)
+   - [Accounts Module](10QueryingIndexerAccount#querying-the-accounts-module)
+   - [Auction Module](10QueryingIndexerAuction#querying-the-auction-module)
+   - [Derivatives Module](10QueryingIndexerDerivatives#querying-the-derivatives-module)
+   - [Explorer Module](10QueryingIndexerExplorer#querying-the-explorer-module)
+   - [Insurance Fund Module](10QueryingIndexerInsuranceFund#querying-the-insurance-fund-module)
+   - [Ninja Vaults Module](10QueryingIndexerNinja#querying-the-ninja-vaults-module)
+   - [Oracle Module](10QueryingIndexerOracle#querying-the-oracle-module)
+   - [Portfolio Module](10QueryingIndexerPortfolio#querying-the-portfolio-module)
+   - [Spot Module](10QueryingIndexerSpot#querying-the-spot-module)
+   - [Transaction Module](10QueryingIndexerTransaction#querying-the-transaction-module)
+   - [Leaderboard Module](10QueryingIndexerLeaderboard#querying-the-leaderboard-module)
+   - [Markets Module](10QueryingIndexerMarkets#querying-the-markets-module)
+
+- [Indexer API Streaming](02StreamingAPI)
+    - [Accounts Module](10StreamingIndexerAccount#streaming-the-accounts-module)
+   - [Auction Module](10StreamingIndexerAuction#streaming-the-auction-module)
+   - [Derivatives Module](10StreamingIndexerDerivatives#streaming-the-derivatives-module)
+   - [Explorer Module](10StreamingIndexerExplorer#streaming-the-explorer-module)
+   - [Oracle Module](10StreamingIndexerOracle#streaming-the-oracle-module)
+   - [Portfolio Module](10StreamingIndexerPortfolio#streaming-the-portfolio-module)
+   - [Spot Module](10StreamingIndexerSpot#streaming-the-spot-module)
 
 ### Transactions
 - [Overview](03Transactions)
@@ -70,7 +86,7 @@
 - [Wasm](04CoreModulesWasm)
 - [Distribution](04CoreModulesDistribution)
 - [Peggy](04CoreModulesPeggy)
-  
+
 ### Contracts
 - [Overview](07Contracts)
 
@@ -78,7 +94,7 @@
 - [Overview](05Bridge)
 - [Injective <> Ethereum](05BridgeEthereum)
   - [To Injective](05BridgeEthereum#from-ethereum-to-injective)
-  - [From Ethereum](05BridgeEthereum#from-injective-to-ethereum) 
+  - [From Ethereum](05BridgeEthereum#from-injective-to-ethereum)
 - [Injective <> IBC](05BridgeIBC)
 
 ### Networks

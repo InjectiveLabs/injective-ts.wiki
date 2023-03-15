@@ -20,5 +20,5 @@ For the 2 main data sources, there are abstraction classes that developers can u
 | ----------------------------------------------------- | ------------------------------------------------------------ |
 | [Querying the Chain](02QueryingChain)                 | Querying data from the chain                                 |
 | [Querying the Indexer API](02QueryingAPI)             | Querying data from the Indexer API                           |
-| [Steaming from the Indexer API](01StreamingAPI)       | Streaming data from the Indexer API                           |
+| [Steaming from the Indexer API](02StreamingAPI)       | Streaming data from the Indexer API                           |
 ---

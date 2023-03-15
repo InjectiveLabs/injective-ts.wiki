@@ -1,120 +1,19 @@
-## Querying the Accounts Module
+## Querying the Indexer
 
-### Using gRPC
+## Topics
 
-Example code snippets to query the accounts module on the API using the gRPC protocol.
-
-- Fetching address's trading accounts
-
-```ts
-import { IndexerGrpcAccountApi } from "@injectivelabs/sdk-ts"
-import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
-
-const endpoints = getNetworkEndpoints(Network.TestnetK8s);
-const injectiveAddress = 'inj14au322k9munkmx5wrchz9q30juf5wjgz2cfqku'
-const indexerGrpcAccountApi = new IndexerGrpcAccountApi(endpoints.indexer)
-
-const subaccountLists = await indexerGrpcAccountApi.fetchSubaccountsList(
-  injectiveAddress
-);
-
-console.log(subaccountLists);
-```
-
-- Fetching trading account's balances
-
-```ts
-import { IndexerGrpcAccountApi } from "@injectivelabs/sdk-ts"
-import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
-
-const endpoints = getNetworkEndpoints(Network.TestnetK8s);
-const injectiveAddress = 'inj14au322k9munkmx5wrchz9q30juf5wjgz2cfqku'
-const indexerGrpcAccountApi = new IndexerGrpcAccountApi(endpoints.indexer)
-
-const [subaccountId] = await indexerGrpcAccountApi.fetchSubaccountsList(
-  injectiveAddress
-);
-const balances = await indexerGrpcAccountApi.fetchSubaccountBalancesList(
-  subaccount
-);
-
-console.log(balances);
-```
-
-### Using HTTP
-
+| Topic                                                 | Description                                                  |
+| ----------------------------------------------------- | ------------------------------------------------------------ |
+| [Account Module](10QueryingIndexerAccount)                 | Querying data from the account module                           |
+| [Auction Module](10QueryingIndexerAuction)             | Querying data from the auction module                      |
+| [Derivatives Module](10QueryingIndexerDerivatives)       | Query data from the derivatives module             |
+| [Explorer Module](10QueryingIndexerExplorer)       | Query data related to the explorer module                     |
+| [Insurance Fund Module](10QueryingIndexerInsuranceFund)       | Query data from the insurance fund module               |
+| [Ninja Vaults Module](10QueryingIndexerNinja)       | Query data from the ninja vaults module                  |
+| [Oracle Module](10QueryingIndexerOracle)       | Query data related to the oracle                |
+| [Portfolio Module](10QueryingIndexerPortfolio)       | Query data related to the portfolio module                |
+| [Spot Module](10QueryingIndexerSpot)       | Query data from the spot module             |
+| [Transaction Module](10QueryingIndexerTransaction)       | Query data related to the transaction module              |
+| [Leaderboard Module](10QueryingIndexerLeaderboard)       | Query data related to the leaderboard module            |
+| [Markets Module](10QueryingIndexerMarkets)       | Query data for both spot and derivatives markets           |
 ---
-
-## Querying the Explorer Module 
-
-Example code snippets to query the explorer module on the API using the gRPC protocol.
-
-- Fetching address's transactions
-
-```ts
-import { IndexerGrpcExplorerApi } from "@injectivelabs/sdk-ts"
-import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
-
-const endpoints = getNetworkEndpoints(Network.TestnetK8s);
-const network = getNetworkInfo(Network.TestnetK8s);
-const indexerGrpcExplorerApi = new IndexerGrpcExplorerApi(endpoints.indexer)
-
-const injectiveAddress = 'inj14au322k9munkmx5wrchz9q30juf5wjgz2cfqku'
-const limit = 10
-
-const txs = await indexerGrpcExplorerApi.fetchAccountTransactions({
-  address,
-  limit,
-});
-
-console.log(txs);
-```
-
-### Using HTTP
-
-
-Example code snippets to query the explorer module on the API using the REST protocol.
-
-- Fetching address's transactions
-
-```ts
-import { IndexerRestExplorerApi } from "@injectivelabs/sdk-ts"
-import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
-
-const endpoints = getNetworkEndpoints(Network.TestnetK8s);
-const network = getNetworkInfo(Network.TestnetK8s);
-const indexerRestExplorerApi = new IndexerRestExplorerApi(endpoints.indexer)
-
-const injectiveAddress = 'inj14au322k9munkmx5wrchz9q30juf5wjgz2cfqku'
-const limit = 10
-
-const txs = await indexerRestExplorerApi.fetchAccountTransactions({
-  address,
-  limit,
-});
-
-console.log(txs);
-```
-
----
-
-## Querying the Spot Module
-
-Example code snippets to query the spot module on the API using the gRPC protocol.
-
-- Fetching orderbooks for an array of marketIds
-
-```ts
-import { IndexerGrpcSpotApi } from "@injectivelabs/sdk-ts";
-import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
-
-(async () => {
-  const endpoints = getNetworkEndpoints(Network.TestnetK8s);
-  const indexerGrpcSpotApi = new IndexerGrpcSpotApi(endpoints.indexer);
-
-  const marketIds = [""]; // Your marketIds in an array
-  const orderbook = await indexerGrpcSpotApi.fetchOrderbooks(marketIds);
-
-  console.log(orderbook);
-})();
-```
