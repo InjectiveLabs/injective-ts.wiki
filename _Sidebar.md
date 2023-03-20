@@ -38,7 +38,6 @@
    - [Wasm Module](09QueryingChainWasm#querying-the-wasm-module)
    - [Wasmx Module](09QueryingChainWasmX#querying-the-wasmX-module)
    - [Tendermint Api](09QueryingChainTendermint#querying-via-the-tendermint-api)
-
 - [Indexer API](02QueryingAPI)
    - [Accounts Module](10QueryingIndexerAccount#querying-the-accounts-module)
    - [Auction Module](10QueryingIndexerAuction#querying-the-auction-module)
@@ -52,7 +51,6 @@
    - [Transaction Module](10QueryingIndexerTransaction#querying-the-transaction-module)
    - [Leaderboard Module](10QueryingIndexerLeaderboard#querying-the-leaderboard-module)
    - [Markets Module](10QueryingIndexerMarkets#querying-the-markets-module)
-
 - [Indexer API Streaming](02StreamingAPI)
     - [Accounts Module](10StreamingIndexerAccount#streaming-the-accounts-module)
    - [Auction Module](10StreamingIndexerAuction#streaming-the-auction-module)
