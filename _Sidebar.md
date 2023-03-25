@@ -59,6 +59,8 @@
    - [Oracle Module](10StreamingIndexerOracle#streaming-the-oracle-module)
    - [Portfolio Module](10StreamingIndexerPortfolio#streaming-the-portfolio-module)
    - [Spot Module](10StreamingIndexerSpot#streaming-the-spot-module)
+- [Querying Ethereum from the Graph](02QueryingEthereum)
+- [CosmWasm Query Payloads](02QueryingCosmWasm)
 
 ### Transactions
 - [Overview](03Transactions)
