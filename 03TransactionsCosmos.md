@@ -104,7 +104,7 @@ Once we have the signature ready, we need to broadcast the transaction to the In
 
 ```ts
 import { ChainId } from '@injectivelabs/ts-types'
-import { createTxRawFromDirectSignResponse, TxRestClient } from '@injectivelabs/sdk-ts'
+import { getTxRawFromTxRawOrDirectSignResponse, TxRestClient } from '@injectivelabs/sdk-ts'
 import { Network, getNetworkEndpoints } from '@injectivelabs/networks'
 
 /** 
@@ -120,7 +120,7 @@ import { Network, getNetworkEndpoints } from '@injectivelabs/networks'
  * that get's signed and the one that gets broadcasted are not the same.
  */
 const directSignResponse = /* From the second step above */ 
-const txRaw = createTxRawFromDirectSignResponse(directSignResponse)
+const txRaw = getTxRawFromTxRawOrDirectSignResponse(directSignResponse)
 
 const broadcastTx = async (chainId, txRaw) => {
   const getKeplr = async (chainId) => {
@@ -256,7 +256,7 @@ const { txRaw, signDoc } = createTransaction({
 })
 
 const directSignResponse = await offlineSigner.signDirect(injectiveAddress, signDoc)
-const txRaw = createTxRawFromDirectSignResponse(directSignResponse)
+const txRaw = getTxRawFromTxRawOrDirectSignResponse(directSignResponse)
 const txHash = await broadcastTx(ChainId.Mainnet, txRaw)
 const response = await new TxRestClient(restEndpoint).fetchTxPoll(txHash)
 ```
