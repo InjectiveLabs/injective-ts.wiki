@@ -97,7 +97,7 @@ import { createTransaction, TxRestClient } from '@injectivelabs/sdk-ts'
 import { SIGN_AMINO, Network, getNetworkEndpoints } from '@injectivelabs/networks'
 
 const { txRaw } = createTransaction({
-  message: msgs.map((m) => m.toDirectSign()),
+  message: msgs,
   memo: memo,
   signMode: SIGN_AMINO,
   fee: DEFAULT_STD_FEE,
@@ -210,7 +210,7 @@ const publicKeyHex = recoverTypedSignaturePubKey(
 const publicKeyBase64 = hexToBase64(publicKeyHex)
 
 const { txRaw } = createTransaction({
-  message: msgs.map((m) => m.toDirectSign()),
+  message: msgs,
   memo: memo,
   signMode: SIGN_AMINO,
   fee: DEFAULT_STD_FEE,

@@ -62,7 +62,7 @@ const { txRaw, signBytes } = createTransaction({
   pubKey,
   chainId,
   fee: DEFAULT_STD_FEE,
-  message: msgs.map((m) => m.toDirectSign()),
+  message: msgs,
   sequence: baseAccount.sequence,
   timeoutHeight: timeoutHeight.toNumber(),
   accountNumber: baseAccount.accountNumber,
@@ -98,7 +98,7 @@ import { Network, getNetworkInfo } from '@injectivelabs/networks'
 const network = getNetworkInfo(Network.TestnetK8s);
 const txRaw = /* from the first step */
 const signature = /* from the second step */
-txRaw.setSignaturesList([signature]);
+txRaw.signatures = [signature];
 
 /** Calculate hash of the transaction */
 console.log(`Transaction Hash: ${TxClient.hash(txRaw)}`);
@@ -172,7 +172,7 @@ import { BigNumberInBase, DEFAULT_STD_FEE } from "@injectivelabs/utils";
 
   /** Prepare the Transaction **/
   const { signBytes, txRaw } = createTransaction({
-    message: msg.toDirectSign(),
+    message: msg,
     memo: "",
     fee: DEFAULT_STD_FEE,
     pubKey: publicKey,
@@ -188,7 +188,7 @@ import { BigNumberInBase, DEFAULT_STD_FEE } from "@injectivelabs/utils";
   const signature = await privateKey.sign(Buffer.from(signBytes));
 
   /** Append Signatures */
-  txRaw.setSignaturesList([signature]);
+  txRaw.signatures = [signature];
 
   /** Calculate hash of the transaction */
   console.log(`Transaction Hash: ${TxClient.hash(txRaw)}`);

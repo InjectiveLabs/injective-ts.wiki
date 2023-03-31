@@ -170,7 +170,7 @@ const timeoutHeight = new BigNumberInBase(latestHeight).plus(
 )
 
 const { txRaw } = createTransaction({
-  message: msgs.map((m) => m.toDirectSign()),
+  message: msgs,
   memo: '',
   signMode: SIGN_AMINO,
   fee: DEFAULT_STD_FEE,
@@ -311,7 +311,7 @@ const signature = await signTransaction(eip712TypedData)
 
 /** Preparing the transaction for client broadcasting */
 const { txRaw } = createTransaction({
-  message: msg.toDirectSign(),
+  message: msg,
   memo: '',
   signMode: SIGN_AMINO,
   fee: DEFAULT_STD_FEE,
