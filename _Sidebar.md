@@ -65,14 +65,15 @@
 ### Transactions
 - [Overview](03Transactions)
 - [Messages](03Transactions#messages)
-- [Ethereum](03TransactionsEthereum)
-  - [Using EIP712 TypedData](03TransactionsEthereum)
-  - [Using Ledger](03TransactionsEthereumLedger)
-- [Cosmos](03TransactionsCosmos)
-- [Web3Gateway](03TransactionsWeb3Gateway)
-  - [Fee Delegation](03TransactionsWeb3Gateway#fee-delegation)
-  - [API](03TransactionsWeb3Gateway#web3gateway-api)
-- [PrivateKey](03TransactionsPrivateKey)
+- [Prepare/Sign/Broadcast Tx](03Transactions)
+  - [Using Ethereum wallet](03TransactionsEthereum)
+    - [EIP712 TypedData](03TransactionsEthereum)
+    - [Ledger](03TransactionsEthereumLedger)
+  - [Using Cosmos wallet](03TransactionsCosmos)
+  - [Using Web3Gateway service](03TransactionsWeb3Gateway)
+    - [Fee Delegation](03TransactionsWeb3Gateway#fee-delegation)
+    - [API](03TransactionsWeb3Gateway#web3gateway-api)
+  - [Using a PrivateKey](03TransactionsPrivateKey)
 
 ### Core Modules
 - [Overview](04CoreModules)
