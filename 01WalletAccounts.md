@@ -37,6 +37,17 @@ console.log({ injectiveAddress: address.toBech32(), ethereumAddress: address.toH
 ```ts
 import { PublicKey } from '@injectivelabs/sdk-ts'
 
+const pubKey = "AuY3ASbyRHfgKNkg7rumWCXzSGCvvgtpR6KKWlpuuQ9Y"
+const publicKey = PublicKey.fromBase64(pubKey)
+
+console.log(publicKey.toAddress().toBech32())
+```
+
+- Example code snipped on how to derive an address from a public key:
+
+```ts
+import { PublicKey } from '@injectivelabs/sdk-ts'
+
 const privateKey = "afdfd9c3d2095ef696594f6cedcae59e72dcd697e2a7521b1578140422a4f890"
 const publicKey = PublicKey.fromHex(privateKey)
 const type = '/injective.crypto.v1beta1.ethsecp256k1.PubKey'
