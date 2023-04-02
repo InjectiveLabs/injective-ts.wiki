@@ -38,6 +38,7 @@ Every transaction we want to broadcast to Injective has the same flow. The flow 
 | [Using the Cosmos approach](03TransactionsCosmos)     | Prepare/Sign/Broadcast Cosmos transactions                   |
 | [Using a Private Key](03TransactionsPrivateKey)       | Prepare/Sign/Broadcast Cosmos transaction with private key   |
 | [Web3Gateway Microservice](03TransactionsWeb3Gateway) | A microservice for supporting fee Delegation                 |
+| [Msg Broadcaster](03TransactionsMsgBroadcaster)       | Abstraction for broadcasting messages                        |
 ---
 
 ---
