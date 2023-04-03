@@ -1,12 +1,12 @@
-## Nuxt3 - The Intuitive Web Framework
+# Nuxt3 - The Intuitive Web Framework
 
 The preferred choice of UI framework to build decentralized applications on top of Injective at @InjectiveLabs is Nuxt3. We are going to help you configure Nuxt3 + the Vite builder with the `@injectivelabs` packages and some polyfills since you'll need them to interact with Crypto wallets. 
 
-### Installing Nuxt 3
+### 1. Installing Nuxt 3
 
 Follow the Getting Started guide at [Nuxt3 Docs](https://nuxt.com/docs/getting-started/installation) and setup your application. 
 
-### Installing @injectivelabs packages
+### 2. Installing @injectivelabs packages
 
 You can install the @injectivelabs packages using yarn. 
 
@@ -19,7 +19,7 @@ $ yarn add @injectivelabs/wallet-ts
 
 These are the most commonly used packages from the `injective-ts` monorepo. 
 
-### Configuring Nuxt and adding polyfills
+### 3. Configuring Nuxt and adding polyfills
 
 First, add the needed polyfill packages 
 
@@ -30,11 +30,15 @@ $ yarn add -D @bangjelkoski/vite-plugin-node-polyfills
 
 Make sure you are using the `vue-tsc@^1.2.0`, `nuxt@^3.3.3`, `typescript@^4.9.5` versions. 
 
+### 4. Using a state management
+
 If you are going to use `pinia` as state management, add it to your packages:
 
 ```bash
 $ yarn add pinia @pinia/nuxt
 ```
+
+### 5. Using `vueuse`
 
 We recommend adding `@vueuse/nuxt` as a dependency as it offers a lot of utility functions out of the box. 
 
@@ -62,6 +66,8 @@ Then, we need to configure the `tsconfig.json` if you are using TypeScript (reco
 }
 ```
 
+### 6. Buffer
+
 One of the main dependencies for any crypto-related decentralized application is Buffer. To make sure we add Buffer to our project, we can install it as a dependency and then make a Nuxt plugin to import it to the global/window object:
 
 ```bash
@@ -78,7 +84,9 @@ export default defineNuxtPlugin(() => {
 })
 ```
 
-Finally, we need to set everything up in the `nuxt.config.ts`, the main configuration point for every Nuxt 3 application. Let's see a reference `nuxt.config.ts` and explain every line using comments so its easier for developers to understand.
+### 6. nuxt.config.ts
+
+Before we boot our application, we need to set everything up in the `nuxt.config.ts`, the main configuration point for every Nuxt 3 application. Let's see a reference `nuxt.config.ts` and explain every line using comments so its easier for developers to understand.
 
 ```ts
 // filename - nuxt.config.ts
@@ -154,3 +162,7 @@ export default defineNuxtConfig({
 });
 
 ```
+
+### 7. Booting our app
+
+Finally, you can start your app locally using `yarn dev` or generate static pages using `yarn generate` which you can deploy to any static page hosting like Netlify, Vercel, etc. 
