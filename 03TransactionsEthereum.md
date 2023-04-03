@@ -113,7 +113,7 @@ const web3Extension = createWeb3Extension({
 const txRawEip712 = createTxRawEIP712(txRaw, web3Extension)
 
 /** Append Signatures */
-txRawEip712.setSignaturesList([signatureBuff /* From previous step */])
+txRawEip712.signatures = [signatureBuff /* From previous step */]
 
 /** Broadcast the Transaction */
 const restEndpoint = 'https://lcd.injective.network' /* getNetworkEndpoints(Network.Mainnet).rest */
@@ -226,7 +226,7 @@ const web3Extension = createWeb3Extension({
 const txRawEip712 = createTxRawEIP712(txRaw, web3Extension)
 
 /** Append Signatures */
-txRawEip712.setSignaturesList([signatureBuff])
+txRawEip712.signatures = [signatureBuff]
 
 /** Broadcast the Transaction */
 const txRestClient = new TxRestClient(restEndpoint)

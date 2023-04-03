@@ -186,7 +186,7 @@ const web3Extension = createWeb3Extension({
 const txRawEip712 = createTxRawEIP712(txRaw, web3Extension)
 
 /** Append Signatures */
-txRawEip712.setSignaturesList([signatureBuff])
+txRawEip712.signatures = [signatureBuff]
 
 return txRawEip712
 ```
@@ -327,7 +327,7 @@ const web3Extension = createWeb3Extension({
 const txRawEip712 = createTxRawEIP712(txRaw, web3Extension)
 
 /** Append Signatures */
-txRawEip712.setSignaturesList([signatureBuff])
+txRawEip712.signatures = [signatureBuff]
 
 /** Broadcast the transaction **/
 const txRestClient = new TxRestClient(lcdEndpoint)
