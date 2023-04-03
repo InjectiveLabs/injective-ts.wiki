@@ -84,7 +84,7 @@ export default defineNuxtPlugin(() => {
 })
 ```
 
-### 6. nuxt.config.ts
+### 7. nuxt.config.ts
 
 Before we boot our application, we need to set everything up in the `nuxt.config.ts`, the main configuration point for every Nuxt 3 application. Let's see a reference `nuxt.config.ts` and explain every line using comments so its easier for developers to understand.
 
@@ -163,6 +163,6 @@ export default defineNuxtConfig({
 
 ```
 
-### 7. Booting our app
+### 8. Booting our app
 
 Finally, you can start your app locally using `yarn dev` or generate static pages using `yarn generate` which you can deploy to any static page hosting like Netlify, Vercel, etc. 
