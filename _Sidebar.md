@@ -106,3 +106,6 @@
 - [Overview](08BuildingADex)
 - [Setup](08BuildingADex#setup)
 - [Wallet Connection](08BuildingADex#connect-to-the-users-wallet)
+- 
+### Building UIs
+- [Configuring Nuxt](09BuildingUIsConfiguringNuxt)

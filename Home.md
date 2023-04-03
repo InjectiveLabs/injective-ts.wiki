@@ -21,6 +21,7 @@ _Access Limitless DeFi Markets with Zero Barriers._
 | [Bridge](05Bridge)                                  | Bridges to/from Injective                                 |
 | [Networks](06Networks)                              | Different Networks/environments on Injective              |
 | [Building a DEX](08BuildingADex)                    | Example series in building a dex on Injective             |
+| [Building UIs](09BuildingUIs)                       | Configuring different frameworks to start building on Injective |
 ---
 
 ## Packages Overview
