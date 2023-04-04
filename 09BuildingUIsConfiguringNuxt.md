@@ -84,7 +84,7 @@ export default defineNuxtPlugin(() => {
 })
 ```
 
-### 7. nuxt.config.ts
+### 7. nuxt.config.ts / packages.json
 
 Before we boot our application, we need to set everything up in the `nuxt.config.ts`, the main configuration point for every Nuxt 3 application. Let's see a reference `nuxt.config.ts` and explain every line using comments so its easier for developers to understand.
 
@@ -160,7 +160,15 @@ export default defineNuxtConfig({
     },
   },
 });
+```
 
+There is one optimization that you can to decrease the bundle size - add these resolutions in the `packages.json`
+
+```
+"resolutions": {
+  "**/libsodium": "npm:@bangjelkoski/noop",
+  "**/libsodium-wrappers": "npm:@bangjelkoski/noop"
+}
 ```
 
 ### 8. Booting our app
