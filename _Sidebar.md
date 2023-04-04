@@ -1,9 +1,11 @@
 ### Home
+
 - [Topics](Home#topics)
 - [Support](Home#support)
 - [License](Home#license)
 
 ### Getting Started
+
 - [Overview](00GettingStarted)
 - [Technical Concepts](00GettingStarted#technical-concepts)
   - [gRPC/Protobuff](00GettingStarted#grpc--protobuf)
@@ -16,53 +18,56 @@
 - [Application Concepts](00GettingStarted#application-concepts)
 
 ### Wallets / Accounts
+
 - [Overview](01Wallet)
 - [Accounts](01WalletAccounts)
 - [Wallet Strategy](01WalletStrategy)
 
 ### Querying
+
 - [Overview](02Querying)
 - [Chain](02QueryingChain)
-   - [Auction](02QueryingChainAuction#querying-the-auction-module)
-   - [Auth](02QueryingChainAuth#querying-the-auth-module)
-   - [Bank](02QueryingChainBank#querying-the-bank-module)
-   - [Distribution Api](02QueryingChainBank#querying-via-the-distribution-api)
-   - [Exchange](02QueryingChainExchange#querying-the-exchange-module)
-   - [Governance](02QueryingChainGov#querying-the-governance-module)
-   - [IBC Api](02QueryingChainIBC#querying-via-the-IBC-api)
-   - [Insurance Fund Api](02QueryingChainInsuranceFund#querying-via-the-insurance-fund-api)
-   - [Mint](02QueryingChainMint#querying-the-mint-module)
-   - [Oracle Api](02QueryingChainOracle#querying-via-the-oracle-api)
-   - [Peggy Api](02QueryingChainPeggy#querying-via-the-peggy-api)
-   - [Staking](02QueryingChainStaking#querying-the-staking-module)
-   - [Wasm](02QueryingChainWasm#querying-the-wasm-module)
-   - [Wasmx](02QueryingChainWasmX#querying-the-wasmX-module)
-   - [Tendermint Api](02QueryingChainTendermint#querying-via-the-tendermint-api)
+  - [Auction](02QueryingChainAuction#querying-the-auction-module)
+  - [Auth](02QueryingChainAuth#querying-the-auth-module)
+  - [Bank](02QueryingChainBank#querying-the-bank-module)
+  - [Distribution Api](02QueryingChainBank#querying-via-the-distribution-api)
+  - [Exchange](02QueryingChainExchange#querying-the-exchange-module)
+  - [Governance](02QueryingChainGov#querying-the-governance-module)
+  - [IBC Api](02QueryingChainIBC#querying-via-the-IBC-api)
+  - [Insurance Fund Api](02QueryingChainInsuranceFund#querying-via-the-insurance-fund-api)
+  - [Mint](02QueryingChainMint#querying-the-mint-module)
+  - [Oracle Api](02QueryingChainOracle#querying-via-the-oracle-api)
+  - [Peggy Api](02QueryingChainPeggy#querying-via-the-peggy-api)
+  - [Staking](02QueryingChainStaking#querying-the-staking-module)
+  - [Wasm](02QueryingChainWasm#querying-the-wasm-module)
+  - [Wasmx](02QueryingChainWasmX#querying-the-wasmX-module)
+  - [Tendermint Api](02QueryingChainTendermint#querying-via-the-tendermint-api)
 - [Indexer API](02QueryingAPI)
-   - [Accounts](02QueryingIndexerAccount#querying-the-accounts-module)
-   - [Auction](02QueryingIndexerAuction#querying-the-auction-module)
-   - [Derivatives](02QueryingIndexerDerivatives#querying-the-derivatives-module)
-   - [Explorer](02QueryingIndexerExplorer#querying-the-explorer-module)
-   - [Insurance Fund](02QueryingIndexerInsuranceFund#querying-the-insurance-fund-module)
-   - [Ninja Vaults](02QueryingIndexerNinja#querying-the-ninja-vaults-module)
-   - [Oracle](02QueryingIndexerOracle#querying-the-oracle-module)
-   - [Portfolio](02QueryingIndexerPortfolio#querying-the-portfolio-module)
-   - [Spot](02QueryingIndexerSpot#querying-the-spot-module)
-   - [Transaction](02QueryingIndexerTransaction#querying-the-transaction-module)
-   - [Leaderboard](02QueryingIndexerLeaderboard#querying-the-leaderboard-module)
-   - [Markets](02QueryingIndexerMarkets#querying-the-markets-module)
+  - [Accounts](02QueryingIndexerAccount#querying-the-accounts-module)
+  - [Auction](02QueryingIndexerAuction#querying-the-auction-module)
+  - [Derivatives](02QueryingIndexerDerivatives#querying-the-derivatives-module)
+  - [Explorer](02QueryingIndexerExplorer#querying-the-explorer-module)
+  - [Insurance Fund](02QueryingIndexerInsuranceFund#querying-the-insurance-fund-module)
+  - [Ninja Vaults](02QueryingIndexerNinja#querying-the-ninja-vaults-module)
+  - [Oracle](02QueryingIndexerOracle#querying-the-oracle-module)
+  - [Portfolio](02QueryingIndexerPortfolio#querying-the-portfolio-module)
+  - [Spot](02QueryingIndexerSpot#querying-the-spot-module)
+  - [Transaction](02QueryingIndexerTransaction#querying-the-transaction-module)
+  - [Leaderboard](02QueryingIndexerLeaderboard#querying-the-leaderboard-module)
+  - [Markets](02QueryingIndexerMarkets#querying-the-markets-module)
 - [Indexer API Streaming](02StreamingAPI)
-    - [Accounts](02StreamingIndexerAccount#streaming-the-accounts-module)
-   - [Auction](02StreamingIndexerAuction#streaming-the-auction-module)
-   - [Derivatives](02StreamingIndexerDerivatives#streaming-the-derivatives-module)
-   - [Explorer](02StreamingIndexerExplorer#streaming-the-explorer-module)
-   - [Oracle](02StreamingIndexerOracle#streaming-the-oracle-module)
-   - [Portfolio](02StreamingIndexerPortfolio#streaming-the-portfolio-module)
-   - [Spot](02StreamingIndexerSpot#streaming-the-spot-module)
+  - [Accounts](02StreamingIndexerAccount#streaming-the-accounts-module)
+  - [Auction](02StreamingIndexerAuction#streaming-the-auction-module)
+  - [Derivatives](02StreamingIndexerDerivatives#streaming-the-derivatives-module)
+  - [Explorer](02StreamingIndexerExplorer#streaming-the-explorer-module)
+  - [Oracle](02StreamingIndexerOracle#streaming-the-oracle-module)
+  - [Portfolio](02StreamingIndexerPortfolio#streaming-the-portfolio-module)
+  - [Spot](02StreamingIndexerSpot#streaming-the-spot-module)
 - [Querying Ethereum from the Graph](02QueryingEthereum)
 - [CosmWasm Query Payloads](02QueryingCosmWasm)
 
 ### Transactions
+
 - [Overview](03Transactions)
 - [Messages](03Transactions#messages)
 - [Prepare/Sign/Broadcast Tx](03Transactions)
@@ -77,6 +82,7 @@
   - [Using a PrivateKey](03TransactionsPrivateKey)
 
 ### Core Modules
+
 - [Overview](04CoreModules)
 - [Exchange](04CoreModulesExchange)
 - [Bank](04CoreModulesBank)
@@ -90,9 +96,11 @@
 - [Peggy](04CoreModulesPeggy)
 
 ### Smart Contracts
+
 - [Overview](07Contracts)
 
 ### Bridge
+
 - [Overview](05Bridge)
 - [Injective <> Ethereum](05BridgeEthereum)
   - [To Injective](05BridgeEthereum#from-ethereum-to-injective)
@@ -100,12 +108,16 @@
 - [Injective <> IBC](05BridgeIBC)
 
 ### Networks
+
 - [Overview](06Networks)
 
 ### Building a DEX
+
 - [Overview](08BuildingADex)
 - [Setup](08BuildingADex#setup)
 - [Wallet Connection](08BuildingADex#connect-to-the-users-wallet)
-  
+
 ### Building UIs
+
 - [Configuring Nuxt](09BuildingUIsConfiguringNuxt)
+- [Configuring React](09BuildingUIsConfiguringReact)
