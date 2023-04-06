@@ -1,72 +1,25 @@
 ## Querying CosmWasm smart contracts
 
-- get the query string payload for getting the allowance for a contract
+We can retrieve data from the smart contract using it's query function with the ChainGrpcWasmApi `fetchSmartContractState` grpc function.
 
 ```ts
-import { QueryContractAllowance } from '@injectivelabs/sdk-ts'
+import { ChainGrpcWasmApi } from "@injectivelabs/sdk-ts";
 
-const query = new QueryContractAllowance({}).toPayload()
+const contractAddress = "inj...";
+const injectiveAddress = "inj...";
 
-console.log(query)
+// update the payload based on the contract's query function and arguments
+const payload = {
+  address: injectiveAddress,
+};
+const query = Buffer.from(JSON.stringify(payload)).toString("base64");
+
+const response = await chainGrpcWasmApi.fetchSmartContractState(
+  contractAddress,
+  query
+);
+
+const data = JSON.parse(Buffer.from(response.data).toString());
+
+console.log(data);
 ```
-
-- Get the query string payload for getting contract state from chain grpc wasm api
-
-```ts
-import { QueryContractConfig } from '@injectivelabs/sdk-ts'
-
-const query = new QueryContractConfig({}).toPayload()
-
-console.log(query)
-```
-
-- Get the query string payload for getting contract marketing info
-
-```ts
-import { QueryContractMarketingInfo } from '@injectivelabs/sdk-ts'
-
-const query = new QueryContractMarketingInfo({}).toPayload()
-
-console.log(query)
-```
-
-- Get the query string payload for getting locked lp funds
-
-```ts
-import { QueryLockedLpFunds } from '@injectivelabs/sdk-ts'
-
-const query = new QueryLockedLpFunds({}).toPayload()
-
-console.log(query)
-```
-
-- Get the query string payload for getting registered contract vaults from the wasm rest client
-
-```ts
-import { QueryRegisteredVaults } from '@injectivelabs/sdk-ts'
-
-const query = new QueryRegisteredVaults({}).toPayload()
-
-console.log(query)
-```
-
-- Get the query string payload for getting the vault market id
-
-```ts
-import { QueryVaultMarketId } from '@injectivelabs/sdk-ts'
-
-const query = new QueryVaultMarketId({}).toPayload()
-
-console.log(query)
-```
-
-- Get the query string payload for getting the vault total LP supply
-
-```ts
-import { QueryVaultTotalLpSupply } from '@injectivelabs/sdk-ts'
-
-const query = new QueryVaultTotalLpSupply({}).toPayload()
-
-console.log(query)
-```
-
