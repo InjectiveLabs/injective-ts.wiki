@@ -166,6 +166,7 @@ There is one optimization that you can to decrease the bundle size - add these r
 
 ```
 "resolutions": {
+  "@ethereumjs/tx": "^4.1.1",
   "**/libsodium": "npm:@bangjelkoski/noop",
   "**/libsodium-wrappers": "npm:@bangjelkoski/noop"
 }

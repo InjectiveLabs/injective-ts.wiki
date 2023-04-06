@@ -18,7 +18,7 @@ const ethereumAddress = '0x...'
 const userDeposits = apolloConsumer.fetchUserDeposits(ethereumAddress)
 
 console.log(userDeposits)
-.```
+```
 
 - Get the user's deposits on ethereum chain at a specific time
 
@@ -35,4 +35,4 @@ const timestamp = 13434333
 const userDeposits = apolloConsumer.fetchUserBridgeDeposits(ethereumAddress, timestamp)
 
 console.log(userDeposits)
-.```
+```
