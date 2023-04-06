@@ -115,10 +115,10 @@
 ### Building dApps
 
 - [Overview](08BuildingDapps)
-- Configuration
+- **Configuration**
   - [Configuring Nuxt](08BuildingDappsConfiguringNuxt)
   - [Configuring React](08BuildingDappsConfiguringReact)
-- Example dApps
+- **Example dApps**
   - [DEX](08BuildingDappsDex)
-  - [Bridge](08BuildingDappsBrdige)
+  - [Bridge](08BuildingDappsBridge)
   - [Simple Smart Contract](08BuildingDappsSc)
