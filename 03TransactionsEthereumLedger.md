@@ -186,6 +186,7 @@ const web3Extension = createWeb3Extension({
 const txRawEip712 = createTxRawEIP712(txRaw, web3Extension)
 
 /** Append Signatures */
+const signatureBuff = Buffer.from(signature.replace('0x', ''), 'hex')
 txRawEip712.signatures = [signatureBuff]
 
 return txRawEip712
@@ -249,7 +250,7 @@ const signTransaction = async (eip712TypedData: any) => {
 	return signature;
 }
 
-const getAcccountDetails = (address: string): BaseAccount => {
+const getAccountDetails = (address: string): BaseAccount => {
 	const chainRestAuthApi = new ChainRestAuthApi(
 	  lcdEndpoint,
 	)
@@ -316,9 +317,9 @@ const { txRaw } = createTransaction({
   signMode: SIGN_AMINO,
   fee: DEFAULT_STD_FEE,
   pubKey: publicKeyBase64,
-  sequence: accountdetails.sequence,
+  sequence: accountDetails.sequence,
   timeoutHeight: timeoutHeight.toNumber(),
-  accountNumber: accountdetails.accountNumber,
+  accountNumber: accountDetails.accountNumber,
   chainId: chainId,
 })
 const web3Extension = createWeb3Extension({
@@ -327,6 +328,7 @@ const web3Extension = createWeb3Extension({
 const txRawEip712 = createTxRawEIP712(txRaw, web3Extension)
 
 /** Append Signatures */
+const signatureBuff = Buffer.from(signature.replace('0x', ''), 'hex')
 txRawEip712.signatures = [signatureBuff]
 
 /** Broadcast the transaction **/
