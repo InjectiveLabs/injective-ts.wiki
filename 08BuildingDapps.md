@@ -13,7 +13,7 @@ Likewise, within this section we are going to explore configuring different UI f
 
 ---
 
-## Dapps
+git add ## Dapps
 
 | Topic                                                 | Description                                                  |
 | ----------------------------------------------------- | ------------------------------------------------------------ |
