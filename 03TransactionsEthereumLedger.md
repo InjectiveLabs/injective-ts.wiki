@@ -234,42 +234,42 @@ const messageHash = (message: any) =>
   )
 
 const signTransaction = async (eip712TypedData: any) => {
-	const transport = /* Get the transport from Ledger */
-	const ledger = new EthereumApp(transport)
-	const derivationPath = /* Get the derivation path for the address */
-	
-	/* eip712TypedData from Step 1 */	
-	const result = await ledger.signEIP712HashedMessage(
-	  derivationPath,
-	  bufferToHex(domainHash(eip712TypedData)),
-	  bufferToHex(messageHash(eip712TypedData)),
-	)
-	const combined = `${result.r}${result.s}${result.v.toString(16)}`
-	const signature = combined.startsWith('0x') ? combined : `0x${combined}`
-	
-	return signature;
+  const transport = /* Get the transport from Ledger */
+  const ledger = new EthereumApp(transport)
+  const derivationPath = /* Get the derivation path for the address */
+    
+  /* eip712TypedData from Step 1 */ 
+  const result = await ledger.signEIP712HashedMessage(
+    derivationPath,
+    bufferToHex(domainHash(eip712TypedData)),
+    bufferToHex(messageHash(eip712TypedData)),
+  )
+  const combined = `${result.r}${result.s}${result.v.toString(16)}`
+  const signature = combined.startsWith('0x') ? combined : `0x${combined}`
+    
+  return signature;
 }
 
 const getAccountDetails = (address: string): BaseAccount => {
-	const chainRestAuthApi = new ChainRestAuthApi(
-	  lcdEndpoint,
-	)
-	const accountDetailsResponse = await chainRestAuthApi.fetchAccount(
-	  address,
-	)
-	const baseAccount = BaseAccount.fromRestApi(accountDetailsResponse)
-	const accountDetails = baseAccount.toAccountDetails()
+  const chainRestAuthApi = new ChainRestAuthApi(
+    lcdEndpoint,
+  )
+  const accountDetailsResponse = await chainRestAuthApi.fetchAccount(
+    address,
+  )
+  const baseAccount = BaseAccount.fromRestApi(accountDetailsResponse)
+  const accountDetails = baseAccount.toAccountDetails()
 
   return accountDetails
 }
 
 const getTimeoutHeight = () => {
-	const chainRestTendermintApi = new ChainRestTendermintApi(
-	  lcdEndpoint,
-	)
-	const latestBlock = await chainRestTendermintApi.fetchLatestBlock()
-	const latestHeight = latestBlock.header.height
-	const timeoutHeight = latestHeight + DEFAULT_BLOCK_TIMEOUT_HEIGHT
+  const chainRestTendermintApi = new ChainRestTendermintApi(
+    lcdEndpoint,
+  )
+  const latestBlock = await chainRestTendermintApi.fetchLatestBlock()
+  const latestHeight = latestBlock.header.height
+  const timeoutHeight = latestHeight + DEFAULT_BLOCK_TIMEOUT_HEIGHT
 
   return timeoutHeight
 }

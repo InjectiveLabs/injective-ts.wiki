@@ -19,15 +19,15 @@ export const msgBroadcastClient = new MsgBroadcaster({
 // Usage Example
 (async () => {
   const signer = 'inj1...'
-	
+  
   const msg = MsgSend.fromJSON({
-	  amount: {
+    amount: {
         denom: 'inj',
         amount: new BigNumberInBase(0.01).toWei().toFixed()
     },
-	  srcInjectiveAddress: signer,
-	  dstInjectiveAddress: 'inj1...',
-	});
+    srcInjectiveAddress: signer,
+    dstInjectiveAddress: 'inj1...',
+  });
 
   // Prepare + Sign + Broadcast the transaction using the Wallet Strategy
   await msgBroadcastClient.broadcast({
@@ -53,15 +53,15 @@ export const msgBroadcasterWithPk = new MsgBroadcasterWithPk({
 // Usage Example
 (async () => {
   const signer = 'inj1...'
-	
+  
   const msg = MsgSend.fromJSON({
-	  amount: {
+    amount: {
         denom: 'inj',
         amount: new BigNumberInBase(0.01).toWei().toFixed()
     },
-	  srcInjectiveAddress: signer,
-	  dstInjectiveAddress: 'inj1...',
-	});
+    srcInjectiveAddress: signer,
+    dstInjectiveAddress: 'inj1...',
+  });
 
   // Prepare + Sign + Broadcast the transaction using the Wallet Strategy
   await msgBroadcasterWithPk.broadcast({
