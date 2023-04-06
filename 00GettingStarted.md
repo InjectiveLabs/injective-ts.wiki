@@ -23,19 +23,6 @@ The purpose of this Wiki is to help developers build decentralized applications 
 
 Learning these concepts can help you be a more efficient dApps developer on top of Injective. We'll keep the explanations brief so only the necessary context is shared with the reader. We encourage developers to explore these concepts more thoroughly at their own convenience. 
 
-### gRPC / Protobuf
-
-gRPC is a modern open source high performance Remote Procedure Call (RPC) framework that can run in any environment. It can efficiently connect services in and across data centers with pluggable support for load balancing, tracing, health checking and authentication. It is also applicable in last mile of distributed computing to connect devices, mobile applications and browsers to backend services.
-
-Protobuf is the most commonly used IDL (Interface Definition Language) for gRPC. It's where you basically store your data and function contracts in the form of a proto file.
-
-```proto
-message Person {
-    required string name = 1;
-    required int32 id = 2;
-    optional string email = 3;
-}
-```
 
 ### Sentry Node
 
@@ -51,11 +38,9 @@ Another benefit of using the Indexer API is streaming. MongoDB can stream update
 
 Finally, the Indexer API can serve historical data or processed data over period of time (ex: for drawing charts, etc).
 
-### Transaction & Messages
+### Transactions
 
-State changes on Injective can be done through transactions. Users create transactions, sign them and broadcast them to Injective. 
-
-To instruct what changes the user wants to do there are pre-defined Messages. These Messages are then packed into a transaction and broadcasted to the chain. 
+Learn more about making transactions on Injective [here](03Transactions).
 
 ### Denom
 
@@ -78,6 +63,20 @@ Token is simply a denom on the Injective chain with some meta information. The m
 Subaccounts or Trading Accounts are a concept that allows you to decouple the funds in the native Injective Bank module (which can be used for staking, bidding on auction, participating in governance, creating markets, etc) into an isolated trading account from which you can execute trades. One Injective address can have unlimited number of trading accounts. The way they are represented is `${ethereumAddress}${subaccountNonce}` where the `ethereumAddress` is the `hex` version of the `bech32` Injective address and the `subaccountNonce` is the nonce represented in 12 bytes. An example trading account at nonce 1 would be `0xc7dca7c15c364865f77a4fb67ab11dc95502e6fe000000000000000000000001`. 
 
 Starting the v1.10.0 chain upgrade, the Bank balance and the default trading account (at nonce = 0) will be merged and the Bank funds will be directly used when executing trades originating from the default trading account. 
+
+### gRPC & Protobuf
+
+gRPC is a modern open source high performance Remote Procedure Call (RPC) framework that can run in any environment. It can efficiently connect services in and across data centers with pluggable support for load balancing, tracing, health checking and authentication. It is also applicable in last mile of distributed computing to connect devices, mobile applications and browsers to backend services.
+
+Protobuf is the most commonly used IDL (Interface Definition Language) for gRPC. It's where you basically store your data and function contracts in the form of a proto file.
+
+```proto
+message Person {
+    required string name = 1;
+    required int32 id = 2;
+    optional string email = 3;
+}
+```
 
 ## Application Concepts
 

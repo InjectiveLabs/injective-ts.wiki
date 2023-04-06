@@ -8,13 +8,13 @@
 
 - [Overview](00GettingStarted)
 - [Technical Concepts](00GettingStarted#technical-concepts)
-  - [gRPC/Protobuff](00GettingStarted#grpc--protobuf)
   - [Sentry Node](00GettingStarted#sentry-node)
   - [Indexer API](00GettingStarted#indexer-api)
-  - [TXs and Messages](00GettingStarted#transaction--messages)
+  - [Transactions](00GettingStarted#transaction--messages)
   - [Denom](00GettingStarted#denom)
   - [Token](00GettingStarted#token)
   - [Trading Account](00GettingStarted#trading-account)
+  - [gRPC & Protobuff](00GettingStarted#grpc--protobuf)
 - [Application Concepts](00GettingStarted#application-concepts)
 
 ### Wallets / Accounts
@@ -111,13 +111,14 @@
 
 - [Overview](06Networks)
 
-### Building a DEX
 
-- [Overview](08BuildingADex)
-- [Setup](08BuildingADex#setup)
-- [Wallet Connection](08BuildingADex#connect-to-the-users-wallet)
+### Building dApps
 
-### Building UIs
-
-- [Configuring Nuxt](09BuildingUIsConfiguringNuxt)
-- [Configuring React](09BuildingUIsConfiguringReact)
+- [Overview](08BuildingDapps)
+- Configuration
+  - [Configuring Nuxt](08BuildingDappsConfiguringNuxt)
+  - [Configuring React](08BuildingDappsConfiguringReact)
+- Example dApps
+  - [DEX](08BuildingDappsDex)
+  - [Bridge](08BuildingDappsBrdige)
+  - [Simple Smart Contract](08BuildingDappsSc)
