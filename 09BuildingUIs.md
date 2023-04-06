@@ -4,7 +4,9 @@ Within this section we are going to explore configuring different UI frameworks 
 
 ## Topics
 
-| Topic                                                 | Description                                                  |
-| ----------------------------------------------------- | ------------------------------------------------------------ |
-| [Configuring Nuxt](09BuildingUIsConfiguringNuxt)      | Configuring Nuxt 3.x + Vite                                  |
+| Topic                                              | Description                 |
+| -------------------------------------------------- | --------------------------- |
+| [Configuring Nuxt](09BuildingUIsConfiguringNuxt)   | Configuring Nuxt 3.x + Vite |
+| [Configuring React](09BuildingUIsConfiguringReact) | Configuring React 18 + Vite |
+
 ---
