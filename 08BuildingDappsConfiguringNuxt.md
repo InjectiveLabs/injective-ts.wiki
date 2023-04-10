@@ -30,6 +30,24 @@ $ yarn add -D @bangjelkoski/vite-plugin-node-polyfills
 
 Make sure you are using the `vue-tsc@^1.2.0`, `nuxt@^3.3.3`, `typescript@^4.9.5` versions. 
 
+**Buffer**
+
+One of the main dependencies for any crypto-related decentralized application is Buffer. To make sure we add Buffer to our project, we can install it as a dependency and then make a Nuxt plugin to import it to the global/window object:
+
+```bash
+$ yarn add buffer
+```
+
+```ts
+// filename - plugins/buffer.client.ts
+export default defineNuxtPlugin(() => {
+  import('buffer/').then((Buffer) => {
+    window.Buffer = window.Buffer || Buffer.default.Buffer
+    globalThis.Buffer = window.Buffer || Buffer.default.Buffer
+  })
+})
+```
+
 ### 4. Using a state management
 
 If you are going to use `pinia` as state management, add it to your packages:
@@ -66,25 +84,8 @@ Then, we need to configure the `tsconfig.json` if you are using TypeScript (reco
 }
 ```
 
-### 6. Buffer
 
-One of the main dependencies for any crypto-related decentralized application is Buffer. To make sure we add Buffer to our project, we can install it as a dependency and then make a Nuxt plugin to import it to the global/window object:
-
-```bash
-$ yarn add buffer
-```
-
-```ts
-// filename - plugins/buffer.client.ts
-export default defineNuxtPlugin(() => {
-  import('buffer/').then((Buffer) => {
-    window.Buffer = window.Buffer || Buffer.default.Buffer
-    globalThis.Buffer = window.Buffer || Buffer.default.Buffer
-  })
-})
-```
-
-### 7. nuxt.config.ts / packages.json
+### 6. nuxt.config.ts / packages.json
 
 Before we boot our application, we need to set everything up in the `nuxt.config.ts`, the main configuration point for every Nuxt 3 application. Let's see a reference `nuxt.config.ts` and explain every line using comments so its easier for developers to understand.
 
@@ -172,6 +173,6 @@ There is one optimization that you can to decrease the bundle size - add these r
 }
 ```
 
-### 8. Booting our app
+### 7. Booting our app
 
 Finally, you can start your app locally using `yarn dev` or generate static pages using `yarn generate` which you can deploy to any static page hosting like Netlify, Vercel, etc. 

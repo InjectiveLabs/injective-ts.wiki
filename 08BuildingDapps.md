@@ -15,7 +15,7 @@ Within this section we are going to explore configuring different UI frameworks 
 
 ---
 
-git add ## Dapps
+## Dapps
 
 | Topic                                                 | Description                                                  |
 | ----------------------------------------------------- | ------------------------------------------------------------ |
