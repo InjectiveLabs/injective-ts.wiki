@@ -35,22 +35,23 @@ console.log(market)
 - fetch a market's orders
 
 ```ts
-import { PaginationOption, SpotOrderSide, IndexerGrpcSpotApi } from '@injectivelabs/sdk-ts'
+import { PaginationOption, IndexerGrpcSpotApi } from '@injectivelabs/sdk-ts'
+import { OrderSide } from '@injectivelabs/ts-types'
 import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
 
 const endpoints = getNetworkEndpoints(Network.TestnetK8s)
 const indexerGrpcSpotApi = new IndexerGrpcSpotApi(endpoints.indexer)
 
 const marketId = '0x...' /* optional param */
-const orderSide = SpotOrderSide.Buy /* optional param */
+const orderSide = OrderSide.Buy /* optional param */
 const subaccountId = '0x...' /* optional param */
-const paginationOption = {...} as PaginationOption /* optional param */
+const pagination = {...} as PaginationOption /* optional param */
 
 const orders = await indexerGrpcSpotApi.fetchOrders({
   marketId,
   orderSide,
   subaccountId,
-  paginationOption
+  pagination
 })
 
 console.log(orders)
@@ -62,10 +63,10 @@ console.log(orders)
 import {
   TradeDirection,
   PaginationOption,
-  SpotOrderSide,
   TradeExecutionType,
   IndexerGrpcSpotApi
 } from '@injectivelabs/sdk-ts'
+import { OrderSide } from '@injectivelabs/ts-types'
 import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
 
 const endpoints = getNetworkEndpoints(Network.TestnetK8s)
@@ -73,10 +74,10 @@ const indexerGrpcSpotApi = new IndexerGrpcSpotApi(endpoints.indexer)
 
 const marketIds = ['0x...'] /* optional param */
 const executionTypes = [TradeExecutionType.Market] /* optional param */
-const orderTypes = SpotOrderSide.Buy /* optional param */
+const orderTypes = OrderSide.Buy /* optional param */
 const direction = TradeDirection.Buy /* optional param */
 const subaccountId = '0x...' /* optional param */
-const paginationOption = {...} as PaginationOption /* optional param */
+const pagination = {...} as PaginationOption /* optional param */
 
 const orderHistory = await indexerGrpcSpotApi.fetchOrderHistory({
   marketIds,
@@ -84,7 +85,7 @@ const orderHistory = await indexerGrpcSpotApi.fetchOrderHistory({
   orderTypes,
   direction,
   subaccountId,
-  paginationOption
+  pagination
 })
 
 console.log(orderHistory)
@@ -108,14 +109,14 @@ const marketId = '0x...' /* optional param */
 const executionTypes = [TradeExecutionType.Market] /* optional param */
 const direction = TradeDirection.Buy /* optional param */
 const subaccountId = '0x...'/* optional param */
-const paginationOption = {...} as PaginationOption /* optional param */
+const pagination = {...} as PaginationOption /* optional param */
 
 const trades = await indexerGrpcSpotApi.fetchTrades({
   marketId,
   executionTypes,
   direction,
   subaccountId,
-  paginationOption
+  pagination
 })
 
 console.log(trades)
@@ -135,12 +136,12 @@ const indexerGrpcSpotApi = new IndexerGrpcSpotApi(endpoints.indexer)
 
 const marketId = '0x...' /* optional param */
 const subaccountId = '0x...' /* optional param */
-const paginationOption = {...} as PaginationOption /* optional param */
+const pagination = {...} as PaginationOption /* optional param */
 
 const subaccountOrders = await indexerGrpcSpotApi.fetchSubaccountOrdersList({
   marketId,
   subaccountId,
-  paginationOption
+  pagination
 })
 
 console.log(subaccountOrders)
@@ -164,14 +165,14 @@ const marketId = '0x...' /* optional param */
 const subaccountId = '0x...' /* optional param */
 const executionType = TradeExecutionType.LimitFill /* optional param */
 const direction = TradeDirection.Sell /* optional param */
-const paginationOption = {...} as PaginationOption /* optional param */
+const pagination = {...} as PaginationOption /* optional param */
 
 const subaccountTrades = await indexerGrpcSpotApi.fetchSubaccountTradesList({
   marketId,
   subaccountId,
   executionType,
   direction,
-  paginationOption
+  pagination
 })
 
 console.log(subaccountTrades)

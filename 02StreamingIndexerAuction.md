@@ -18,7 +18,6 @@ const callback = (bids) => {
 }
 
 const streamFnArgs = {
-  accountAddress,
   callback
 }
 

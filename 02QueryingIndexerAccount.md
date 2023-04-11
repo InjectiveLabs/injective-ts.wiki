@@ -30,7 +30,7 @@ const indexerGrpcAccountApi = new IndexerGrpcAccountApi(endpoints.indexer)
 const injectiveAddress = 'inj...'
 const epoch = -1 // current epoch
 
-const tradingRewards = await indexerGrpcAccountApi.fetchTradingRewardsHistory({
+const tradingRewards = await indexerGrpcAccountApi.fetchRewards({
   address: injectiveAddress,
   epoch
 })

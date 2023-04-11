@@ -82,22 +82,23 @@ console.log(orderbook)
 - fetch a market's orders
 
 ```ts
-import { PaginationOption, DerivativeOrderSide, IndexerGrpcDerivativesApi } from '@injectivelabs/sdk-ts'
+import { PaginationOption, IndexerGrpcDerivativesApi } from '@injectivelabs/sdk-ts'
+import { OrderSide } from '@injectivelabs/ts-types'
 import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
 
 const endpoints = getNetworkEndpoints(Network.TestnetK8s)
 const indexerGrpcDerivativesApi = new IndexerGrpcDerivativesApi(endpoints.indexer)
 
 const marketId = '0x...' /* optional param */
-const orderSide = DerivativeOrderSide.Buy /* optional param */
+const orderSide = OrderSide.Buy /* optional param */
 const subaccountId = '0x...' /* optional param */
-const paginationOption = {...} as PaginationOption /* optional param */
+const pagination = {...} as PaginationOption /* optional param */
 
 const orders = await indexerGrpcDerivativesApi.fetchOrders({
   marketId,
   orderSide,
   subaccountId,
-  paginationOption
+  pagination
 })
 
 console.log(orders)
@@ -109,10 +110,10 @@ console.log(orders)
 import {
   TradeDirection,
   PaginationOption,
-  DerivativeOrderSide,
   TradeExecutionType,
   IndexerGrpcDerivativesApi
 } from '@injectivelabs/sdk-ts'
+import { OrderSide } from '@injectivelabs/ts-types'
 import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
 
 const endpoints = getNetworkEndpoints(Network.TestnetK8s)
@@ -120,10 +121,10 @@ const indexerGrpcDerivativesApi = new IndexerGrpcDerivativesApi(endpoints.indexe
 
 const marketIds = ['0x...'] /* optional param */
 const executionTypes = [TradeExecutionType.Market] /* optional param */
-const orderTypes = DerivativeOrderSide.StopBuy /* optional param */
+const orderTypes = OrderSide.StopBuy /* optional param */
 const direction = TradeDirection.Buy /* optional param */
 const subaccountId = '0x...' /* optional param */
-const paginationOption = {...} as PaginationOption /* optional param */
+const pagination = {...} as PaginationOption /* optional param */
 
 const orderHistory = await indexerGrpcDerivativesApi.fetchOrderHistory({
   marketIds,
@@ -131,7 +132,7 @@ const orderHistory = await indexerGrpcDerivativesApi.fetchOrderHistory({
   orderTypes,
   direction,
   subaccountId,
-  paginationOption
+  pagination
 })
 
 console.log(orderHistory)
@@ -153,13 +154,13 @@ const indexerGrpcDerivativesApi = new IndexerGrpcDerivativesApi(endpoints.indexe
 const marketIds = ['0x...'] /* optional param */
 const direction = TradeDirection.Buy /* optional param */
 const subaccountId = '0x...' /* optional param */
-const paginationOption = {...} as PaginationOption /* optional param */
+const pagination = {...} as PaginationOption /* optional param */
 
 const positions = await indexerGrpcDerivativesApi.fetchPositions({
   marketIds,
   direction,
   subaccountId,
-  paginationOption
+  pagination
 })
 
 console.log(positions)
@@ -183,14 +184,14 @@ const marketId = '0x...' /* optional param */
 const executionTypes = [TradeExecutionType.Market] /* optional param */
 const direction = TradeDirection.Buy /* optional param */
 const subaccountId = '0x...'/* optional param */
-const paginationOption = {...} as PaginationOption /* optional param */
+const pagination = {...} as PaginationOption /* optional param */
 
 const trades = await indexerGrpcDerivativesApi.fetchTrades({
   marketId,
   executionTypes,
   direction,
   subaccountId,
-  paginationOption
+  pagination
 })
 
 console.log(trades)
@@ -209,11 +210,11 @@ const endpoints = getNetworkEndpoints(Network.TestnetK8s)
 const indexerGrpcDerivativesApi = new IndexerGrpcDerivativesApi(endpoints.indexer)
 
 const marketIds = ['0x...'] /* optional param */
-const paginationOption = {...} as PaginationOption /* optional param */
+const pagination = {...} as PaginationOption /* optional param */
 
 const fundingPayments = await indexerGrpcDerivativesApi.fetchFundingPayments({
   marketIds,
-  paginationOption
+  pagination
 })
 
 console.log(fundingPayments)
@@ -232,11 +233,11 @@ const endpoints = getNetworkEndpoints(Network.TestnetK8s)
 const indexerGrpcDerivativesApi = new IndexerGrpcDerivativesApi(endpoints.indexer)
 
 const marketId = '0x...' /* optional param */
-const paginationOption = {...} as PaginationOption /* optional param */
+const pagination = {...} as PaginationOption /* optional param */
 
 const fundingRates = await indexerGrpcDerivativesApi.fetchFundingRates({
   marketId,
-  paginationOption
+  pagination
 })
 
 console.log(fundingRates)
@@ -256,12 +257,12 @@ const indexerGrpcDerivativesApi = new IndexerGrpcDerivativesApi(endpoints.indexe
 
 const marketId = '0x...' /* optional param */
 const subaccountId = '0x...' /* optional param */
-const paginationOption = {...} as PaginationOption /* optional param */
+const pagination = {...} as PaginationOption /* optional param */
 
 const subaccountOrders = await indexerGrpcDerivativesApi.fetchSubaccountOrdersList({
   marketId,
   subaccountId,
-  paginationOption
+  pagination
 })
 
 console.log(subaccountOrders)
@@ -285,14 +286,14 @@ const marketId = '0x...' /* optional param */
 const subaccountId = '0x...' /* optional param */
 const executionType = TradeExecutionType.LimitFill /* optional param */
 const direction = TradeDirection.Sell /* optional param */
-const paginationOption = {...} as PaginationOption /* optional param */
+const pagination = {...} as PaginationOption /* optional param */
 
 const subaccountTrades = await indexerGrpcDerivativesApi.fetchSubaccountTradesList({
   marketId,
   subaccountId,
   executionType,
   direction,
-  paginationOption
+  pagination
 })
 
 console.log(subaccountTrades)
