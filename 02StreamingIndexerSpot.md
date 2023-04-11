@@ -30,7 +30,8 @@ streamFn(streamFnArgs)
 - stream spot orders
 
 ```ts
-import { SpotOrderSide, IndexerGrpcSpotsStream } from '@injectivelabs/sdk-ts'
+import { IndexerGrpcSpotsStream } from '@injectivelabs/sdk-ts'
+import { OrderSide } from '@injectivelabs/ts-types'
 import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
 
 const endpoints = getNetworkEndpoints(Network.TestnetK8s)
@@ -38,7 +39,7 @@ const indexerGrpcSpotStream = new IndexerGrpcSpotsStream(endpoints.indexer)
 
 const marketId = '0x...'
 const subaccountId = '0x...' /* optional param */
-const orderSide = SpotOrderSide.Buy /* optional param */
+const orderSide = OrderSide.Buy /* optional param */
 
 const streamFn = indexerGrpcSpotStream.streamSpotOrders.bind(indexerGrpcSpotStream)
 
@@ -62,9 +63,9 @@ streamFn(streamFnArgs)
 import {
   TradeDirection,
   TradeExecutionType,
-  SpotOrderSide,
   IndexerGrpcSpotStream
 } from '@injectivelabs/sdk-ts'
+import { OrderSide } from '@injectivelabs/ts-types'
 import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
 
 const endpoints = getNetworkEndpoints(Network.TestnetK8s)
@@ -72,7 +73,7 @@ const indexerGrpcSpotStream = new IndexerGrpcSpotStream(endpoints.indexer)
 
 const marketId = '0x...' /* optional param */
 const subaccountId = '0x...' /* optional param */
-const orderTypes = [SpotOrderSide.Buy] /* optional param */
+const orderTypes = [OrderSide.Buy] /* optional param */
 const executionTypes = [TradeExecutionType.Market] /* optional param */
 const direction = TradeDirection.Buy /* optional param*/
 
