@@ -41,11 +41,11 @@ import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
 const endpoints = getNetworkEndpoints(Network.TestnetK8s)
 const chainGrpcBankApi = new ChainGrpcBankApi(endpoints.grpc)
 
-const cosmosAddress = 'cosmos...' /* example is using Cosmos Hub */
-const denom = 'uatom'
+const injectiveAddress = 'inj1' /* example is using Cosmos Hub */
+const denom = 'inj'
 
 const balance = await chainGrpcBankApi.fetchBalance({
-  accountAddress: cosmosAddress,
+  accountAddress: injectiveAddress,
   denom
 })
 
