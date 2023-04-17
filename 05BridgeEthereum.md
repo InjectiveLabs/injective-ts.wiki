@@ -28,13 +28,13 @@ To transfer from Ethereum to Injective you have to make a Web3 Transaction and i
 
 Couple of notes about the examples above: 
 
-- The destination address (if you want to build the transaction yourself) is in this format
-
+- The destination address (if you want to build the transaction yourself) is in the following format
 ```ts
   "0x000000000000000000000000{ETHEREUM_ADDRESS_HERE_WITHOUT_0X_PREFIX}"
   // example
   "0x000000000000000000000000e28b3b32b6c345a34ff64674606124dd5aceca30"
 ```
+where the Ethereum address is the corresponding Ethereum address of the destination Injective address.
 
 - `const web3 = walletStrategy.getWeb3()` `walletStrategy` is an abstraction that we’ve built which supports a lot of wallets which can be used to sign and broadcast transactions (both on Ethereum and on the Injective Chain), more details can be found in the documentation of the npm package [@injectivelabs/wallet-ts](https://github.com/InjectiveLabs/injective-ts/blob/master/packages/wallet-ts). Obviously, this is just an example and you can use the web3 package directly, or any web3 provider to handle the transaction.
 
