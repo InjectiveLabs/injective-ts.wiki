@@ -22,20 +22,28 @@ On a basic level, the Peggy module mints new tokens on the Injective Chain upon 
 
 To transfer from Ethereum to Injective you have to make a Web3 Transaction and interact with the Peggy contract on Ethereum. There are two steps required to make a transfer:
 
-1. As we are basically locking our ERC20 assets on the Peggy Contract which lives on Ethereum, we need to set an allowance for the assets we are transferring to the Peggy Contract. We have an [example](https://github.com/InjectiveLabs/injective-ts/blob/5ebc62502e713740a3b5dea83ee1c14a33c4ccd2/packages/sdk-ui-ts/src/web3/Web3Client.ts#L66-L109) here about how to make this transaction and you can use any web3 provider to sign and broadcast the transaction to the Ethereum Network.
+1. As we are basically locking our ERC20 assets on the Peggy Contract which lives on Ethereum, we need to set an allowance for the assets we are transferring to the Peggy Contract. We have an [example](https://github.com/InjectiveLabs/injective-ts/blob/1fbc2577b9278a62d1676041d6e502e12f5880a8/packages/sdk-ui-ts/src/services/web3/Web3Composer.ts#L41-L91) here about how to make this transaction and you can use any web3 provider to sign and broadcast the transaction to the Ethereum Network.
    
-2. After the allowance is set, we need to call the `sendToInjective` function on the Peggy Contract with the desired amount and asset that we want to transfer to the Injective Chain, an example can be found [here](https://github.com/InjectiveLabs/injective-ts/blob/5ebc62502e713740a3b5dea83ee1c14a33c4ccd2/packages/sdk-ui-ts/src/web3/Web3Client.ts#L165-L217). Once we get the transaction, we can use a web3 provider to sign and broadcast the transaction to the Ethereum Network. Once the transaction is confirmed, it’ll take a couple of minutes for the assets to show on the Injective Chain.
+2. After the allowance is set, we need to call the `sendToInjective` function on the Peggy Contract with the desired amount and asset that we want to transfer to the Injective Chain, an example can be found [here](hhttps://github.com/InjectiveLabs/injective-ts/blob/1fbc2577b9278a62d1676041d6e502e12f5880a8/packages/sdk-ui-ts/src/services/web3/Web3Composer.ts#L93-L156). Once we get the transaction, we can use a web3 provider to sign and broadcast the transaction to the Ethereum Network. Once the transaction is confirmed, it’ll take a couple of minutes for the assets to show on the Injective Chain. 
 
 Couple of notes about the examples above: 
 
-- `const web3 = walletStrategy.getWeb3()` `walletStrategy` is an abstraction that we’ve built which supports a lot of wallets which can be used to sign and broadcast transactions (both on Ethereum and on the Injective Chain), more details can be found in the documentation of the npm package `[@injectivelabs/wallet-ts](https://github.com/InjectiveLabs/injective-ts/blob/master/packages/wallet-ts)`. Obviously, this is just an example and you can use the web3 package directly, or any web3 provider to handle the transaction.
+- The destination address (if you want to build the transaction yourself) is in this format
+
+```ts
+  "0x000000000000000000000000{ETHEREUM_ADDRESS_HERE_WITHOUT_0X_PREFIX}"
+  // example
+  "0x000000000000000000000000e28b3b32b6c345a34ff64674606124dd5aceca30"
+```
+
+- `const web3 = walletStrategy.getWeb3()` `walletStrategy` is an abstraction that we’ve built which supports a lot of wallets which can be used to sign and broadcast transactions (both on Ethereum and on the Injective Chain), more details can be found in the documentation of the npm package [@injectivelabs/wallet-ts](https://github.com/InjectiveLabs/injective-ts/blob/master/packages/wallet-ts). Obviously, this is just an example and you can use the web3 package directly, or any web3 provider to handle the transaction.
 
 ```ts
 import { PeggyContract } from '@injectivelabs/contracts'
 
 const contract = new PeggyContract({
-  address: peggyContractAddress,
   ethereumChainId,
+  address: peggyContractAddress,
   web3: web3 as any,
 })
 ```
