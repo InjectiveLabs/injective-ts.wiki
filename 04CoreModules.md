@@ -16,3 +16,4 @@ Within this section we are going to explore the core modules of the Injective ch
 | [Gov Module](04CoreModulesGov)                   | Used for on-chain governance                       |
 | [Insurance Module](04CoreModulesInsurance)       | Used for on-chain insurance funds                  |
 | [Wasm Module](04CoreModulesWasm)                 | Used for interacting with the Cosmwasm Layer       |
+| [Authz Module](04CoreModulesAuthz)               | Used for granting account priveledges              |

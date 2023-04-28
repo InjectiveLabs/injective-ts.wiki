@@ -5,7 +5,7 @@ The exchange protocol enables traders to create and trade on arbitrary spot and 
 
 ## Messages
 
-Let's explore (and provide examples) the Messages that the Exchange module exports and we can use to interact with the Injective chain. 
+Let's explore (and provide examples) the Messages that the Exchange module exports and we can use to interact with the Injective chain.
 
 ### MsgDeposit
 
@@ -14,7 +14,6 @@ This Message is used to send coins from the Bank module to a wallet's subaccount
 ```ts
 import { MsgDeposit, MsgBroadcasterWithPk, getEthereumAddress } from '@injectivelabs/sdk-ts'
 import { BigNumberInBase } from '@injectivelabs/utils'
-import { ChainId } from '@injectivelabs/ts-types'
 import { Network, getNetworkEndpoints } from '@injectivelabs/networks'
 
 const privateKey = '0x...'
@@ -38,7 +37,7 @@ const msg = MsgDeposit.fromJSON({
 
 const txHash = await new MsgBroadcasterWithPk({
   privateKey,
-  chainId: ChainId.Testnet,
+  network: Network.Testnet,
   endpoints: getNetworkEndpoints(Network.Testnet)
 }).broadcast({
   msgs: msg,
@@ -55,7 +54,6 @@ This Message is used to send coins from the wallet's subaccount back to the user
 ```ts
 import { MsgWithdraw, MsgBroadcasterWithPk, getEthereumAddress } from '@injectivelabs/sdk-ts'
 import { BigNumberInBase } from '@injectivelabs/utils'
-import { ChainId } from '@injectivelabs/ts-types'
 import { Network, getNetworkEndpoints } from '@injectivelabs/networks'
 
 const privateKey = '0x...'
@@ -79,7 +77,7 @@ const msg = MsgWithdraw.fromJSON({
 
 const txHash = await new MsgBroadcasterWithPk({
   privateKey,
-  chainId: ChainId.Testnet,
+  network: Network.Testnet,
   endpoints: getNetworkEndpoints(Network.Testnet)
 }).broadcast({
   msgs: msg,
@@ -91,17 +89,16 @@ console.log(txHash)
 
 ### MsgCreateSpotLimitOrder
 
-This Message is used to create a spot limit order 
+This Message is used to create a spot limit order
 
 ```ts
-import { 
-  MsgCreateSpotLimitOrder, 
-  MsgBroadcasterWithPk, 
-  getEthereumAddress, 
-  getDerivativeMarketTensMultiplier 
+import {
+  MsgCreateSpotLimitOrder,
+  MsgBroadcasterWithPk,
+  getEthereumAddress,
+  getDerivativeMarketTensMultiplier
 } from '@injectivelabs/sdk-ts'
 import { BigNumberInBase, spotPriceToChainPriceToFixed, spotQuantityToChainQuantityToFixed } from '@injectivelabs/utils'
-import { ChainId } from '@injectivelabs/ts-types'
 import { Network, getNetworkEndpoints } from '@injectivelabs/networks'
 
 const privateKey = '0x...'
@@ -148,7 +145,7 @@ const msg = MsgCreateSpotLimitOrder.fromJSON({
 
 const txHash = await new MsgBroadcasterWithPk({
   privateKey,
-  chainId: ChainId.Testnet,
+  network: Network.Testnet,
   endpoints: getNetworkEndpoints(Network.Testnet)
 }).broadcast({
   msgs: msg,
@@ -160,17 +157,16 @@ console.log(txHash)
 
 ### MsgCreateSpotMarketOrder
 
-This Message is used to create a spot market order 
+This Message is used to create a spot market order
 
 ```ts
-import { 
-  MsgCreateSpotMarketOrder, 
-  MsgBroadcasterWithPk, 
+import {
+  MsgCreateSpotMarketOrder,
+  MsgBroadcasterWithPk,
   getEthereumAddress,
-  getDerivativeMarketTensMultiplier 
+  getDerivativeMarketTensMultiplier
 } from '@injectivelabs/sdk-ts'
 import { BigNumberInBase, spotPriceToChainPriceToFixed, spotQuantityToChainQuantityToFixed } from '@injectivelabs/utils'
-import { ChainId } from '@injectivelabs/ts-types'
 import { Network, getNetworkEndpoints } from '@injectivelabs/networks'
 
 const privateKey = '0x...'
@@ -216,7 +212,7 @@ const msg = MsgCreateSpotMarketOrder.fromJSON({
 
 const txHash = await new MsgBroadcasterWithPk({
   privateKey,
-  chainId: ChainId.Testnet,
+  network: Network.Testnet,
   endpoints: getNetworkEndpoints(Network.Testnet)
 }).broadcast({
   msgs: msg,
@@ -228,22 +224,21 @@ console.log(txHash)
 
 ### MsgCreateDerivativeLimitOrder
 
-This Message is used to create a derivative limit order 
+This Message is used to create a derivative limit order
 
 ```ts
-import { 
-  MsgCreateDerivativeLimitOrder, 
-  MsgBroadcasterWithPk, 
+import {
+  MsgCreateDerivativeLimitOrder,
+  MsgBroadcasterWithPk,
   getEthereumAddress,
   getDerivativeMarketTensMultiplier
 } from '@injectivelabs/sdk-ts'
-import { 
-  BigNumberInBase, 
-  derivativePriceToChainPriceToFixed, 
+import {
+  BigNumberInBase,
+  derivativePriceToChainPriceToFixed,
   derivativeQuantityToChainQuantityToFixed,
   derivativeMarginToChainMarginToFixed
 } from '@injectivelabs/utils'
-import { ChainId } from '@injectivelabs/ts-types'
 import { Network, getNetworkEndpoints } from '@injectivelabs/networks'
 
 const privateKey = '0x...'
@@ -289,7 +284,7 @@ const msg = MsgCreateDerivativeLimitOrder.fromJSON(
 
 const txHash = await new MsgBroadcasterWithPk({
   privateKey,
-  chainId: ChainId.Testnet,
+  network: Network.Testnet,
   endpoints: getNetworkEndpoints(Network.Testnet)
 }).broadcast({
   msgs: msg,
@@ -301,22 +296,21 @@ console.log(txHash)
 
 ### MsgCreateDerivativeMarketOrder
 
-This Message is used to create a derivative market order 
+This Message is used to create a derivative market order
 
 ```ts
-import { 
-  MsgCreateDerivativeMarketOrder, 
-  MsgBroadcasterWithPk, 
+import {
+  MsgCreateDerivativeMarketOrder,
+  MsgBroadcasterWithPk,
   getEthereumAddress,
   getDerivativeMarketTensMultiplier
 } from '@injectivelabs/sdk-ts'
-import { 
-  BigNumberInBase, 
-  derivativePriceToChainPriceToFixed, 
+import {
+  BigNumberInBase,
+  derivativePriceToChainPriceToFixed,
   derivativeQuantityToChainQuantityToFixed,
   derivativeMarginToChainMarginToFixed
 } from '@injectivelabs/utils'
-import { ChainId } from '@injectivelabs/ts-types'
 import { Network, getNetworkEndpoints } from '@injectivelabs/networks'
 
 const privateKey = '0x...'
@@ -351,7 +345,7 @@ const msg = MsgCreateDerivativeMarketOrder.fromJSON(
     tensMultiplier: market.priceTensMultiplier,
     quoteDecimals: market.quoteDecimals
   }),
-  quantity: derivativeQuantityToChainQuantityToFixed({ 
+  quantity: derivativeQuantityToChainQuantityToFixed({
     value: order.quantity,
     tensMultiplier: market.quantityTensMultiplier,
   }),
@@ -367,7 +361,7 @@ const msg = MsgCreateDerivativeMarketOrder.fromJSON(
 
 const txHash = await new MsgBroadcasterWithPk({
   privateKey,
-  chainId: ChainId.Testnet,
+  network: Network.Testnet,
   endpoints: getNetworkEndpoints(Network.Testnet)
 }).broadcast({
   msgs: msg,
@@ -382,19 +376,18 @@ console.log(txHash)
 This Message is used to batch update orders on the chain
 
 ```ts
-import { 
-  MsgBatchUpdateOrders, 
-  MsgBroadcasterWithPk, 
+import {
+  MsgBatchUpdateOrders,
+  MsgBroadcasterWithPk,
   getEthereumAddress,
   getDerivativeMarketTensMultiplier
 } from '@injectivelabs/sdk-ts'
-import { 
-  BigNumberInBase, 
-  derivativePriceToChainPriceToFixed, 
+import {
+  BigNumberInBase,
+  derivativePriceToChainPriceToFixed,
   derivativeQuantityToChainQuantityToFixed,
   derivativeMarginToChainMarginToFixed
 } from '@injectivelabs/utils'
-import { ChainId } from '@injectivelabs/ts-types'
 import { Network, getNetworkEndpoints } from '@injectivelabs/networks'
 
 const privateKey = '0x...'
@@ -475,10 +468,105 @@ const msg = MsgBatchUpdateOrders.fromJSON({
 
 const txHash = await new MsgBroadcasterWithPk({
   privateKey,
-  chainId: ChainId.Testnet,
+  network: Network.Testnet,
   endpoints: getNetworkEndpoints(Network.Testnet)
 }).broadcast({
   msgs: msg,
+  injectiveAddress,
+})
+
+console.log(txHash)
+```
+
+### MsgBatchCancelSpotOrders
+
+This Message is used to batch cancel spot orders on the chain
+
+```ts
+import { MsgBatchCancelSpotOrders, MsgBroadcasterWithPk } from '@injectivelabs/sdk-ts'
+import { Network, getNetworkEndpoints } from '@injectivelabs/networks'
+
+const privateKey = '0x...'
+const injectiveAddress = 'inj1...'
+const orders = [
+  {
+  marketId: '0x...',
+  subaccountId: '0x...',
+  orderHash: '0x...'
+  },
+  {
+  marketId: '0x...',
+  subaccountId: '0x...',
+  orderHash: '0x...'
+  }
+]
+
+const messages = orders.map((order) =>
+  MsgBatchCancelSpotOrders.fromJSON({
+    injectiveAddress,
+    orders: [
+      {
+        marketId: order.marketId,
+        subaccountId: order.subaccountId,
+        orderHash: order.orderHash
+      }
+    ]
+  })
+)
+
+const txHash = await new MsgBroadcasterWithPk({
+  privateKey,
+  network: Network.Testnet,
+  endpoints: getNetworkEndpoints(Network.Testnet)
+}).broadcast({
+  msgs: messages,
+  injectiveAddress,
+})
+
+console.log(txHash)
+```
+
+This Message is used to batch cancel spot orders on the chain
+### MsgBatchCancelDerivativeOrders
+
+```ts
+import { MsgBatchCancelDerivativeOrders, MsgBroadcasterWithPk } from '@injectivelabs/sdk-ts'
+import { Network, getNetworkEndpoints } from '@injectivelabs/networks'
+
+const privateKey = '0x...'
+const injectiveAddress = 'inj1...'
+const orders = [
+  {
+  marketId: '0x...',
+  subaccountId: '0x...',
+  orderHash: '0x...'
+  },
+  {
+  marketId: '0x...',
+  subaccountId: '0x...',
+  orderHash: '0x...'
+  }
+]
+
+const messages = orders.map((order) =>
+  MsgBatchCancelDerivativeOrders.fromJSON({
+    injectiveAddress,
+    orders: [
+      {
+        marketId: order.marketId,
+        subaccountId: order.subaccountId,
+        orderHash: order.orderHash
+      }
+    ]
+  })
+)
+
+const txHash = await new MsgBroadcasterWithPk({
+  privateKey,
+  network: Network.Testnet,
+  endpoints: getNetworkEndpoints(Network.Testnet)
+}).broadcast({
+  msgs: messages,
   injectiveAddress,
 })
 
