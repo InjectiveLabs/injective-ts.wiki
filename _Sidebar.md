@@ -111,6 +111,10 @@
 
 - [Overview](06Networks)
 
+### Token Metadata
+
+- [Overview](09TokenMetadata)
+
 
 ### Building dApps
 
