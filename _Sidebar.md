@@ -40,9 +40,9 @@
   - [Oracle Api](02QueryingChainOracle#querying-via-the-oracle-api)
   - [Peggy Api](02QueryingChainPeggy#querying-via-the-peggy-api)
   - [Staking](02QueryingChainStaking#querying-the-staking-module)
+  - [Tendermint Api](02QueryingChainTendermint#querying-via-the-tendermint-api)
   - [Wasm](02QueryingChainWasm#querying-the-wasm-module)
   - [Wasmx](02QueryingChainWasmX#querying-the-wasmX-module)
-  - [Tendermint Api](02QueryingChainTendermint#querying-via-the-tendermint-api)
 - [Indexer API](02QueryingAPI)
   - [Accounts](02QueryingIndexerAccount#querying-the-accounts-module)
   - [Auction](02QueryingIndexerAuction#querying-the-auction-module)
@@ -64,8 +64,6 @@
   - [Oracle](02StreamingIndexerOracle#streaming-the-oracle-module)
   - [Portfolio](02StreamingIndexerPortfolio#streaming-the-portfolio-module)
   - [Spot](02StreamingIndexerSpot#streaming-the-spot-module)
-- [Querying Ethereum from the Graph](02QueryingEthereum)
-- [CosmWasm Query Payloads](02QueryingCosmWasm)
 
 ### Transactions
 
@@ -107,6 +105,7 @@
   - [To Injective](05BridgeEthereum#from-ethereum-to-injective)
   - [From Ethereum](05BridgeEthereum#from-injective-to-ethereum)
 - [Injective <> IBC](05BridgeIBC)
+- [Injective <> Wormhole](05BridgeWormhole)
 
 ### Networks
 
