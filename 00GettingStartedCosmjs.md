@@ -81,6 +81,7 @@ import { getStdFee } from "@injectivelabs/utils";
   const privateKeyHash = process.env.PRIVATE_KEY as string;
   const privateKey = PrivateKey.fromHex(privateKeyHash);
   const injectiveAddress = privateKey.toBech32();
+
   const wallet = (await InjectiveDirectEthSecp256k1Wallet.fromKey(
     Buffer.from(privateKeyHash, "hex")
   )) as OfflineDirectSigner;
@@ -97,6 +98,7 @@ import { getStdFee } from "@injectivelabs/utils";
     denom: "inj",
     amount: "1000000000",
   };
+  
   const txResponse = await client.sendTokens(
     account.address,
     recipient,
