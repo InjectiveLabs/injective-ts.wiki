@@ -16,6 +16,7 @@
   - [Trading Account](00GettingStarted#trading-account)
   - [gRPC & Protobuff](00GettingStarted#grpc--protobuf)
 - [Application Concepts](00GettingStarted#application-concepts)
+  - [Token Factory](00GettingStarted#token-factory)
 
 ### Wallets / Accounts
 
