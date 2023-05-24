@@ -17,6 +17,7 @@
   - [gRPC & Protobuff](00GettingStarted#grpc--protobuf)
 - [Application Concepts](00GettingStarted#application-concepts)
   - [Token Factory](00GettingStarted#token-factory)
+- [CosmJs](00GettingStartedCosmjs)
 
 ### Wallets / Accounts
 
@@ -31,18 +32,18 @@
   - [Auction](02QueryingChainAuction#querying-the-auction-module)
   - [Auth](02QueryingChainAuth#querying-the-auth-module)
   - [Bank](02QueryingChainBank#querying-the-bank-module)
-  - [Distribution Api](02QueryingChainBank#querying-via-the-distribution-api)
+  - [Distribution](02QueryingChainBank#querying-via-the-distribution-api)
   - [Exchange](02QueryingChainExchange#querying-the-exchange-module)
   - [Governance](02QueryingChainGov#querying-the-governance-module)
-  - [IBC Api](02QueryingChainIBC#querying-via-the-IBC-api)
-  - [Insurance Fund Api](02QueryingChainInsuranceFund#querying-via-the-insurance-fund-api)
+  - [IBC](02QueryingChainIBC#querying-via-the-IBC-api)
+  - [Insurance Fund](02QueryingChainInsuranceFund#querying-via-the-insurance-fund-api)
   - [Mint](02QueryingChainMint#querying-the-mint-module)
-  - [Oracle Api](02QueryingChainOracle#querying-via-the-oracle-api)
-  - [Peggy Api](02QueryingChainPeggy#querying-via-the-peggy-api)
+  - [Oracle](02QueryingChainOracle#querying-via-the-oracle-api)
+  - [Peggy](02QueryingChainPeggy#querying-via-the-peggy-api)
   - [Staking](02QueryingChainStaking#querying-the-staking-module)
+  - [Tendermint](02QueryingChainTendermint#querying-via-the-tendermint-api)
   - [Wasm](02QueryingChainWasm#querying-the-wasm-module)
   - [Wasmx](02QueryingChainWasmX#querying-the-wasmX-module)
-  - [Tendermint Api](02QueryingChainTendermint#querying-via-the-tendermint-api)
 - [Indexer API](02QueryingAPI)
   - [Accounts](02QueryingIndexerAccount#querying-the-accounts-module)
   - [Auction](02QueryingIndexerAuction#querying-the-auction-module)
@@ -64,8 +65,6 @@
   - [Oracle](02StreamingIndexerOracle#streaming-the-oracle-module)
   - [Portfolio](02StreamingIndexerPortfolio#streaming-the-portfolio-module)
   - [Spot](02StreamingIndexerSpot#streaming-the-spot-module)
-- [Querying Ethereum from the Graph](02QueryingEthereum)
-- [CosmWasm Query Payloads](02QueryingCosmWasm)
 
 ### Transactions
 
@@ -107,10 +106,15 @@
   - [To Injective](05BridgeEthereum#from-ethereum-to-injective)
   - [From Ethereum](05BridgeEthereum#from-injective-to-ethereum)
 - [Injective <> IBC](05BridgeIBC)
+- [Injective <> Wormhole](05BridgeWormhole)
 
 ### Networks
 
 - [Overview](06Networks)
+
+### Token Metadata
+
+- [Overview](09TokenMetadata)
 
 
 ### Building dApps
