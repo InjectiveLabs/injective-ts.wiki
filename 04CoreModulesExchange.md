@@ -572,3 +572,33 @@ const txHash = await new MsgBroadcasterWithPk({
 
 console.log(txHash)
 ```
+
+
+### MsgRewardsOptOut
+
+This Message is used to opt out of the Trade & Earn program.
+
+```ts
+import {
+  MsgRewardsOptOut,
+  MsgBroadcasterWithPk,
+} from '@injectivelabs/sdk-ts'
+import { Network, getNetworkEndpoints } from '@injectivelabs/networks'
+
+const privateKey = '0x...'
+const injectiveAddress = 'inj...'
+
+const msg = MsgRewardsOptOut.fromJSON(
+ { sender: injectiveAddress })
+
+const txHash = await new MsgBroadcasterWithPk({
+  privateKey,
+  network: Network.Testnet,
+  endpoints: getNetworkEndpoints(Network.Testnet)
+}).broadcast({
+  msgs: msg,
+  injectiveAddress,
+})
+
+console.log(txHash)
+```
