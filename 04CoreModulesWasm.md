@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/core-modules/wasm](https://docs.ts.injective.network/core-modules/wasm)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/core-modules/wasm](https://docs.ts.injective.network/core-modules/wasm) :warning:**
 
 The `wasm` module is heart of interacting with the wasm smart contracts deployed on the injective chain, here you can find a list of [smart contracts](https://explorer.injective.network/contracts/) that are deployed on the Injective chain.
 

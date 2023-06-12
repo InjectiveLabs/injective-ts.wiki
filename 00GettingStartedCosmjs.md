@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/readme/getting-started-cosmjs](https://docs.ts.injective.network/readme/getting-started-cosmjs)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/readme/getting-started-cosmjs](https://docs.ts.injective.network/readme/getting-started-cosmjs):warning:**
 
 Injective is not natively supported on the `@cosmjs` packages. It's highly recommended to use our `@injectivelabs` packages to interact with Injective.
 

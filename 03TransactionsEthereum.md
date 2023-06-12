@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/transactions/ethereum](https://docs.ts.injective.network/transactions/ethereum)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/transactions/ethereum](https://docs.ts.injective.network/transactions/ethereum) :warning:**
 
 Every transaction on Injective follows the same flow. The flow consists of three steps: preparing, signing and broadcasting the transaction. Let's dive into each step separately and explain the process in-depth (including examples) so we can understand the whole transaction flow.
 

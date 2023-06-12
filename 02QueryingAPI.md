@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-api](https://docs.ts.injective.network/querying/querying-api)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-api](https://docs.ts.injective.network/querying/querying-api) :warning:**
 
 ## Querying the Indexer
 

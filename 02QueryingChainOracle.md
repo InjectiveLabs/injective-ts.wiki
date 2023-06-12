@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-chain/querying-chain-oracle](https://docs.ts.injective.network/querying/querying-chain/querying-chain-oracle)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-chain/querying-chain-oracle](https://docs.ts.injective.network/querying/querying-chain/querying-chain-oracle) :warning:**
 
 Example code snippets to query the chain via the oracle api.
 

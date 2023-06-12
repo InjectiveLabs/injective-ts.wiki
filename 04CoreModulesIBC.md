@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/core-modules/ibc](https://docs.ts.injective.network/core-modules/ibc)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/core-modules/ibc](https://docs.ts.injective.network/core-modules/ibc) :warning:**
 
 ### MsgTransfer
 

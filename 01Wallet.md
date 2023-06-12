@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/wallet](https://docs.ts.injective.network/wallet)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/wallet](https://docs.ts.injective.network/wallet) :warning:**
 
 Injective defines its own custom `Account` type that uses Ethereum's ECDSA secp256k1 curve for keys. In simple words said, it means that Injective's Account is native (compatible) with Ethereum accounts. This allows users to use Ethereum native wallets to interact with Injective.
 

@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-chain/querying-chain-insurance-funds](https://docs.ts.injective.network/querying/querying-chain/querying-chain-insurance-funds)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-chain/querying-chain-insurance-funds](https://docs.ts.injective.network/querying/querying-chain/querying-chain-insurance-funds) :warning:**
 
 Example code snippets to query data related to the insurance fund on chain.
 

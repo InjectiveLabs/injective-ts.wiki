@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/core-modules/authz](https://docs.ts.injective.network/core-modules/authz)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/core-modules/authz](https://docs.ts.injective.network/core-modules/authz) :warning:**
 
 The `authz` module is an implementation of a Cosmos SDK module, per ADR 30, that allows granting arbitrary privileges from one account (the granter) to another account (the grantee).
 

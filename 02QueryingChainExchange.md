@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-chain/querying-chain-exchange](https://docs.ts.injective.network/querying/querying-chain/querying-chain-exchange)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-chain/querying-chain-exchange](https://docs.ts.injective.network/querying/querying-chain/querying-chain-exchange) :warning:**
 
 Example code snippets to query the exchange module on the chain.
 

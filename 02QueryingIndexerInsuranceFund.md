@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-api/querying-indexer-insurance-funds](https://docs.ts.injective.network/querying/querying-api/querying-indexer-insurance-funds)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-api/querying-indexer-insurance-funds](https://docs.ts.injective.network/querying/querying-api/querying-indexer-insurance-funds) :warning:**
 
 Example code snippets to query the indexer for insurance fund module related data.
 

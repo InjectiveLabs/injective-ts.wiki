@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-chain/querying-chain-distribution](https://docs.ts.injective.network/querying/querying-chain/querying-chain-distribution)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-chain/querying-chain-distribution](https://docs.ts.injective.network/querying/querying-chain/querying-chain-distribution) :warning:**
 
 Example code snippets to query data related to delegating to validators from the chain.
 

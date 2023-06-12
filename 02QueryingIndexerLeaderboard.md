@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-api/querying-indexer-leaderboard](https://docs.ts.injective.network/querying/querying-api/querying-indexer-leaderboard)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-api/querying-indexer-leaderboard](https://docs.ts.injective.network/querying/querying-api/querying-indexer-leaderboard) :warning:**
 
 Example code snippets to query the indexer for leaderboard module related data.
 

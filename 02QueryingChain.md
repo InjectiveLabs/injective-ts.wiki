@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-chain](https://docs.ts.injective.network/querying/querying-chain)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-chain](https://docs.ts.injective.network/querying/querying-chain) :warning:**
 
 ## Querying the Chain
 

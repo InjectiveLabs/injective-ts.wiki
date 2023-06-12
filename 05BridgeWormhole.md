@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/bridge/wormhole](https://docs.ts.injective.network/bridge/wormhole)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/bridge/wormhole](https://docs.ts.injective.network/bridge/wormhole) :warning:**
 
 🚧 🚧 🚧 🚧 🚧 🚧 🚧 🚧 🚧 🚧 🚧 🚧 🚧 🚧 🚧 🚧 🚧 🚧 🚧 🚧 🚧 🚧 🚧
 

@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/transactions/msgbroadcaster](https://docs.ts.injective.network/transactions/msgbroadcaster)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/transactions/msgbroadcaster](https://docs.ts.injective.network/transactions/msgbroadcaster) :warning:**
 
 The `MsgBroadcast`er abstraction class is a way to broadcast transactions on Injective with ease. With it, you can just pass a Message that you want to be packed in a transaction and the signer address and the transaction will be prepared, signed and broadcasted.
 

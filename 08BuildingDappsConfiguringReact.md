@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/building-dapps/configuring-react](https://docs.ts.injective.network/building-dapps/configuring-react)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/building-dapps/configuring-react](https://docs.ts.injective.network/building-dapps/configuring-react) :warning:**
 
 # React - Library for building user interfaces
 

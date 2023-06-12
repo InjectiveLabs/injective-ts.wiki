@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/transactions/ethereum/ethereum-ledger](https://docs.ts.injective.network/transactions/ethereum/ethereum-ledger)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/transactions/ethereum/ethereum-ledger](https://docs.ts.injective.network/transactions/ethereum/ethereum-ledger) :warning:**
 
 # Signing Transactions on Injective using Ledger
 

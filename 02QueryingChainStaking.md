@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-chain/querying-chain-staking](https://docs.ts.injective.network/querying/querying-chain/querying-chain-staking)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-chain/querying-chain-staking](https://docs.ts.injective.network/querying/querying-chain/querying-chain-staking) :warning:**
 
 Example code snippets to query the chain's staking module
 

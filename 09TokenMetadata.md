@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/readme/token-metadata](https://docs.ts.injective.network/readme/token-metadata)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/readme/token-metadata](https://docs.ts.injective.network/readme/token-metadata) :warning:**
 
 Assets on Injective are represented as denoms. Denoms (and the amounts) are not human readable and this is why we need to have a way to "attach" token metadata information for a particular denom. This is achievable using the `@injectivelabs/token-metadata` package.
 

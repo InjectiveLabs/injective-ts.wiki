@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/transactions](https://docs.ts.injective.network/transactions)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/transactions](https://docs.ts.injective.network/transactions) :warning:**
 
 _Pre-requisite reading:_ [Cosmos SDK Transactions](https://docs.cosmos.network/main/core/transactions.html)
 

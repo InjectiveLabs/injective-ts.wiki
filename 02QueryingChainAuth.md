@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-chain/querying-chain-auth-module](https://docs.ts.injective.network/querying/querying-chain/querying-chain-auth-module)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-chain/querying-chain-auth-module](https://docs.ts.injective.network/querying/querying-chain/querying-chain-auth-module) :warning:**
 
 Example code snippets to query the auth module on the chain.
 

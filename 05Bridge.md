@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/bridge](https://docs.ts.injective.network/bridge)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/bridge](https://docs.ts.injective.network/bridge) :warning:**
 
 Injective is a blockchain built specifically to support financial applications. A key strength of Injective is its ability to perform seamless cross-chain transactions with the majority of popular blockchains.
 

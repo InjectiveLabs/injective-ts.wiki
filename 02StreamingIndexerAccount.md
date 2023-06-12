@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-api/streaming/streaming-indexer-account](https://docs.ts.injective.network/querying/querying-api/streaming/streaming-indexer-account)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-api/streaming/streaming-indexer-account](https://docs.ts.injective.network/querying/querying-api/streaming/streaming-indexer-account) :warning:**
 
 Example code snippets to stream from the indexer for subaccount related data.
 

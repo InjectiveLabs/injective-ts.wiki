@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-api/querying-indexer-mito](https://docs.ts.injective.network/querying/querying-api/querying-indexer-mito)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-api/querying-indexer-mito](https://docs.ts.injective.network/querying/querying-api/querying-indexer-mito) :warning:**
 
 Example code snippets to query the indexer for the ninja vault module related data.
 

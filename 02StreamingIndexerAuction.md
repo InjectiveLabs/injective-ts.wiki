@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-api/streaming/streaming-indexer-auction](https://docs.ts.injective.network/querying/querying-api/streaming/streaming-indexer-auction)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-api/streaming/streaming-indexer-auction](https://docs.ts.injective.network/querying/querying-api/streaming/streaming-indexer-auction) :warning:**
 
 Example code snippets to stream from the indexer for auction module related data.
 

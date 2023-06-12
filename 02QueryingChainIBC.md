@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-chain/querying-chain-ibc](https://docs.ts.injective.network/querying/querying-chain/querying-chain-ibc)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-chain/querying-chain-ibc](https://docs.ts.injective.network/querying/querying-chain/querying-chain-ibc) :warning:**
 
 Example code snippets to query the chain for IBC related data.
 

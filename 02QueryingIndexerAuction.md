@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-api/querying-indexer-auction](https://docs.ts.injective.network/querying/querying-api/querying-indexer-auction)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-api/querying-indexer-auction](https://docs.ts.injective.network/querying/querying-api/querying-indexer-auction) :warning:**
 
 Example code snippets to query the indexer for auction module related data.
 

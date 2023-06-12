@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-chain/querying-chain-mint](https://docs.ts.injective.network/querying/querying-chain/querying-chain-mint)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-chain/querying-chain-mint](https://docs.ts.injective.network/querying/querying-chain/querying-chain-mint) :warning:**
 
 Example code snippets to query the mint module on the chain.
 

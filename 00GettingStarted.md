@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+:warning: The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
 
 The purpose of this Wiki is to help developers build decentralized applications on top of Injective. Let's dive a bit deeper into each section and explain its purpose so its easier to get the bigger picture.
 

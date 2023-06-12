@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/building-dapps/configuring-nuxt](https://docs.ts.injective.network/building-dapps/configuring-nuxt)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/building-dapps/configuring-nuxt](https://docs.ts.injective.network/building-dapps/configuring-nuxt) :warning:**
 
 # Nuxt3 - The Intuitive Web Framework
 

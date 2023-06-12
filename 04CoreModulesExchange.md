@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/core-modules/exchange](https://docs.ts.injective.network/core-modules/exchange)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/core-modules/exchange](https://docs.ts.injective.network/core-modules/exchange) :warning:**
 
 The `exchange` module is the heart of the Injective Chain which enables fully decentralized spot and derivative exchange.
 It is the sine qua non module of the chain and integrates tightly with the `auction`, `insurance`, `oracle`, and `peggy` modules.

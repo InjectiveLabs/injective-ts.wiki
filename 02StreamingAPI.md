@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-api/streaming](https://docs.ts.injective.network/querying/querying-api/streaming)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-api/streaming](https://docs.ts.injective.network/querying/querying-api/streaming) :warning:**
 
 ## Streaming the Indexer
 

@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/building-dapps/dapps-examples/dex](https://docs.ts.injective.network/)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/building-dapps/dapps-examples/dex](https://docs.ts.injective.network/) :warning:**
 
 Within these short series we are going to showcase how easy it is to build a DEX on top of Injective. There is an open-sourced [DEX](https://github.com/InjectiveLabs/injective-dex) which everyone can reference and use to build on top of Injective. For those who want to start from scratch, this is the right place to start.
 

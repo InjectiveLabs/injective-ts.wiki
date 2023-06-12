@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-api/streaming/streaming-indexer-spot](https://docs.ts.injective.network/querying/querying-api/streaming/streaming-indexer-spot)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-api/streaming/streaming-indexer-spot](https://docs.ts.injective.network/querying/querying-api/streaming/streaming-indexer-spot) :warning:**
 
 Example code snippets to stream from the indexer for spot market module related data.
 

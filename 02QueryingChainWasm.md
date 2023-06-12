@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-chain/querying-chain-wasm](https://docs.ts.injective.network/querying/querying-chain/querying-chain-wasm)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-chain/querying-chain-wasm](https://docs.ts.injective.network/querying/querying-chain/querying-chain-wasm) :warning:**
 
 Example code snippets to query the wasm module on chain
 

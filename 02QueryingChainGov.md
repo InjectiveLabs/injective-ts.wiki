@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-chain/querying-chain-governance](https://docs.ts.injective.network/querying/querying-chain/querying-chain-governance)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-chain/querying-chain-governance](https://docs.ts.injective.network/querying/querying-chain/querying-chain-governance) :warning:**
 
 Example code snippets to query the governance module on the chain.
 

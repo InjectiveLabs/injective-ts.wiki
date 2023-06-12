@@ -1,4 +1,4 @@
-### :warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-ethereum](https://docs.ts.injective.network/querying/querying-ethereum)
+**:warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-ethereum](https://docs.ts.injective.network/querying/querying-ethereum) :warning:**
 
 ## Querying Ethereum
 
