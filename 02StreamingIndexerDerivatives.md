@@ -1,3 +1,5 @@
+## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+
 Example code snippets to query the indexer for derivative module related data.
 
 ### Using gRPC Stream
@@ -5,56 +7,64 @@ Example code snippets to query the indexer for derivative module related data.
 - stream the derivatives orderbook
 
 ```ts
-import { IndexerGrpcDerivativesStream } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcDerivativesStream } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcDerivativesStream = new IndexerGrpcDerivativesStream(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcDerivativesStream = new IndexerGrpcDerivativesStream(
+  endpoints.indexer
+);
 
-const marketIds = ['0x...']
+const marketIds = ["0x..."];
 
-const streamFn = indexerGrpcDerivativesStream.streamDerivativeOrderbookV2.bind(indexerGrpcDerivativesStream)
+const streamFn = indexerGrpcDerivativesStream.streamDerivativeOrderbookV2.bind(
+  indexerGrpcDerivativesStream
+);
 
 const callback = (orderbooks) => {
-  console.log(orderbooks)
-}
+  console.log(orderbooks);
+};
 
 const streamFnArgs = {
   marketIds,
-  callback
-}
+  callback,
+};
 
-streamFn(streamFnArgs)
+streamFn(streamFnArgs);
 ```
 
 - stream derivative orders
 
 ```ts
-import { IndexerGrpcDerivativesStream } from '@injectivelabs/sdk-ts'
-import { OrderSide } from '@injectivelabs/ts-types'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcDerivativesStream } from "@injectivelabs/sdk-ts";
+import { OrderSide } from "@injectivelabs/ts-types";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcDerivativesStream = new IndexerGrpcDerivativesStream(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcDerivativesStream = new IndexerGrpcDerivativesStream(
+  endpoints.indexer
+);
 
-const marketId = '0x...'
-const subaccountId = '0x...' /* optional param */
-const orderSide = OrderSide.Buy /* optional param */
+const marketId = "0x...";
+const subaccountId = "0x..."; /* optional param */
+const orderSide = OrderSide.Buy; /* optional param */
 
-const streamFn = indexerGrpcDerivativesStream.streamDerivativeOrders.bind(indexerGrpcDerivativesStream)
+const streamFn = indexerGrpcDerivativesStream.streamDerivativeOrders.bind(
+  indexerGrpcDerivativesStream
+);
 
 const callback = (orders) => {
-  console.log(orders)
-}
+  console.log(orders);
+};
 
 const streamFnArgs = {
   marketId,
   subaccountId,
   orderside,
-  callback
-}
+  callback,
+};
 
-streamFn(streamFnArgs)
+streamFn(streamFnArgs);
 ```
 
 - stream derivative order history
@@ -63,25 +73,29 @@ streamFn(streamFnArgs)
 import {
   TradeDirection,
   TradeExecutionType,
-  IndexerGrpcDerivativesStream
-} from '@injectivelabs/sdk-ts'
-import { OrderSide } from '@injectivelabs/ts-types'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+  IndexerGrpcDerivativesStream,
+} from "@injectivelabs/sdk-ts";
+import { OrderSide } from "@injectivelabs/ts-types";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcDerivativesStream = new IndexerGrpcDerivativesStream(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcDerivativesStream = new IndexerGrpcDerivativesStream(
+  endpoints.indexer
+);
 
-const marketId = '0x...' /* optional param */
-const subaccountId = '0x...' /* optional param */
-const orderTypes = [OrderSide.Buy] /* optional param */
-const executionTypes = [TradeExecutionType.Market] /* optional param */
-const direction = TradeDirection.Buy /* optional param*/
+const marketId = "0x..."; /* optional param */
+const subaccountId = "0x..."; /* optional param */
+const orderTypes = [OrderSide.Buy]; /* optional param */
+const executionTypes = [TradeExecutionType.Market]; /* optional param */
+const direction = TradeDirection.Buy; /* optional param*/
 
-const streamFn = indexerGrpcDerivativesStream.streamDerivativeOrderHistory.bind(indexerGrpcDerivativesStream)
+const streamFn = indexerGrpcDerivativesStream.streamDerivativeOrderHistory.bind(
+  indexerGrpcDerivativesStream
+);
 
 const callback = (orderHistory) => {
-  console.log(orderHistory)
-}
+  console.log(orderHistory);
+};
 
 const streamFnArgs = {
   marketId,
@@ -89,10 +103,10 @@ const streamFnArgs = {
   orderTypes,
   executionTypes,
   direction,
-  callback
-}
+  callback,
+};
 
-streamFn(streamFnArgs)
+streamFn(streamFnArgs);
 ```
 
 - stream derivative trades
@@ -134,82 +148,89 @@ streamFn(streamFnArgs)
 - stream derivative positions
 
 ```ts
-import {
-  IndexerGrpcDerivativesStream
-} from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcDerivativesStream } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcDerivativesStream = new IndexerGrpcDerivativesStream(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcDerivativesStream = new IndexerGrpcDerivativesStream(
+  endpoints.indexer
+);
 
-const marketId = '0x...' /* optional param */
-const subaccountId = '0x...' /* optional param */
+const marketId = "0x..."; /* optional param */
+const subaccountId = "0x..."; /* optional param */
 
-const streamFn = indexerGrpcDerivativesStream.streamDerivativePositions.bind(indexerGrpcDerivativesStream)
+const streamFn = indexerGrpcDerivativesStream.streamDerivativePositions.bind(
+  indexerGrpcDerivativesStream
+);
 
 const callback = (positions) => {
-  console.log(positions)
-}
+  console.log(positions);
+};
 
 const streamFnArgs = {
   marketId,
   subaccountId,
-  callback
-}
+  callback,
+};
 
-streamFn(streamFnArgs)
+streamFn(streamFnArgs);
 ```
 
 - stream markets
 
 ```ts
-import {
-  IndexerGrpcDerivativesStream
-} from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcDerivativesStream } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcDerivativesStream = new IndexerGrpcDerivativesStream(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcDerivativesStream = new IndexerGrpcDerivativesStream(
+  endpoints.indexer
+);
 
-const marketIds = ['0x...'] /* optional param */
+const marketIds = ["0x..."]; /* optional param */
 
-const streamFn = indexerGrpcDerivativesStream.streamDerivativeMarket.bind(indexerGrpcDerivativesStream)
+const streamFn = indexerGrpcDerivativesStream.streamDerivativeMarket.bind(
+  indexerGrpcDerivativesStream
+);
 
 const callback = (markets) => {
-  console.log(markets)
-}
+  console.log(markets);
+};
 
 const streamFnArgs = {
   marketIds,
-  callback
-}
+  callback,
+};
 
-streamFn(streamFnArgs)
+streamFn(streamFnArgs);
 ```
 
 - stream orderbook updates
 
 ```ts
-import {
-  IndexerGrpcDerivativesStream
-} from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcDerivativesStream } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcDerivativesStream = new IndexerGrpcDerivativesStream(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcDerivativesStream = new IndexerGrpcDerivativesStream(
+  endpoints.indexer
+);
 
-const marketIds = ['0x...']
+const marketIds = ["0x..."];
 
-const streamFn = indexerGrpcDerivativesStream.streamDerivativeOrderbookUpdate.bind(indexerGrpcDerivativesStream)
+const streamFn =
+  indexerGrpcDerivativesStream.streamDerivativeOrderbookUpdate.bind(
+    indexerGrpcDerivativesStream
+  );
 
 const callback = (orderbookUpdates) => {
-  console.log(orderbookUpdates)
-}
+  console.log(orderbookUpdates);
+};
 
 const streamFnArgs = {
   marketIds,
-  callback
-}
+  callback,
+};
 
-streamFn(streamFnArgs)
+streamFn(streamFnArgs);
 ```

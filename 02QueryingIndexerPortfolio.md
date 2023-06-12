@@ -1,3 +1,5 @@
+## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+
 Example code snippets to query the indexer for portfolio module related data.
 
 ### Using gRPC
@@ -5,15 +7,19 @@ Example code snippets to query the indexer for portfolio module related data.
 - Get a portfolio based off injective address, such as bank balances and subaccount balances
 
 ```ts
-import { IndexerGrpcAccountPortfolioApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcAccountPortfolioApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcAccountPortfolioApi = new IndexerGrpcAccountPortfolioApi(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcAccountPortfolioApi = new IndexerGrpcAccountPortfolioApi(
+  endpoints.indexer
+);
 
-const injectiveAddress = 'inj...'
+const injectiveAddress = "inj...";
 
-const portfolio = await indexerGrpcAccountPortfolioApi.fetchAccountPortfolio(injectiveAddress)
+const portfolio = await indexerGrpcAccountPortfolioApi.fetchAccountPortfolio(
+  injectiveAddress
+);
 
-console.log(portfolio)
+console.log(portfolio);
 ```

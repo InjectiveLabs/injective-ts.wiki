@@ -1,3 +1,5 @@
+## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+
 Example code snippets to query the indexer for transaction module related data.
 
 ### Using gRPC
@@ -155,13 +157,15 @@ console.log(broadcastCosmosTxResponse)
 - get the fee payer
 
 ```ts
-import { IndexerGrpcTransactionApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcTransactionApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcTransactionApi = new IndexerGrpcTransactionApi(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcTransactionApi = new IndexerGrpcTransactionApi(
+  endpoints.indexer
+);
 
-const feePayer = await indexerGrpcTransactionApi.fetchFeePayer()
+const feePayer = await indexerGrpcTransactionApi.fetchFeePayer();
 
-console.log(feePayer)
+console.log(feePayer);
 ```

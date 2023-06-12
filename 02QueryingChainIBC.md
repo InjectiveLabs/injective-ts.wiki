@@ -1,33 +1,34 @@
-Example code snippets to query the chain for IBC related data.
+## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
 
+Example code snippets to query the chain for IBC related data.
 
 ### Using gRPC
 
 - Get the denom trace from the IBC hash
 
 ```ts
-import { ChainGrpcIbcApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { ChainGrpcIbcApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const chainGrpcIbcApi = new ChainGrpcIbcApi(endpoints.grpc)
-const hash = '...'
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const chainGrpcIbcApi = new ChainGrpcIbcApi(endpoints.grpc);
+const hash = "...";
 
-const denomTrace = await chainGrpcIbcApi.fetchDenomTrace(hash)
+const denomTrace = await chainGrpcIbcApi.fetchDenomTrace(hash);
 
-console.log(denomTrace)
+console.log(denomTrace);
 ```
 
 - Get a list of denom traces
 
 ```ts
-import { ChainGrpcIbcApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { ChainGrpcIbcApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const chainGrpcIbcApi = new ChainGrpcIbcApi(endpoints.grpc)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const chainGrpcIbcApi = new ChainGrpcIbcApi(endpoints.grpc);
 
-const denomTraces = await chainGrpcIbcApi.fetchDenomsTrace()
+const denomTraces = await chainGrpcIbcApi.fetchDenomsTrace();
 
-console.log(denomTraces)
+console.log(denomTraces);
 ```

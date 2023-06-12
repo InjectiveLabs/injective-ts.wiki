@@ -1,3 +1,5 @@
+## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+
 Example code snippets to query the indexer for oracle module related data.
 
 ### Using gRPC Stream
@@ -5,46 +7,50 @@ Example code snippets to query the indexer for oracle module related data.
 - stream oracle prices
 
 ```ts
-import { IndexerGrpcOracleStream } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcOracleStream } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcOracleStream = new IndexerGrpcOracleStream(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcOracleStream = new IndexerGrpcOracleStream(endpoints.indexer);
 
-const streamFn = indexerGrpcOracleStream.streamOraclePrices.bind(indexerGrpcOracleStream)
+const streamFn = indexerGrpcOracleStream.streamOraclePrices.bind(
+  indexerGrpcOracleStream
+);
 
 const callback = (oraclePrices) => {
-  console.log(oraclePrices)
-}
+  console.log(oraclePrices);
+};
 
 const streamFnArgs = {
-  callback
-}
+  callback,
+};
 
-streamFn(streamFnArgs)
+streamFn(streamFnArgs);
 ```
 
 - stream oracle prices by market
 
 ```ts
-import { IndexerGrpcOracleStream } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcOracleStream } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcOracleStream = new IndexerGrpcOracleStream(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcOracleStream = new IndexerGrpcOracleStream(endpoints.indexer);
 
-const marketIds = ['0x...'] /* optional param */
+const marketIds = ["0x..."]; /* optional param */
 
-const streamFn = indexerGrpcOracleStream.streamOraclePricesByMarkets.bind(indexerGrpcOracleStream)
+const streamFn = indexerGrpcOracleStream.streamOraclePricesByMarkets.bind(
+  indexerGrpcOracleStream
+);
 
 const callback = (oraclePrices) => {
-  console.log(oraclePrices)
-}
+  console.log(oraclePrices);
+};
 
 const streamFnArgs = {
   marketIds,
-  callback
-}
+  callback,
+};
 
-streamFn(streamFnArgs)
+streamFn(streamFnArgs);
 ```

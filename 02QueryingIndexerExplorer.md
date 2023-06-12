@@ -1,3 +1,5 @@
+## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+
 Example code snippets to query the indexer for explorer module related data.
 
 ### Using gRPC
@@ -5,205 +7,211 @@ Example code snippets to query the indexer for explorer module related data.
 - Get a tx by hash
 
 ```ts
-import { IndexerGrpcExplorerApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcExplorerApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcExplorerApi = new IndexerGrpcExplorerApi(endpoints.explorer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcExplorerApi = new IndexerGrpcExplorerApi(endpoints.explorer);
 
-const txsHash = '...'
+const txsHash = "...";
 
-const transaction = await indexerGrpcExplorerApi.fetchTxByHash(txsHash)
+const transaction = await indexerGrpcExplorerApi.fetchTxByHash(txsHash);
 
-console.log(transaction)
+console.log(transaction);
 ```
 
 - Get an account tx by address
 
 ```ts
-import { IndexerGrpcExplorerApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcExplorerApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcExplorerApi = new IndexerGrpcExplorerApi(endpoints.explorer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcExplorerApi = new IndexerGrpcExplorerApi(endpoints.explorer);
 
-const injectiveAddress = 'inj...'
+const injectiveAddress = "inj...";
 
-const account = await indexerGrpcExplorerApi.fetchAccountTx({ injectiveAddress })
+const account = await indexerGrpcExplorerApi.fetchAccountTx({
+  injectiveAddress,
+});
 
-console.log(account)
+console.log(account);
 ```
 
 - Get a validator by address
 
 ```ts
-import { IndexerGrpcExplorerApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcExplorerApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcExplorerApi = new IndexerGrpcExplorerApi(endpoints.explorer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcExplorerApi = new IndexerGrpcExplorerApi(endpoints.explorer);
 
-const validatorAddress = 'injvaloper...'
+const validatorAddress = "injvaloper...";
 
-const validator = await indexerGrpcExplorerApi.fetchValidator(validatorAddress)
+const validator = await indexerGrpcExplorerApi.fetchValidator(validatorAddress);
 
-console.log(validator)
+console.log(validator);
 ```
 
 - Get a validator's uptime by address
 
 ```ts
-import { IndexerGrpcExplorerApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcExplorerApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcExplorerApi = new IndexerGrpcExplorerApi(endpoints.explorer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcExplorerApi = new IndexerGrpcExplorerApi(endpoints.explorer);
 
-const validatorAddress = 'injvaloper...'
+const validatorAddress = "injvaloper...";
 
-const validatorUptime = await indexerGrpcExplorerApi.fetchValidatorUptime(validatorAddress)
+const validatorUptime = await indexerGrpcExplorerApi.fetchValidatorUptime(
+  validatorAddress
+);
 
-console.log(validatorUptime)
+console.log(validatorUptime);
 ```
 
 - Get a validator's uptime by address
 
 ```ts
-import { IndexerGrpcExplorerApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcExplorerApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcExplorerApi = new IndexerGrpcExplorerApi(endpoints.explorer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcExplorerApi = new IndexerGrpcExplorerApi(endpoints.explorer);
 
-const validatorAddress = 'injvaloper...'
+const validatorAddress = "injvaloper...";
 
-const validatorUptime = await indexerGrpcExplorerApi.fetchValidatorUptime(validatorAddress)
+const validatorUptime = await indexerGrpcExplorerApi.fetchValidatorUptime(
+  validatorAddress
+);
 
-console.log(validatorUptime)
+console.log(validatorUptime);
 ```
 
 - Get peggy deposit transactions from ethereum
 
 ```ts
-import { IndexerGrpcExplorerApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcExplorerApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcExplorerApi = new IndexerGrpcExplorerApi(endpoints.explorer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcExplorerApi = new IndexerGrpcExplorerApi(endpoints.explorer);
 
-const sender = '0x...' /* optional parameter */
-const receiver = 'inj...' /* optional parameter */
-const limit = 100 /* optional pagination parameter */
-const skip = 20 /* optional pagination parameter */
+const sender = "0x..."; /* optional parameter */
+const receiver = "inj..."; /* optional parameter */
+const limit = 100; /* optional pagination parameter */
+const skip = 20; /* optional pagination parameter */
 
 const peggyDeposits = await indexerGrpcExplorerApi.fetchPeggyDepositTxs({
   sender,
   receiver,
   limit,
-  skip
-})
+  skip,
+});
 
-console.log(peggyDeposits)
+console.log(peggyDeposits);
 ```
 
 - Get peggy withdrawal transactions to ethereum
 
 ```ts
-import { IndexerGrpcExplorerApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcExplorerApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcExplorerApi = new IndexerGrpcExplorerApi(endpoints.explorer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcExplorerApi = new IndexerGrpcExplorerApi(endpoints.explorer);
 
-const receiver = '0x...' /* optional parameter */
-const sender = 'inj...' /* optional parameter */
-const limit = 100 /* optional pagination parameter */
-const skip = 20 /* optional pagination parameter */
+const receiver = "0x..."; /* optional parameter */
+const sender = "inj..."; /* optional parameter */
+const limit = 100; /* optional pagination parameter */
+const skip = 20; /* optional pagination parameter */
 
 const peggyWithdrawals = await indexerGrpcExplorerApi.fetchPeggyWithdrawalTxs({
   sender,
   receiver,
   limit,
-  skip
-})
+  skip,
+});
 
-console.log(peggyWithdrawals)
+console.log(peggyWithdrawals);
 ```
 
 - Get blocks
 
 ```ts
-import { IndexerGrpcExplorerApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcExplorerApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcExplorerApi = new IndexerGrpcExplorerApi(endpoints.explorer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcExplorerApi = new IndexerGrpcExplorerApi(endpoints.explorer);
 
-const after = 30 /* optional pagination parameter */
-const limit = 100 /* optional pagination parameter */
+const after = 30; /* optional pagination parameter */
+const limit = 100; /* optional pagination parameter */
 
 const blocks = await indexerGrpcExplorerApi.fetchBlocks({
   after,
-  limit
-})
+  limit,
+});
 
-console.log(blocks)
+console.log(blocks);
 ```
 
 - Get block by id
 
 ```ts
-import { IndexerGrpcExplorerApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcExplorerApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcExplorerApi = new IndexerGrpcExplorerApi(endpoints.explorer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcExplorerApi = new IndexerGrpcExplorerApi(endpoints.explorer);
 
-const id = 123
+const id = 123;
 
-const block = await indexerGrpcExplorerApi.fetchBlock(id)
+const block = await indexerGrpcExplorerApi.fetchBlock(id);
 
-console.log(block)
+console.log(block);
 ```
 
 - Get transactions
 
 ```ts
-import { IndexerGrpcExplorerApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcExplorerApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcExplorerApi = new IndexerGrpcExplorerApi(endpoints.explorer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcExplorerApi = new IndexerGrpcExplorerApi(endpoints.explorer);
 
-const after = 20 /* optional pagination parameter */
-const limit = 100 /* optional pagination parameter */
+const after = 20; /* optional pagination parameter */
+const limit = 100; /* optional pagination parameter */
 
 const transactions = await indexerGrpcExplorerApi.fetchTxs({
   after,
-  limit
-})
+  limit,
+});
 
-console.log(transactions)
+console.log(transactions);
 ```
 
 - Get ibc transfer transactions
 
 ```ts
-import { IndexerGrpcExplorerApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcExplorerApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcExplorerApi = new IndexerGrpcExplorerApi(endpoints.explorer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcExplorerApi = new IndexerGrpcExplorerApi(endpoints.explorer);
 
-const sender = 'osmo...'
-const receiver = 'inj...'
+const sender = "osmo...";
+const receiver = "inj...";
 
 const ibcTransactions = await indexerGrpcExplorerApi.fetchIBCTransferTxs({
   sender,
-  receiver
-})
+  receiver,
+});
 
-console.log(ibcTransactions)
+console.log(ibcTransactions);
 ```
 
 ### Using HTTP REST
@@ -211,268 +219,301 @@ console.log(ibcTransactions)
 - get a block and details
 
 ```ts
-import { IndexerRestExplorerApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerRestExplorerApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerRestExplorerApi = new IndexerRestExplorerApi(`${endpoints.explorer}/api/explorer/v1`)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerRestExplorerApi = new IndexerRestExplorerApi(
+  `${endpoints.explorer}/api/explorer/v1`
+);
 
-const blockHashHeight = 1
+const blockHashHeight = 1;
 
-const block = await indexerRestExplorerApi.fetchBlock(blockHashHeight)
+const block = await indexerRestExplorerApi.fetchBlock(blockHashHeight);
 
-console.log(block)
+console.log(block);
 ```
 
 - get blocks and details
 
 ```ts
-import { IndexerRestExplorerApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerRestExplorerApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerRestExplorerApi = new IndexerRestExplorerApi(`${endpoints.explorer}/api/explorer/v1`)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerRestExplorerApi = new IndexerRestExplorerApi(
+  `${endpoints.explorer}/api/explorer/v1`
+);
 
-const before = 200 /* optional pagination param */
-const limit = 100 /* optional pagination param */
+const before = 200; /* optional pagination param */
+const limit = 100; /* optional pagination param */
 
 const blocks = await indexerRestExplorerApi.fetchBlocks({
   before,
-  limit
-})
+  limit,
+});
 
-console.log(blocks)
+console.log(blocks);
 ```
 
 - get blocks with tx details
 
 ```ts
-import { IndexerRestExplorerApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerRestExplorerApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerRestExplorerApi = new IndexerRestExplorerApi(`${endpoints.explorer}/api/explorer/v1`)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerRestExplorerApi = new IndexerRestExplorerApi(
+  `${endpoints.explorer}/api/explorer/v1`
+);
 
-const before = 200 /* optional pagination param */
-const limit = 100 /* optional pagination param */
+const before = 200; /* optional pagination param */
+const limit = 100; /* optional pagination param */
 
 const blocks = await indexerRestExplorerApi.fetchBlocksWithTx({
   before,
-  limit
-})
+  limit,
+});
 
-console.log(blocks)
+console.log(blocks);
 ```
 
 - get transactions
 
 ```ts
-import { IndexerRestExplorerApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerRestExplorerApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerRestExplorerApi = new IndexerRestExplorerApi(`${endpoints.explorer}/api/explorer/v1`)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerRestExplorerApi = new IndexerRestExplorerApi(
+  `${endpoints.explorer}/api/explorer/v1`
+);
 
-const after = 200 /* optional pagination param */
-const limit = 100 /* optional pagination param */
-const fromNumber = 1 /* optional param */
-const toNumber = 100 /* optional param */
+const after = 200; /* optional pagination param */
+const limit = 100; /* optional pagination param */
+const fromNumber = 1; /* optional param */
+const toNumber = 100; /* optional param */
 
 const transactions = await indexerRestExplorerApi.fetchTransactions({
   after,
   limit,
   fromNumber,
-  toNumber
-})
+  toNumber,
+});
 
-console.log(transactions)
+console.log(transactions);
 ```
 
 - get transactions for an account
 
 ```ts
-import { IndexerRestExplorerApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerRestExplorerApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerRestExplorerApi = new IndexerRestExplorerApi(`${endpoints.explorer}/api/explorer/v1`)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerRestExplorerApi = new IndexerRestExplorerApi(
+  `${endpoints.explorer}/api/explorer/v1`
+);
 
-const account = 'inj...'
-const after = 200 /* optional pagination param */
-const limit = 100 /* optional pagination param */
-const fromNumber = 1 /* optional param */
-const toNumber = 100 /* optional param */
+const account = "inj...";
+const after = 200; /* optional pagination param */
+const limit = 100; /* optional pagination param */
+const fromNumber = 1; /* optional param */
+const toNumber = 100; /* optional param */
 
-const accountTransactions = await indexerRestExplorerApi.fetchAccountTransactions({
-  account,
-  params: {
+const accountTransactions =
+  await indexerRestExplorerApi.fetchAccountTransactions({
     account,
-    after,
-    limit,
-    fromNumber,
-    toNumber
-  }
-})
+    params: {
+      account,
+      after,
+      limit,
+      fromNumber,
+      toNumber,
+    },
+  });
 
-console.log(accountTransactions)
+console.log(accountTransactions);
 ```
 
 - get a tsx by hash
 
 ```ts
-import { IndexerRestExplorerApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerRestExplorerApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerRestExplorerApi = new IndexerRestExplorerApi(`${endpoints.explorer}/api/explorer/v1`)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerRestExplorerApi = new IndexerRestExplorerApi(
+  `${endpoints.explorer}/api/explorer/v1`
+);
 
-const txsHash = '...'
+const txsHash = "...";
 
-const transaction = await indexerRestExplorerApi.fetchTransaction(txsHash)
+const transaction = await indexerRestExplorerApi.fetchTransaction(txsHash);
 
-console.log(transaction)
+console.log(transaction);
 ```
 
 - get validators
 
 ```ts
-import { IndexerRestExplorerApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerRestExplorerApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerRestExplorerApi = new IndexerRestExplorerApi(`${endpoints.explorer}/api/explorer/v1`)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerRestExplorerApi = new IndexerRestExplorerApi(
+  `${endpoints.explorer}/api/explorer/v1`
+);
 
-const validators = await indexerRestExplorerApi.fetchValidators()
+const validators = await indexerRestExplorerApi.fetchValidators();
 
-console.log(validators)
+console.log(validators);
 ```
 
 - get validator uptime
 
 ```ts
-import { IndexerRestExplorerApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerRestExplorerApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerRestExplorerApi = new IndexerRestExplorerApi(`${endpoints.explorer}/api/explorer/v1`)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerRestExplorerApi = new IndexerRestExplorerApi(
+  `${endpoints.explorer}/api/explorer/v1`
+);
 
-const validatorAddress = 'injvalcons'
+const validatorAddress = "injvalcons";
 
-const validatorUptime = await indexerRestExplorerApi.fetchValidatorUptime(validatorAddress)
+const validatorUptime = await indexerRestExplorerApi.fetchValidatorUptime(
+  validatorAddress
+);
 
-console.log(validatorUptime)
+console.log(validatorUptime);
 ```
 
 - get a contract by contract address
 
 ```ts
-import { IndexerRestExplorerApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerRestExplorerApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerRestExplorerApi = new IndexerRestExplorerApi(`${endpoints.explorer}/api/explorer/v1`)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerRestExplorerApi = new IndexerRestExplorerApi(
+  `${endpoints.explorer}/api/explorer/v1`
+);
 
-const contractAddress = 'inj...'
+const contractAddress = "inj...";
 
-const contract = await indexerRestExplorerApi.fetchContract(contractAddress)
+const contract = await indexerRestExplorerApi.fetchContract(contractAddress);
 
-console.log(contract)
+console.log(contract);
 ```
 
 - get contracts
 
 ```ts
-import { IndexerRestExplorerApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerRestExplorerApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerRestExplorerApi = new IndexerRestExplorerApi(`${endpoints.explorer}/api/explorer/v1`)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerRestExplorerApi = new IndexerRestExplorerApi(
+  `${endpoints.explorer}/api/explorer/v1`
+);
 
-const limit = 100 /* optional pagination param */
-const skip = 50 /* optional pagination param */
+const limit = 100; /* optional pagination param */
+const skip = 50; /* optional pagination param */
 
 const contracts = await indexerRestExplorerApi.fetchContracts({
   limit,
-  skip
-})
+  skip,
+});
 
-console.log(contracts)
+console.log(contracts);
 ```
 
 - get contract transactions
 
 ```ts
-import { IndexerRestExplorerApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerRestExplorerApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerRestExplorerApi = new IndexerRestExplorerApi(`${endpoints.explorer}/api/explorer/v1`)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerRestExplorerApi = new IndexerRestExplorerApi(
+  `${endpoints.explorer}/api/explorer/v1`
+);
 
-const contractAddress = 'inj...'
-const limit = 100 /* optional pagination param */
-const skip = 50 /* optional pagination param */
+const contractAddress = "inj...";
+const limit = 100; /* optional pagination param */
+const skip = 50; /* optional pagination param */
 
 const transactions = await indexerRestExplorerApi.fetchContractTransactions({
   contractAddress,
   params: {
     limit,
-    skip
-  }
-})
+    skip,
+  },
+});
 
-console.log(transactions)
+console.log(transactions);
 ```
 
 - get cosmwasm code details
 
 ```ts
-import { IndexerRestExplorerApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerRestExplorerApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerRestExplorerApi = new IndexerRestExplorerApi(`${endpoints.explorer}/api/explorer/v1`)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerRestExplorerApi = new IndexerRestExplorerApi(
+  `${endpoints.explorer}/api/explorer/v1`
+);
 
-const codeId = 1
+const codeId = 1;
 
-const codeDetails = await indexerRestExplorerApi.fetchWasmCode(codeId)
+const codeDetails = await indexerRestExplorerApi.fetchWasmCode(codeId);
 
-console.log(codeDetails)
+console.log(codeDetails);
 ```
 
 - get wasm codes and details
 
 ```ts
-import { IndexerRestExplorerApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerRestExplorerApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerRestExplorerApi = new IndexerRestExplorerApi(`${endpoints.explorer}/api/explorer/v1`)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerRestExplorerApi = new IndexerRestExplorerApi(
+  `${endpoints.explorer}/api/explorer/v1`
+);
 
-const limit = 100 /* optional pagination param */
-const fromNumber = 50 /* optional pagination param */
-const toNumber = 150 /* optional pagination param */
+const limit = 100; /* optional pagination param */
+const fromNumber = 50; /* optional pagination param */
+const toNumber = 150; /* optional pagination param */
 
 const codes = await indexerRestExplorerApi.fetchWasmCodes({
-    limit,
-    fromNumber,
-    toNumber
-})
+  limit,
+  fromNumber,
+  toNumber,
+});
 
-console.log(codes)
+console.log(codes);
 ```
 
 - get cw20 balances
 
 ```ts
-import { IndexerRestExplorerApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerRestExplorerApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerRestExplorerApi = new IndexerRestExplorerApi(`${endpoints.explorer}/api/explorer/v1`)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerRestExplorerApi = new IndexerRestExplorerApi(
+  `${endpoints.explorer}/api/explorer/v1`
+);
 
-const address = 'inj...'
+const address = "inj...";
 
-const cw20Balances = await indexerRestExplorerApi.fetchCW20BalancesNoThrow(address)
+const cw20Balances = await indexerRestExplorerApi.fetchCW20BalancesNoThrow(
+  address
+);
 
-console.log(cw20Balances)
+console.log(cw20Balances);
 ```

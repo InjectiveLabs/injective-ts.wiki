@@ -1,3 +1,5 @@
+## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+
 [![Wiki](https://img.shields.io/static/v1?label=Wiki&message=Documentation&color=blue)](https://github.com/InjectiveLabs/injective-ts/wiki)
 [![Total alerts](https://img.shields.io/lgtm/alerts/g/InjectiveLabs/injective-ts.svg?logo=lgtm&logoWidth=18)](https://lgtm.com/projects/g/InjectiveLabs/injective-ts/alerts/)
 [![Language grade: JavaScript](https://img.shields.io/lgtm/grade/javascript/g/InjectiveLabs/injective-ts.svg?logo=lgtm&logoWidth=18)](https://lgtm.com/projects/g/InjectiveLabs/injective-ts/context:javascript)
@@ -10,18 +12,19 @@ _Access Limitless DeFi Markets with Zero Barriers._
 
 ## Topics
 
-| Topic                                               | Description                                               |
-| --------------------------------------------------- | --------------------------------------------------------- |
-| [Getting Started](00GettingStarted)                 | 🥷🏻 Your journey starts here! 🥷🏻                           |
-| [Wallets](01Wallet)                                 | Wallet integrations and usage                             |
-| [Querying](02Querying)                              | Querying data from the chain/api                          |
-| [Transactions](03Transactions)                      | Preparing/Signing/Broadcasting transactions               |
-| [Core Modules](04CoreModules)                       | Injective Chain Modules and transaction examples          |
-| [Contracts](07Contracts)                            | Contracts execution/querying (TODO)                       |
-| [Bridge](05Bridge)                                  | Bridges to/from Injective                                 |
-| [Networks](06Networks)                              | Different Networks/environments on Injective              |
-| [Building a DEX](08BuildingADex)                    | Example series in building a dex on Injective             |
-| [Building UIs](09BuildingUIs)                       | Configuring different frameworks to start building on Injective |
+| Topic                               | Description                                                     |
+| ----------------------------------- | --------------------------------------------------------------- |
+| [Getting Started](00GettingStarted) | 🥷🏻 Your journey starts here! 🥷🏻                                 |
+| [Wallets](01Wallet)                 | Wallet integrations and usage                                   |
+| [Querying](02Querying)              | Querying data from the chain/api                                |
+| [Transactions](03Transactions)      | Preparing/Signing/Broadcasting transactions                     |
+| [Core Modules](04CoreModules)       | Injective Chain Modules and transaction examples                |
+| [Contracts](07Contracts)            | Contracts execution/querying (TODO)                             |
+| [Bridge](05Bridge)                  | Bridges to/from Injective                                       |
+| [Networks](06Networks)              | Different Networks/environments on Injective                    |
+| [Building a DEX](08BuildingADex)    | Example series in building a dex on Injective                   |
+| [Building UIs](09BuildingUIs)       | Configuring different frameworks to start building on Injective |
+
 ---
 
 ## Packages Overview

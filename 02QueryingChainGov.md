@@ -1,20 +1,21 @@
-Example code snippets to query the governance module on the chain.
+## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
 
+Example code snippets to query the governance module on the chain.
 
 ### Using gRPC
 
 - Get parameters such as the voting period, max depositing period, or tallying details
 
 ```ts
-import { ChainGrpcGovApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { ChainGrpcGovApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const chainGrpcGovApi = new ChainGrpcGovApi(endpoints.grpc)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const chainGrpcGovApi = new ChainGrpcGovApi(endpoints.grpc);
 
-const moduleParams = await chainGrpcGovApi.fetchModuleParams()
+const moduleParams = await chainGrpcGovApi.fetchModuleParams();
 
-console.log(moduleParams)
+console.log(moduleParams);
 ```
 
 - Get a list of proposals based on the status
@@ -41,17 +42,17 @@ console.log(proposals)
 - Get proposal details based on a proposals' id
 
 ```ts
-import { ChainGrpcGovApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { ChainGrpcGovApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const chainGrpcGovApi = new ChainGrpcGovApi(endpoints.grpc)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const chainGrpcGovApi = new ChainGrpcGovApi(endpoints.grpc);
 
-const proposalId = 123
+const proposalId = 123;
 
-const proposalDetails = await chainGrpcGovApi.fetchProposal(proposalId)
+const proposalDetails = await chainGrpcGovApi.fetchProposal(proposalId);
 
-console.log(proposalDetails)
+console.log(proposalDetails);
 ```
 
 - Get proposal deposits based on a proposals' id.
@@ -77,17 +78,17 @@ console.log(proposalDeposits)
 - Get proposal details based on a proposals' id
 
 ```ts
-import { ChainGrpcGovApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { ChainGrpcGovApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const chainGrpcGovApi = new ChainGrpcGovApi(endpoints.grpc)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const chainGrpcGovApi = new ChainGrpcGovApi(endpoints.grpc);
 
-const proposalId = 123
+const proposalId = 123;
 
-const proposalDetails = await chainGrpcGovApi.fetchProposal(proposalId)
+const proposalDetails = await chainGrpcGovApi.fetchProposal(proposalId);
 
-console.log(proposalDetails)
+console.log(proposalDetails);
 ```
 
 - Get proposal deposits based on a proposals' id

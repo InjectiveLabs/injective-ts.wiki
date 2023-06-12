@@ -1,3 +1,5 @@
+## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+
 The `exchange` module is the heart of the Injective Chain which enables fully decentralized spot and derivative exchange.
 It is the sine qua non module of the chain and integrates tightly with the `auction`, `insurance`, `oracle`, and `peggy` modules.
 
@@ -12,22 +14,26 @@ Let's explore (and provide examples) the Messages that the Exchange module expor
 This Message is used to send coins from the Bank module to a wallet's subaccount
 
 ```ts
-import { MsgDeposit, MsgBroadcasterWithPk, getEthereumAddress } from '@injectivelabs/sdk-ts'
-import { BigNumberInBase } from '@injectivelabs/utils'
-import { Network, getNetworkEndpoints } from '@injectivelabs/networks'
+import {
+  MsgDeposit,
+  MsgBroadcasterWithPk,
+  getEthereumAddress,
+} from "@injectivelabs/sdk-ts";
+import { BigNumberInBase } from "@injectivelabs/utils";
+import { Network, getNetworkEndpoints } from "@injectivelabs/networks";
 
-const privateKey = '0x...'
-const injectiveAddress = 'inj1...'
+const privateKey = "0x...";
+const injectiveAddress = "inj1...";
 
 const amount = {
-  denom: 'inj',
-  amount: new BigNumberInBase(1).toWei()
-}
+  denom: "inj",
+  amount: new BigNumberInBase(1).toWei(),
+};
 
-const ethereumAddress = getEthereumAddress(injectiveAddress)
-const subaccountIndex = 0
-const suffix = '0'.repeat(23) + subaccountIndex
-const subaccountId = ethereumAddress + suffix
+const ethereumAddress = getEthereumAddress(injectiveAddress);
+const subaccountIndex = 0;
+const suffix = "0".repeat(23) + subaccountIndex;
+const subaccountId = ethereumAddress + suffix;
 
 const msg = MsgDeposit.fromJSON({
   amount,
@@ -38,13 +44,13 @@ const msg = MsgDeposit.fromJSON({
 const txHash = await new MsgBroadcasterWithPk({
   privateKey,
   network: Network.Testnet,
-  endpoints: getNetworkEndpoints(Network.Testnet)
+  endpoints: getNetworkEndpoints(Network.Testnet),
 }).broadcast({
   msgs: msg,
   injectiveAddress,
-})
+});
 
-console.log(txHash)
+console.log(txHash);
 ```
 
 ### MsgWithdraw
@@ -52,22 +58,26 @@ console.log(txHash)
 This Message is used to send coins from the wallet's subaccount back to the users Bank funds
 
 ```ts
-import { MsgWithdraw, MsgBroadcasterWithPk, getEthereumAddress } from '@injectivelabs/sdk-ts'
-import { BigNumberInBase } from '@injectivelabs/utils'
-import { Network, getNetworkEndpoints } from '@injectivelabs/networks'
+import {
+  MsgWithdraw,
+  MsgBroadcasterWithPk,
+  getEthereumAddress,
+} from "@injectivelabs/sdk-ts";
+import { BigNumberInBase } from "@injectivelabs/utils";
+import { Network, getNetworkEndpoints } from "@injectivelabs/networks";
 
-const privateKey = '0x...'
-const injectiveAddress = 'inj1...'
+const privateKey = "0x...";
+const injectiveAddress = "inj1...";
 
 const amount = {
-  denom: 'inj',
-  amount: new BigNumberInBase(1).toWei()
-}
+  denom: "inj",
+  amount: new BigNumberInBase(1).toWei(),
+};
 
-const ethereumAddress = getEthereumAddress(injectiveAddress)
-const subaccountIndex = 0
-const suffix = '0'.repeat(23) + subaccountIndex
-const subaccountId = ethereumAddress + suffix
+const ethereumAddress = getEthereumAddress(injectiveAddress);
+const subaccountIndex = 0;
+const suffix = "0".repeat(23) + subaccountIndex;
+const subaccountId = ethereumAddress + suffix;
 
 const msg = MsgWithdraw.fromJSON({
   amount,
@@ -78,13 +88,13 @@ const msg = MsgWithdraw.fromJSON({
 const txHash = await new MsgBroadcasterWithPk({
   privateKey,
   network: Network.Testnet,
-  endpoints: getNetworkEndpoints(Network.Testnet)
+  endpoints: getNetworkEndpoints(Network.Testnet),
 }).broadcast({
   msgs: msg,
   injectiveAddress,
-})
+});
 
-console.log(txHash)
+console.log(txHash);
 ```
 
 ### MsgCreateSpotLimitOrder
@@ -96,63 +106,69 @@ import {
   MsgCreateSpotLimitOrder,
   MsgBroadcasterWithPk,
   getEthereumAddress,
-  getDerivativeMarketTensMultiplier
-} from '@injectivelabs/sdk-ts'
-import { BigNumberInBase, spotPriceToChainPriceToFixed, spotQuantityToChainQuantityToFixed } from '@injectivelabs/utils'
-import { Network, getNetworkEndpoints } from '@injectivelabs/networks'
+  getDerivativeMarketTensMultiplier,
+} from "@injectivelabs/sdk-ts";
+import {
+  BigNumberInBase,
+  spotPriceToChainPriceToFixed,
+  spotQuantityToChainQuantityToFixed,
+} from "@injectivelabs/utils";
+import { Network, getNetworkEndpoints } from "@injectivelabs/networks";
 
-const privateKey = '0x...'
-const injectiveAddress = 'inj1...'
-const feeRecipient = 'inj1...'
+const privateKey = "0x...";
+const injectiveAddress = "inj1...";
+const feeRecipient = "inj1...";
 const market = {
-  marketId: '0x...',
+  marketId: "0x...",
   baseDecimals: 18,
   quoteDecimals: 6,
-  minPriceTickSize: '', /* fetched from the chain */
-  minQuantityTickSize: '', /* fetched from the chain */
-  priceTensMultiplier: '', /** can be fetched from getDerivativeMarketTensMultiplier */
-  quantityTensMultiplier: '', /** can be fetched from getDerivativeMarketTensMultiplier */
-}
+  minPriceTickSize: "" /* fetched from the chain */,
+  minQuantityTickSize: "" /* fetched from the chain */,
+  priceTensMultiplier:
+    "" /** can be fetched from getDerivativeMarketTensMultiplier */,
+  quantityTensMultiplier:
+    "" /** can be fetched from getDerivativeMarketTensMultiplier */,
+};
 
 const order = {
   price: 1,
-  quantity: 1
-}
+  quantity: 1,
+};
 
-const ethereumAddress = getEthereumAddress(injectiveAddress)
-const subaccountIndex = 0
-const suffix = '0'.repeat(23) + subaccountIndex
-const subaccountId = ethereumAddress + suffix
+const ethereumAddress = getEthereumAddress(injectiveAddress);
+const subaccountIndex = 0;
+const suffix = "0".repeat(23) + subaccountIndex;
+const subaccountId = ethereumAddress + suffix;
 
 const msg = MsgCreateSpotLimitOrder.fromJSON({
   subaccountId,
   injectiveAddress,
-  orderType: 1, /* Buy */
+  orderType: 1 /* Buy */,
   price: spotPriceToChainPriceToFixed({
     value: order.price,
     tensMultiplier: market.priceTensMultiplier,
     baseDecimals: market.baseDecimals,
-    quoteDecimals: market.quoteDecimals
+    quoteDecimals: market.quoteDecimals,
   }),
   quantity: spotQuantityToChainQuantityToFixed({
     value: order.quantity,
     tensMultiplier: market.quantityTensMultiplier,
-    baseDecimals: market.baseDecimals
+    baseDecimals: market.baseDecimals,
   }),
   marketId: market.marketId,
   feeRecipient: feeRecipient,
-})
+});
 
 const txHash = await new MsgBroadcasterWithPk({
   privateKey,
   network: Network.Testnet,
-  endpoints: getNetworkEndpoints(Network.Testnet)
+  endpoints: getNetworkEndpoints(Network.Testnet),
 }).broadcast({
   msgs: msg,
   injectiveAddress,
-})
+});
 
-console.log(txHash)
+console.log(txHash);
 ```
 
 ### MsgCreateSpotMarketOrder
@@ -164,62 +180,68 @@ import {
   MsgCreateSpotMarketOrder,
   MsgBroadcasterWithPk,
   getEthereumAddress,
-  getDerivativeMarketTensMultiplier
-} from '@injectivelabs/sdk-ts'
-import { BigNumberInBase, spotPriceToChainPriceToFixed, spotQuantityToChainQuantityToFixed } from '@injectivelabs/utils'
-import { Network, getNetworkEndpoints } from '@injectivelabs/networks'
+  getDerivativeMarketTensMultiplier,
+} from "@injectivelabs/sdk-ts";
+import {
+  BigNumberInBase,
+  spotPriceToChainPriceToFixed,
+  spotQuantityToChainQuantityToFixed,
+} from "@injectivelabs/utils";
+import { Network, getNetworkEndpoints } from "@injectivelabs/networks";
 
-const privateKey = '0x...'
-const injectiveAddress = 'inj1...'
-const feeRecipient = 'inj1...'
+const privateKey = "0x...";
+const injectiveAddress = "inj1...";
+const feeRecipient = "inj1...";
 const market = {
-  marketId: '0x...',
+  marketId: "0x...",
   baseDecimals: 18,
   quoteDecimals: 6,
-  minPriceTickSize: '', /* fetched from the chain */
-  minQuantityTickSize: '', /* fetched from the chain */
-  priceTensMultiplier: '', /** can be fetched from getDerivativeMarketTensMultiplier */
-  quantityTensMultiplier: '', /** can be fetched from getDerivativeMarketTensMultiplier */
-}
+  minPriceTickSize: "" /* fetched from the chain */,
+  minQuantityTickSize: "" /* fetched from the chain */,
+  priceTensMultiplier:
+    "" /** can be fetched from getDerivativeMarketTensMultiplier */,
+  quantityTensMultiplier:
+    "" /** can be fetched from getDerivativeMarketTensMultiplier */,
+};
 const order = {
   price: 10,
-  quantity: 1
-}
+  quantity: 1,
+};
 
-const ethereumAddress = getEthereumAddress(injectiveAddress)
-const subaccountIndex = 0
-const suffix = '0'.repeat(23) + subaccountIndex
-const subaccountId = ethereumAddress + suffix
+const ethereumAddress = getEthereumAddress(injectiveAddress);
+const subaccountIndex = 0;
+const suffix = "0".repeat(23) + subaccountIndex;
+const subaccountId = ethereumAddress + suffix;
 
 const msg = MsgCreateSpotMarketOrder.fromJSON({
   subaccountId,
   injectiveAddress,
-  orderType: 1, /* Buy */
+  orderType: 1 /* Buy */,
   price: spotPriceToChainPriceToFixed({
     value: order.price,
     tensMultiplier: market.priceTensMultiplier,
     baseDecimals: market.baseDecimals,
-    quoteDecimals: market.quoteDecimals
+    quoteDecimals: market.quoteDecimals,
   }),
   quantity: spotQuantityToChainQuantityToFixed({
     value: order.quantity,
     tensMultiplier: market.quantityTensMultiplier,
-    baseDecimals: market.baseDecimals
+    baseDecimals: market.baseDecimals,
   }),
   marketId: market.marketId,
   feeRecipient: feeRecipient,
-})
+});
 
 const txHash = await new MsgBroadcasterWithPk({
   privateKey,
   network: Network.Testnet,
-  endpoints: getNetworkEndpoints(Network.Testnet)
+  endpoints: getNetworkEndpoints(Network.Testnet),
 }).broadcast({
   msgs: msg,
   injectiveAddress,
-})
+});
 
-console.log(txHash)
+console.log(txHash);
 ```
 
 ### MsgCreateDerivativeLimitOrder
@@ -380,52 +402,56 @@ import {
   MsgBatchUpdateOrders,
   MsgBroadcasterWithPk,
   getEthereumAddress,
-  getDerivativeMarketTensMultiplier
-} from '@injectivelabs/sdk-ts'
+  getDerivativeMarketTensMultiplier,
+} from "@injectivelabs/sdk-ts";
 import {
   BigNumberInBase,
   derivativePriceToChainPriceToFixed,
   derivativeQuantityToChainQuantityToFixed,
-  derivativeMarginToChainMarginToFixed
-} from '@injectivelabs/utils'
-import { Network, getNetworkEndpoints } from '@injectivelabs/networks'
+  derivativeMarginToChainMarginToFixed,
+} from "@injectivelabs/utils";
+import { Network, getNetworkEndpoints } from "@injectivelabs/networks";
 
-const privateKey = '0x...'
-const injectiveAddress = 'inj1...'
-const feeRecipient = 'inj1...'
+const privateKey = "0x...";
+const injectiveAddress = "inj1...";
+const feeRecipient = "inj1...";
 const derivativeMarket = {
-  marketId: '0x...',
+  marketId: "0x...",
   baseDecimals: 18,
   quoteDecimals: 6,
-  minPriceTickSize: '', /* fetched from the chain */
-  minQuantityTickSize: '', /* fetched from the chain */
-  priceTensMultiplier: '', /** can be fetched from getDerivativeMarketTensMultiplier */
-  quantityTensMultiplier: '', /** can be fetched from getDerivativeMarketTensMultiplier */
-}
+  minPriceTickSize: "" /* fetched from the chain */,
+  minQuantityTickSize: "" /* fetched from the chain */,
+  priceTensMultiplier:
+    "" /** can be fetched from getDerivativeMarketTensMultiplier */,
+  quantityTensMultiplier:
+    "" /** can be fetched from getDerivativeMarketTensMultiplier */,
+};
 const derivativeOrder = {
   price: 10,
   quantity: 1,
-  margin: 10
-}
+  margin: 10,
+};
 const spotMarket = {
-  marketId: '0x...',
+  marketId: "0x...",
   baseDecimals: 18,
   quoteDecimals: 6,
-  minPriceTickSize: '', /* fetched from the chain */
-  minQuantityTickSize: '', /* fetched from the chain */
-  priceTensMultiplier: '', /** can be fetched from getDerivativeMarketTensMultiplier */
-  quantityTensMultiplier: '', /** can be fetched from getDerivativeMarketTensMultiplier */
-}
+  minPriceTickSize: "" /* fetched from the chain */,
+  minQuantityTickSize: "" /* fetched from the chain */,
+  priceTensMultiplier:
+    "" /** can be fetched from getDerivativeMarketTensMultiplier */,
+  quantityTensMultiplier:
+    "" /** can be fetched from getDerivativeMarketTensMultiplier */,
+};
 const spotOrder = {
   price: 10,
   quantity: 1,
-  margin: 10
-}
+  margin: 10,
+};
 
-const ethereumAddress = getEthereumAddress(injectiveAddress)
-const subaccountIndex = 0
-const suffix = '0'.repeat(23) + subaccountIndex
-const subaccountId = ethereumAddress + suffix
+const ethereumAddress = getEthereumAddress(injectiveAddress);
+const subaccountIndex = 0;
+const suffix = "0".repeat(23) + subaccountIndex;
+const subaccountId = ethereumAddress + suffix;
 
 const msg = MsgBatchUpdateOrders.fromJSON({
   injectiveAddress,
@@ -469,13 +495,13 @@ const msg = MsgBatchUpdateOrders.fromJSON({
 const txHash = await new MsgBroadcasterWithPk({
   privateKey,
   network: Network.Testnet,
-  endpoints: getNetworkEndpoints(Network.Testnet)
+  endpoints: getNetworkEndpoints(Network.Testnet),
 }).broadcast({
   msgs: msg,
   injectiveAddress,
-})
+});
 
-console.log(txHash)
+console.log(txHash);
 ```
 
 ### MsgBatchCancelSpotOrders
@@ -483,23 +509,26 @@ console.log(txHash)
 This Message is used to batch cancel spot orders on the chain
 
 ```ts
-import { MsgBatchCancelSpotOrders, MsgBroadcasterWithPk } from '@injectivelabs/sdk-ts'
-import { Network, getNetworkEndpoints } from '@injectivelabs/networks'
+import {
+  MsgBatchCancelSpotOrders,
+  MsgBroadcasterWithPk,
+} from "@injectivelabs/sdk-ts";
+import { Network, getNetworkEndpoints } from "@injectivelabs/networks";
 
-const privateKey = '0x...'
-const injectiveAddress = 'inj1...'
+const privateKey = "0x...";
+const injectiveAddress = "inj1...";
 const orders = [
   {
-  marketId: '0x...',
-  subaccountId: '0x...',
-  orderHash: '0x...'
+    marketId: "0x...",
+    subaccountId: "0x...",
+    orderHash: "0x...",
   },
   {
-  marketId: '0x...',
-  subaccountId: '0x...',
-  orderHash: '0x...'
-  }
-]
+    marketId: "0x...",
+    subaccountId: "0x...",
+    orderHash: "0x...",
+  },
+];
 
 const messages = orders.map((order) =>
   MsgBatchCancelSpotOrders.fromJSON({
@@ -508,45 +537,49 @@ const messages = orders.map((order) =>
       {
         marketId: order.marketId,
         subaccountId: order.subaccountId,
-        orderHash: order.orderHash
-      }
-    ]
+        orderHash: order.orderHash,
+      },
+    ],
   })
-)
+);
 
 const txHash = await new MsgBroadcasterWithPk({
   privateKey,
   network: Network.Testnet,
-  endpoints: getNetworkEndpoints(Network.Testnet)
+  endpoints: getNetworkEndpoints(Network.Testnet),
 }).broadcast({
   msgs: messages,
   injectiveAddress,
-})
+});
 
-console.log(txHash)
+console.log(txHash);
 ```
 
 This Message is used to batch cancel spot orders on the chain
+
 ### MsgBatchCancelDerivativeOrders
 
 ```ts
-import { MsgBatchCancelDerivativeOrders, MsgBroadcasterWithPk } from '@injectivelabs/sdk-ts'
-import { Network, getNetworkEndpoints } from '@injectivelabs/networks'
+import {
+  MsgBatchCancelDerivativeOrders,
+  MsgBroadcasterWithPk,
+} from "@injectivelabs/sdk-ts";
+import { Network, getNetworkEndpoints } from "@injectivelabs/networks";
 
-const privateKey = '0x...'
-const injectiveAddress = 'inj1...'
+const privateKey = "0x...";
+const injectiveAddress = "inj1...";
 const orders = [
   {
-  marketId: '0x...',
-  subaccountId: '0x...',
-  orderHash: '0x...'
+    marketId: "0x...",
+    subaccountId: "0x...",
+    orderHash: "0x...",
   },
   {
-  marketId: '0x...',
-  subaccountId: '0x...',
-  orderHash: '0x...'
-  }
-]
+    marketId: "0x...",
+    subaccountId: "0x...",
+    orderHash: "0x...",
+  },
+];
 
 const messages = orders.map((order) =>
   MsgBatchCancelDerivativeOrders.fromJSON({
@@ -555,50 +588,45 @@ const messages = orders.map((order) =>
       {
         marketId: order.marketId,
         subaccountId: order.subaccountId,
-        orderHash: order.orderHash
-      }
-    ]
+        orderHash: order.orderHash,
+      },
+    ],
   })
-)
+);
 
 const txHash = await new MsgBroadcasterWithPk({
   privateKey,
   network: Network.Testnet,
-  endpoints: getNetworkEndpoints(Network.Testnet)
+  endpoints: getNetworkEndpoints(Network.Testnet),
 }).broadcast({
   msgs: messages,
   injectiveAddress,
-})
+});
 
-console.log(txHash)
+console.log(txHash);
 ```
-
 
 ### MsgRewardsOptOut
 
 This Message is used to opt out of the Trade & Earn program.
 
 ```ts
-import {
-  MsgRewardsOptOut,
-  MsgBroadcasterWithPk,
-} from '@injectivelabs/sdk-ts'
-import { Network, getNetworkEndpoints } from '@injectivelabs/networks'
+import { MsgRewardsOptOut, MsgBroadcasterWithPk } from "@injectivelabs/sdk-ts";
+import { Network, getNetworkEndpoints } from "@injectivelabs/networks";
 
-const privateKey = '0x...'
-const injectiveAddress = 'inj...'
+const privateKey = "0x...";
+const injectiveAddress = "inj...";
 
-const msg = MsgRewardsOptOut.fromJSON(
- { sender: injectiveAddress })
+const msg = MsgRewardsOptOut.fromJSON({ sender: injectiveAddress });
 
 const txHash = await new MsgBroadcasterWithPk({
   privateKey,
   network: Network.Testnet,
-  endpoints: getNetworkEndpoints(Network.Testnet)
+  endpoints: getNetworkEndpoints(Network.Testnet),
 }).broadcast({
   msgs: msg,
   injectiveAddress,
-})
+});
 
-console.log(txHash)
+console.log(txHash);
 ```

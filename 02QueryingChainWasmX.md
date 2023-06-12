@@ -1,3 +1,5 @@
+## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+
 Example code snippets to query the wasmX module on chain
 
 ### Using gRPC
@@ -5,27 +7,27 @@ Example code snippets to query the wasmX module on chain
 - Get parameters related to the wasmX module
 
 ```ts
-import { ChainGrpcWasmXApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { ChainGrpcWasmXApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const chainGrpcWasmXApi = new ChainGrpcWasmXApi(endpoints.grpc)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const chainGrpcWasmXApi = new ChainGrpcWasmXApi(endpoints.grpc);
 
-const moduleParams = await chainGrpcWasmXApi.fetchModuleParams()
+const moduleParams = await chainGrpcWasmXApi.fetchModuleParams();
 
-console.log(moduleParams)
+console.log(moduleParams);
 ```
 
 - Get the wasmX module state
 
 ```ts
-import { ChainGrpcWasmXApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { ChainGrpcWasmXApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const chainGrpcWasmXApi = new ChainGrpcWasmXApi(endpoints.grpc)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const chainGrpcWasmXApi = new ChainGrpcWasmXApi(endpoints.grpc);
 
-const moduleState = await chainGrpcWasmXApi.fetchModuleState()
+const moduleState = await chainGrpcWasmXApi.fetchModuleState();
 
-console.log(moduleState)
+console.log(moduleState);
 ```

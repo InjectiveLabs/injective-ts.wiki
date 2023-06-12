@@ -1,6 +1,8 @@
-Injective is not natively supported on the `@cosmjs` packages. It's highly recommended to use our `@injectivelabs` packages to interact with Injective. 
+## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
 
-If you are familiar with the `@cosmjs` packages we are exporting similar interfaces/classes that work exactly the same as the classes on `@cosmjs` but have support for Injective as well. 
+Injective is not natively supported on the `@cosmjs` packages. It's highly recommended to use our `@injectivelabs` packages to interact with Injective.
+
+If you are familiar with the `@cosmjs` packages we are exporting similar interfaces/classes that work exactly the same as the classes on `@cosmjs` but have support for Injective as well.
 
 ### Usage using Keplr
 
@@ -98,7 +100,7 @@ import { getStdFee } from "@injectivelabs/utils";
     denom: "inj",
     amount: "1000000000",
   };
-  
+
   const txResponse = await client.sendTokens(
     account.address,
     recipient,

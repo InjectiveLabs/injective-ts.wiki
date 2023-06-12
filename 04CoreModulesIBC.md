@@ -1,3 +1,5 @@
+## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+
 ### MsgTransfer
 
 This message is used to send coins from the sender's Bank module on Injective to the receiver's Bank module on another Cosmos chain through IBC, which is Cosmos's Inter-Blockchain Communication Protocol. Note that Injective only supports mainnet transfers across IBC for most networks.
@@ -97,7 +99,7 @@ const msg = MsgTransfer.fromJSON({
     revisionHeight: timeoutHeight.toNumber(),
     revisionNumber: parseInt(latestBlock.header.version.block, 10),
   },
-  amount
+  amount,
 });
 
 const privateKey = "0x...";

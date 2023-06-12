@@ -1,3 +1,5 @@
+## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+
 Example code snippets to stream from the indexer for spot market module related data.
 
 ### Using gRPC Stream
@@ -5,56 +7,60 @@ Example code snippets to stream from the indexer for spot market module related 
 - stream the spot orderbook
 
 ```ts
-import { IndexerGrpcSpotStream } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcSpotStream } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcSpotStream = new IndexerGrpcSpotStream(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcSpotStream = new IndexerGrpcSpotStream(endpoints.indexer);
 
-const marketIds = ['0x...']
+const marketIds = ["0x..."];
 
-const streamFn = indexerGrpcSpotStream.streamSpotOrderbookV2.bind(indexerGrpcSpotStream)
+const streamFn = indexerGrpcSpotStream.streamSpotOrderbookV2.bind(
+  indexerGrpcSpotStream
+);
 
 const callback = (orderbooks) => {
-  console.log(orderbooks)
-}
+  console.log(orderbooks);
+};
 
 const streamFnArgs = {
   marketIds,
-  callback
-}
+  callback,
+};
 
-streamFn(streamFnArgs)
+streamFn(streamFnArgs);
 ```
 
 - stream spot orders
 
 ```ts
-import { IndexerGrpcSpotsStream } from '@injectivelabs/sdk-ts'
-import { OrderSide } from '@injectivelabs/ts-types'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcSpotsStream } from "@injectivelabs/sdk-ts";
+import { OrderSide } from "@injectivelabs/ts-types";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcSpotStream = new IndexerGrpcSpotsStream(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcSpotStream = new IndexerGrpcSpotsStream(endpoints.indexer);
 
-const marketId = '0x...'
-const subaccountId = '0x...' /* optional param */
-const orderSide = OrderSide.Buy /* optional param */
+const marketId = "0x...";
+const subaccountId = "0x..."; /* optional param */
+const orderSide = OrderSide.Buy; /* optional param */
 
-const streamFn = indexerGrpcSpotStream.streamSpotOrders.bind(indexerGrpcSpotStream)
+const streamFn = indexerGrpcSpotStream.streamSpotOrders.bind(
+  indexerGrpcSpotStream
+);
 
 const callback = (orders) => {
-  console.log(orders)
-}
+  console.log(orders);
+};
 
 const streamFnArgs = {
   marketId,
   subaccountId,
   orderside,
-  callback
-}
+  callback,
+};
 
-streamFn(streamFnArgs)
+streamFn(streamFnArgs);
 ```
 
 - stream spot order history
@@ -63,25 +69,27 @@ streamFn(streamFnArgs)
 import {
   TradeDirection,
   TradeExecutionType,
-  IndexerGrpcSpotStream
-} from '@injectivelabs/sdk-ts'
-import { OrderSide } from '@injectivelabs/ts-types'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+  IndexerGrpcSpotStream,
+} from "@injectivelabs/sdk-ts";
+import { OrderSide } from "@injectivelabs/ts-types";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcSpotStream = new IndexerGrpcSpotStream(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcSpotStream = new IndexerGrpcSpotStream(endpoints.indexer);
 
-const marketId = '0x...' /* optional param */
-const subaccountId = '0x...' /* optional param */
-const orderTypes = [OrderSide.Buy] /* optional param */
-const executionTypes = [TradeExecutionType.Market] /* optional param */
-const direction = TradeDirection.Buy /* optional param*/
+const marketId = "0x..."; /* optional param */
+const subaccountId = "0x..."; /* optional param */
+const orderTypes = [OrderSide.Buy]; /* optional param */
+const executionTypes = [TradeExecutionType.Market]; /* optional param */
+const direction = TradeDirection.Buy; /* optional param*/
 
-const streamFn = indexerGrpcSpotStream.streamSpotOrderHistory.bind(indexerGrpcSpotStream)
+const streamFn = indexerGrpcSpotStream.streamSpotOrderHistory.bind(
+  indexerGrpcSpotStream
+);
 
 const callback = (orderHistory) => {
-  console.log(orderHistory)
-}
+  console.log(orderHistory);
+};
 
 const streamFnArgs = {
   marketId,
@@ -89,10 +97,10 @@ const streamFnArgs = {
   orderTypes,
   executionTypes,
   direction,
-  callback
-}
+  callback,
+};
 
-streamFn(streamFnArgs)
+streamFn(streamFnArgs);
 ```
 
 - stream spot trades
@@ -134,53 +142,53 @@ streamFn(streamFnArgs)
 - stream markets
 
 ```ts
-import {
-  IndexerGrpcSpotStream
-} from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcSpotStream } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcSpotStream = new IndexerGrpcSpotStream(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcSpotStream = new IndexerGrpcSpotStream(endpoints.indexer);
 
-const marketIds = ['0x...'] /* optional param */
+const marketIds = ["0x..."]; /* optional param */
 
-const streamFn = indexerGrpcSpotStream.streamSpotMarket.bind(indexerGrpcSpotStream)
+const streamFn = indexerGrpcSpotStream.streamSpotMarket.bind(
+  indexerGrpcSpotStream
+);
 
 const callback = (markets) => {
-  console.log(markets)
-}
+  console.log(markets);
+};
 
 const streamFnArgs = {
   marketIds,
-  callback
-}
+  callback,
+};
 
-streamFn(streamFnArgs)
+streamFn(streamFnArgs);
 ```
 
 - stream orderbook updates
 
 ```ts
-import {
-  IndexerGrpcSpotStream
-} from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcSpotStream } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcSpotStream = new IndexerGrpcSpotStream(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcSpotStream = new IndexerGrpcSpotStream(endpoints.indexer);
 
-const marketIds = ['0x...']
+const marketIds = ["0x..."];
 
-const streamFn = indexerGrpcSpotStream.streamDerivativeOrderbookUpdate.bind(indexerGrpcSpotStream)
+const streamFn = indexerGrpcSpotStream.streamDerivativeOrderbookUpdate.bind(
+  indexerGrpcSpotStream
+);
 
 const callback = (orderbookUpdates) => {
-  console.log(orderbookUpdates)
-}
+  console.log(orderbookUpdates);
+};
 
 const streamFnArgs = {
   marketIds,
-  callback
-}
+  callback,
+};
 
-streamFn(streamFnArgs)
+streamFn(streamFnArgs);
 ```

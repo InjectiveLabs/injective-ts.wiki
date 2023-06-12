@@ -1,3 +1,5 @@
+## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+
 Example code snippets to stream from the indexer for portfolio module related data.
 
 ### Using gRPC Stream
@@ -5,24 +7,28 @@ Example code snippets to stream from the indexer for portfolio module related da
 - stream an account's portfolio
 
 ```ts
-import { IndexerGrpcAccountPortfolioStream } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcAccountPortfolioStream } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcAccountPortfolioStream = new IndexerGrpcAccountPortfolioStream(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcAccountPortfolioStream = new IndexerGrpcAccountPortfolioStream(
+  endpoints.indexer
+);
 
-const accountAddress = 'inj...'
+const accountAddress = "inj...";
 
-const streamFn = indexerGrpcAccountPortfolioStream.streamAccountPortfolio.bind(indexerGrpcAccountPortfolioStream)
+const streamFn = indexerGrpcAccountPortfolioStream.streamAccountPortfolio.bind(
+  indexerGrpcAccountPortfolioStream
+);
 
 const callback = (portfolioResults) => {
-  console.log(portfolioResults)
-}
+  console.log(portfolioResults);
+};
 
 const streamFnArgs = {
   accountAddress,
-  callback
-}
+  callback,
+};
 
-streamFn(streamFnArgs)
+streamFn(streamFnArgs);
 ```

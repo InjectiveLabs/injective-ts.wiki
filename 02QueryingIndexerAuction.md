@@ -1,3 +1,5 @@
+## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+
 Example code snippets to query the indexer for auction module related data.
 
 ### Using gRPC
@@ -5,29 +7,29 @@ Example code snippets to query the indexer for auction module related data.
 - Get an auction based off the round
 
 ```ts
-import { IndexerGrpcAuctionApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcAuctionApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcAuctionApi = new IndexerGrpcAuctionApi(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcAuctionApi = new IndexerGrpcAuctionApi(endpoints.indexer);
 
-const round = 1
+const round = 1;
 
-const auction = await indexerGrpcAuctionApi.fetchAuction(round)
+const auction = await indexerGrpcAuctionApi.fetchAuction(round);
 
-console.log(auction)
+console.log(auction);
 ```
 
 - Get all auctions
 
 ```ts
-import { IndexerGrpcAuctionApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcAuctionApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcAuctionApi = new IndexerGrpcAuctionApi(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcAuctionApi = new IndexerGrpcAuctionApi(endpoints.indexer);
 
-const auction = await indexerGrpcAuctionApi.fetchAuctions()
+const auction = await indexerGrpcAuctionApi.fetchAuctions();
 
-console.log(auction)
+console.log(auction);
 ```

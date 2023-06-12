@@ -1,3 +1,5 @@
+## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+
 Example code snippets to query for chain node related data.
 
 ### Using HTTP REST
@@ -5,27 +7,27 @@ Example code snippets to query for chain node related data.
 - get latest block info
 
 ```ts
-import { ChainRestTendermintApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { ChainRestTendermintApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const chainRestTendermintApi = new ChainRestTendermintApi(endpoints.rest)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const chainRestTendermintApi = new ChainRestTendermintApi(endpoints.rest);
 
-const latestBlock = await chainRestTendermintApi.fetchLatestBlock()
+const latestBlock = await chainRestTendermintApi.fetchLatestBlock();
 
-console.log(latestBlock)
+console.log(latestBlock);
 ```
 
 - get chain node info
 
 ```ts
-import { ChainRestTendermintApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { ChainRestTendermintApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const chainRestTendermintApi = new ChainRestTendermintApi(endpoints.rest)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const chainRestTendermintApi = new ChainRestTendermintApi(endpoints.rest);
 
-const nodeInfo = await chainRestTendermintApi.fetchNodeInfo()
+const nodeInfo = await chainRestTendermintApi.fetchNodeInfo();
 
-console.log(nodeInfo)
+console.log(nodeInfo);
 ```

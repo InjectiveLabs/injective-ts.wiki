@@ -1,3 +1,5 @@
+## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+
 The `distribution` module is extended from the cosmos sdk [distribution module](https://github.com/InjectiveLabs/cosmos-sdk/tree/master/x/distribution), where delegator can withdraw their staking rewards from the validator.
 
 Distribution -> MsgWithdrawValidatorCommission
@@ -41,6 +43,7 @@ console.log(txHash);
 ```
 
 ## MsgWithdrawValidatorCommission
+
 This message is used to by the validator to withdraw the commission earned.
 
 ```ts

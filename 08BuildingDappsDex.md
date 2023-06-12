@@ -1,20 +1,23 @@
-Within these short series we are going to showcase how easy it is to build a DEX on top of Injective. There is an open-sourced [DEX](https://github.com/InjectiveLabs/injective-dex) which everyone can reference and use to build on top of Injective. For those who want to start from scratch, this is the right place to start. 
+## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+
+Within these short series we are going to showcase how easy it is to build a DEX on top of Injective. There is an open-sourced [DEX](https://github.com/InjectiveLabs/injective-dex) which everyone can reference and use to build on top of Injective. For those who want to start from scratch, this is the right place to start.
 
 The series will include:
+
 - Setting up the API clients and environment,
-- Connecting to the Chain and the Indexer API, 
-- Connect to a user wallet and get their address, 
-- Fetching Spot and Derivative markets and their orderbooks, 
-- Placing market orders on both spot and a derivative market, 
+- Connecting to the Chain and the Indexer API,
+- Connect to a user wallet and get their address,
+- Fetching Spot and Derivative markets and their orderbooks,
+- Placing market orders on both spot and a derivative market,
 - View all positions for an Injective address.
 
 ## Setup
 
 First, configure your desired UI framework. You can find more details on the configuration [here](08BuildingDapps).
 
-To get started with the dex, we need to setup the API clients and the environment. To build our DEX we are going to [query](02Querying) data from both the Injective Chain and the Indexer API. In this example, we are going to use the existing **testnet** [environment](06Networks). 
+To get started with the dex, we need to setup the API clients and the environment. To build our DEX we are going to [query](02Querying) data from both the Injective Chain and the Indexer API. In this example, we are going to use the existing **testnet** [environment](06Networks).
 
-Let's first setup some of the classes we need to query the data. 
+Let's first setup some of the classes we need to query the data.
 
 ```ts
 // filename: Services.ts
@@ -22,33 +25,39 @@ import {
   ChainGrpcBankApi,
   IndexerGrpcSpotApi,
   IndexerGrpcDerivativesApi,
-} from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+} from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
 // Getting the pre-defined endpoints for the Testnet environment
 // (using TestnetK8s here because we want to use the Kubernetes infra)
-export const NETWORK = Network.TestnetK8s
-export const ENDPOINTS = getNetworkEndpoints(NETWORK)
+export const NETWORK = Network.TestnetK8s;
+export const ENDPOINTS = getNetworkEndpoints(NETWORK);
 
-export const chainBankApi = new ChainGrpcBankApi(ENDPOINTS.grpc)
-export const indexerSpotApi = new IndexerGrpcSpotApi(ENDPOINTS.indexer)
-export const indexerDerivativesApi = new IndexerGrpcDerivativesApi(ENDPOINTS.indexer)
+export const chainBankApi = new ChainGrpcBankApi(ENDPOINTS.grpc);
+export const indexerSpotApi = new IndexerGrpcSpotApi(ENDPOINTS.indexer);
+export const indexerDerivativesApi = new IndexerGrpcDerivativesApi(
+  ENDPOINTS.indexer
+);
 
-export const indexerSpotStream = new IndexerGrpcDerivativeStream(ENDPOINTS.indexer)
-export const indexerDerivativeStream = new IndexerGrpcDerivativeStream(ENDPOINTS.indexer)
+export const indexerSpotStream = new IndexerGrpcDerivativeStream(
+  ENDPOINTS.indexer
+);
+export const indexerDerivativeStream = new IndexerGrpcDerivativeStream(
+  ENDPOINTS.indexer
+);
 ```
 
-Then, we also need to setup a wallet connection to allow the user to connect to our DEX and start signing transactions. To make this happen we are going to use our `@injectivelabs/wallet-ts` package which allows users to connect with a various of different wallet providers and use them to sign transactions on Injective. 
+Then, we also need to setup a wallet connection to allow the user to connect to our DEX and start signing transactions. To make this happen we are going to use our `@injectivelabs/wallet-ts` package which allows users to connect with a various of different wallet providers and use them to sign transactions on Injective.
 
 ```ts
 // filename: Wallet.ts
-import { WalletStrategy, Wallet } from '@injectivelabs/wallet-ts'
-import { ChainId, EthereumChainId } from '@injectivelabs/ts-types'
+import { WalletStrategy, Wallet } from "@injectivelabs/wallet-ts";
+import { ChainId, EthereumChainId } from "@injectivelabs/ts-types";
 
-const chainId = ChainId.Testnet // The Injective Chain chainId
-const ethereumChainId = EthereumChainId.Goerli // The Ethereum Chain ID
+const chainId = ChainId.Testnet; // The Injective Chain chainId
+const ethereumChainId = EthereumChainId.Goerli; // The Ethereum Chain ID
 
-export const alchemyRpcEndpoint = `https://eth-goerli.alchemyapi.io/v2/${process.env.APP_ALCHEMY_GOERLI_KEY}`
+export const alchemyRpcEndpoint = `https://eth-goerli.alchemyapi.io/v2/${process.env.APP_ALCHEMY_GOERLI_KEY}`;
 
 export const walletStrategy = new WalletStrategy({
   chainId: CHAIN_ID,
@@ -56,76 +65,80 @@ export const walletStrategy = new WalletStrategy({
     rpcUrl: alchemyRpcEndpoint,
     ethereumChainId: ETHEREUM_CHAIN_ID,
   },
-})
+});
 ```
 
-If we don't want to use Ethereum native wallets, just omit the `ethereumOptions` within the `WalletStrategy` constructor. 
+If we don't want to use Ethereum native wallets, just omit the `ethereumOptions` within the `WalletStrategy` constructor.
 
-Finally, to do the whole transaction flow (prepare + sign + broadcast) on Injective we are going to use the [MsgBroadcaster](03TransactionsMsgBroadcaster) class. 
+Finally, to do the whole transaction flow (prepare + sign + broadcast) on Injective we are going to use the [MsgBroadcaster](03TransactionsMsgBroadcaster) class.
 
 ```ts
 // filename: MsgBroadcaster.ts
-import { MsgBroadcaster } from '@injectivelabs/wallet-ts'
-import { walletStrategy } from './Wallet.ts'
-import { NETWORK } from './Services.ts'
+import { MsgBroadcaster } from "@injectivelabs/wallet-ts";
+import { walletStrategy } from "./Wallet.ts";
+import { NETWORK } from "./Services.ts";
 
 export const msgBroadcaster = new MsgBroadcaster({
   walletStrategy,
   network: NETWORK,
-})
+});
 ```
 
 ## Connect to the user's wallet
 
-Since we are using the `WalletStrategy` to handle the connection with the user's wallet, we can use its methods to handle some use cases like getting the user's addresses, sign/broadcast a transaction, etc. To find out more about the wallet strategy, you can explore the [documentation](01WalletStrategy) interface and the method the `WalletStrategy` offers. 
+Since we are using the `WalletStrategy` to handle the connection with the user's wallet, we can use its methods to handle some use cases like getting the user's addresses, sign/broadcast a transaction, etc. To find out more about the wallet strategy, you can explore the [documentation](01WalletStrategy) interface and the method the `WalletStrategy` offers.
 
-Note: We can switch between the "active" wallet within the `WalletStrategy` using the `setWallet` method. 
+Note: We can switch between the "active" wallet within the `WalletStrategy` using the `setWallet` method.
 
 ```ts
 // filename: WalletConnection.ts
-import { WalletException, UnspecifiedErrorCode, ErrorType } from '@injectivelabs/exceptions'
-import { Wallet } from '@injectivelabs/wallet-ts'
-import { walletStrategy } from './Wallet.ts'
+import {
+  WalletException,
+  UnspecifiedErrorCode,
+  ErrorType,
+} from "@injectivelabs/exceptions";
+import { Wallet } from "@injectivelabs/wallet-ts";
+import { walletStrategy } from "./Wallet.ts";
 
 export const getAddresses = async (wallet: Wallet): Promise<string[]> => {
-  walletStrategy.setWallet(wallet)
+  walletStrategy.setWallet(wallet);
 
-  const addresses = await walletStrategy.getAddresses()
+  const addresses = await walletStrategy.getAddresses();
 
   if (addresses.length === 0) {
     throw new WalletException(
-      new Error('There are no addresses linked in this wallet.'),
+      new Error("There are no addresses linked in this wallet."),
       {
         code: UnspecifiedErrorCode,
-        type: ErrorType.WalletError
+        type: ErrorType.WalletError,
       }
-    )
+    );
   }
 
   if (!addresses.every((address) => !!address)) {
     throw new WalletException(
-      new Error('There are no addresses linked in this wallet.'),
+      new Error("There are no addresses linked in this wallet."),
       {
         code: UnspecifiedErrorCode,
-        type: ErrorType.WalletError
+        type: ErrorType.WalletError,
       }
-    )
+    );
   }
 
   // If we are using Ethereum native wallets the 'addresses' are the hex addresses
   // If we are using Cosmos native wallets the 'addresses' are bech32 injective addresses,
-  return addresses
-}
+  return addresses;
+};
 ```
 
-## Querying 
+## Querying
 
 After the initial setup is done, let's see how to query (and stream) markets from the IndexerAPI, as well as user's balances from the chain directly.
 
 ```ts
 // filename: Query.ts
 import  { getDefaultSubaccountId, OrderbookWithSequence } from '@injectivelabs/sdk-ts'
-import { 
+import {
   chainBankApi,
   indexerSpotApi,
   indexerSpotStream,
@@ -152,7 +165,7 @@ export const fetchBankBalances = async (injectiveAddress: string) => {
 }
 
 export const streamDerivativeMarketOrderbook = async (
-  marketId: string, 
+  marketId: string,
   ) => {
   const streamOrderbookUpdates = indexerDerivativesStream.streamDerivativeOrderbookUpdate.bind(indexerDerivativesStream)
   const callback = (orderbookUpdate) => {
@@ -166,7 +179,7 @@ export const streamDerivativeMarketOrderbook = async (
 }
 
 export const streamSpotMarketOrderbook = async (
-  marketId: string, 
+  marketId: string,
   ) => {
   const streamOrderbookUpdates = indexerSpotsStream.streamSpotOrderbookUpdate.bind(indexerSpotsStream)
   const callback = (orderbookUpdate) => {
@@ -182,23 +195,23 @@ export const streamSpotMarketOrderbook = async (
 
 Once we have these functions we can call them anywhere in our application (usually the centralized state management services like Pinia in Nuxt, or Context providers in React, etc).
 
-## Transactions 
+## Transactions
 
 Finally, let's make some transactions. For this example, we are going to:
 
-1. Send assets from one address to another, 
+1. Send assets from one address to another,
 2. Make a spot limit order,
-3. Make a derivative market order. 
+3. Make a derivative market order.
 
 ```ts
 // filename: Transactions.ts
 import { BigNumberInWei } from '@injectivelabs/utils'
-import { 
-  MsgSend, 
+import {
+  MsgSend,
   MsgCreateSpotLimitOrder,
-  spotPriceToChainPriceToFixed, 
+  spotPriceToChainPriceToFixed,
   MsgCreateDerivativeMarketOrder,
-  spotQuantityToChainQuantityToFixed 
+  spotQuantityToChainQuantityToFixed
 } from '@injectivelabs/sdk-ts'
 
 // used to send assets from one address to another
@@ -286,7 +299,7 @@ export const makeMsgCreateDerivativeMarketOrder = ({
       tensMultiplier: market.priceTensMultiplier,
       quoteDecimals: market.quoteDecimals
     }),
-    quantity: derivativeQuantityToChainQuantityToFixed({ 
+    quantity: derivativeQuantityToChainQuantityToFixed({
       value: order.quantity,
       tensMultiplier: market.quantityTensMultiplier,
     }),
@@ -314,6 +327,6 @@ const response = await msgBroadcaster({
 console.log(response)
 ```
 
-## Final Thoughts 
+## Final Thoughts
 
-What's left for you is to build a nice UI around the business logic explained above :) 
+What's left for you is to build a nice UI around the business logic explained above :)

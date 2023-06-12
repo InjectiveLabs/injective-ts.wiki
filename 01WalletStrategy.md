@@ -1,3 +1,5 @@
+## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+
 The main purpose of the `@injectivelabs/wallet-ts` is to offer developers a way to have different wallet implementations on Injective. All of these wallets implementations are exposing the same `ConcreteStrategy` interface which means that users can just use these methods without the need to know the underlying implementation for specific wallets as they are abstracted away.
 
 To start, you have to make an instance of the `WalletStrategy` class which gives you the ability to use different wallets out of the box. You can switch the current wallet that is used by using the `setWallet` method on the `walletStrategy` instance.
@@ -11,26 +13,23 @@ Lets have a look at the methods that `WalletStrategy` strategy exposes and what 
 - `signTransaction` signs a transaction using the corresponding wallet type method (`signCosmosTransaction` for Cosmos native wallets, `signEip712TypedData` for Ethereum native wallets)
 
 - `sendTransaction` signs a transaction using the corresponding wallet type method (needs a `sentryEndpoint` passed to the options if we wanna use it on Ethereum native wallets - explanation can be found below)
-  
 - `getWalletDeviceType` returns the wallet connection type (mobile, browser, hardware),
-  
-**Cosmos native wallets:** 
+
+**Cosmos native wallets:**
 
 - `signCosmosTransaction` signs an Injective transaction using the connected wallet strategy,
-  
 - `getPublicKey` get the public key for the Cosmos native wallet strategies,
 
 **Ethereum native wallets:**
 
-- `getEthereumChainId`  get the chain id for the Ethereum native wallet strategies,
-  
-- `signEip712TypedData`  signs an EIP712 typed data using the connected wallet strategy,
+- `getEthereumChainId` get the chain id for the Ethereum native wallet strategies,
+- `signEip712TypedData` signs an EIP712 typed data using the connected wallet strategy,
 
 - `sendEthereumTransaction` sends an Ethereum Web3 transaction using the connected wallet strategy,
 
 - `signEthereumTransaction` signs an Ethereum Web3 transaction using the connected wallet strategy,
 
-- `getEthereumTransactionReceipt`  get the transaction receipt for Ethereum native transactions for the wallet strategy,
+- `getEthereumTransactionReceipt` get the transaction receipt for Ethereum native transactions for the wallet strategy,
 
 ### Arguments
 
@@ -38,19 +37,19 @@ The arguments passed to the WalletStrategy have the following interface:
 
 ```ts
 export interface WalletStrategyEthereumOptions {
-  rpcUrl: string // rpc url needed **ONLY** the Ethereum native methods on the strategies
-  ethereumChainId: EthereumChainId // needed if you are signing EIP712 typed data using the Wallet Strategies
+  rpcUrl: string; // rpc url needed **ONLY** the Ethereum native methods on the strategies
+  ethereumChainId: EthereumChainId; // needed if you are signing EIP712 typed data using the Wallet Strategies
 }
 
 export interface EthereumWalletStrategyArgs {
-  chainId: ChainId // the Injective chain id 
-  ethereumOptions?: WalletStrategyEthereumOptions // optional, needed only if you are using Ethereum native wallets
-  disabledWallets?: Wallet[] // optional, needed if you wanna disable some wallets for being instantiated
-  wallet?: Wallet // optional, the initial wallet selected (defaults to Metamask if `ethereumOptions` are passed and Keplr if they are not)
+  chainId: ChainId; // the Injective chain id
+  ethereumOptions?: WalletStrategyEthereumOptions; // optional, needed only if you are using Ethereum native wallets
+  disabledWallets?: Wallet[]; // optional, needed if you wanna disable some wallets for being instantiated
+  wallet?: Wallet; // optional, the initial wallet selected (defaults to Metamask if `ethereumOptions` are passed and Keplr if they are not)
 }
 ```
 
-*Note:* When we wanna use the `sendTransaction` on Ethereum native wallets alongside the other options (chainId and address) we also need to pass a gRPC endpoint to a sentry to broadcast the transaction. This is needed because from Ethereum native wallets we don't have access to a `broadcastTx` method like we have on Keplr or Leap to broadcast the transaction using the wallet's abstraction so we have to broadcast it on the client side directly to the chain.
+_Note:_ When we wanna use the `sendTransaction` on Ethereum native wallets alongside the other options (chainId and address) we also need to pass a gRPC endpoint to a sentry to broadcast the transaction. This is needed because from Ethereum native wallets we don't have access to a `broadcastTx` method like we have on Keplr or Leap to broadcast the transaction using the wallet's abstraction so we have to broadcast it on the client side directly to the chain.
 
 ### Example usage
 

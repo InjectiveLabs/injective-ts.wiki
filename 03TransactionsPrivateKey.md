@@ -1,11 +1,13 @@
+## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+
 Every transaction on Injective follows the same flow. The flow consists of three steps: preparing, signing and broadcasting the transaction. Let's dive into each step separately and explain the process in-depth (including examples) so we can understand the whole transaction flow.
 
 ## Preparing a transaction
 
-First of, we need to prepare the transaction for signing. 
+First of, we need to prepare the transaction for signing.
 
 ```ts
-import { 
+import {
   MsgSend,
   PrivateKey,
   BaseAccount,
@@ -13,42 +15,42 @@ import {
   ChainRestAuthApi,
   createTransaction,
   ChainRestTendermintApi,
-} from '@injectivelabs/sdk-ts'
-import { DEFAULT_STD_FEE, DEFAULT_BLOCK_TIMEOUT_HEIGHT } from '@injectivelabs/utils'
-import { ChainId } from '@injectivelabs/ts-types'
-import { Network, getNetworkEndpoints } from '@injectivelabs/networks'
+} from "@injectivelabs/sdk-ts";
+import {
+  DEFAULT_STD_FEE,
+  DEFAULT_BLOCK_TIMEOUT_HEIGHT,
+} from "@injectivelabs/utils";
+import { ChainId } from "@injectivelabs/ts-types";
+import { Network, getNetworkEndpoints } from "@injectivelabs/networks";
 
-const privateKeyHash = ''
+const privateKeyHash = "";
 const privateKey = PrivateKey.fromHex(privateKeyHash);
 const injectiveAddress = privateKey.toBech32();
 const address = privateKey.toAddress();
 const pubKey = privateKey.toPublicKey().toBase64();
-const chainId = 'injective-1' /* ChainId.Mainnet */
-const restEndpoint = 'https://lcd.injective.network' /* getNetworkEndpoints(Network.Mainnet).rest */
+const chainId = "injective-1"; /* ChainId.Mainnet */
+const restEndpoint =
+  "https://lcd.injective.network"; /* getNetworkEndpoints(Network.Mainnet).rest */
 const amount = {
   amount: new BigNumberInBase(0.01).toWei().toFixed(),
   denom: "inj",
 };
 
 /** Account Details **/
-const chainRestAuthApi = new ChainRestAuthApi(
-  restEndpoint,
-)
+const chainRestAuthApi = new ChainRestAuthApi(restEndpoint);
 const accountDetailsResponse = await chainRestAuthApi.fetchAccount(
-  injectiveAddress,
-)
-const baseAccount = BaseAccount.fromRestApi(accountDetailsResponse)
-const accountDetails = baseAccount.toAccountDetails()
+  injectiveAddress
+);
+const baseAccount = BaseAccount.fromRestApi(accountDetailsResponse);
+const accountDetails = baseAccount.toAccountDetails();
 
 /** Block Details */
-const chainRestTendermintApi = new ChainRestTendermintApi(
-  restEndpoint,
-)
-const latestBlock = await chainRestTendermintApi.fetchLatestBlock()
-const latestHeight = latestBlock.header.height
+const chainRestTendermintApi = new ChainRestTendermintApi(restEndpoint);
+const latestBlock = await chainRestTendermintApi.fetchLatestBlock();
+const latestHeight = latestBlock.header.height;
 const timeoutHeight = new BigNumberInBase(latestHeight).plus(
-  DEFAULT_BLOCK_TIMEOUT_HEIGHT,
-)
+  DEFAULT_BLOCK_TIMEOUT_HEIGHT
+);
 
 /** Preparing the transaction */
 const msg = MsgSend.fromJSON({
@@ -66,7 +68,7 @@ const { txRaw, signBytes } = createTransaction({
   sequence: baseAccount.sequence,
   timeoutHeight: timeoutHeight.toNumber(),
   accountNumber: baseAccount.accountNumber,
-})
+});
 ```
 
 ## Signing a transaction
@@ -85,7 +87,7 @@ const signBytes = /* From the previous step */
 const signature = await privateKey.sign(Buffer.from(signBytes));
 ```
 
-## Broadcasting a transaction 
+## Broadcasting a transaction
 
 Once we have the signature ready, we need to broadcast the transaction to the Injective chain itself. After getting the signature from the second step, we need to include that signature in the signed transaction and broadcast it to the chain.
 
@@ -214,25 +216,24 @@ import { BigNumberInBase, DEFAULT_STD_FEE } from "@injectivelabs/utils";
     );
   }
 })();
-
 ```
 
 ## Example with MsgBroadcasterWithPk
 
-You can use the `MsgBroadcasterWithPk` class from the `@injectivelabs/sdk-ts` package which abstracts away most of the logic written above into a single class. 
+You can use the `MsgBroadcasterWithPk` class from the `@injectivelabs/sdk-ts` package which abstracts away most of the logic written above into a single class.
 
 ```ts
-import { MsgSend, MsgBroadcasterWithPk } from '@injectivelabs/sdk-ts'
-import { BigNumberInBase } from '@injectivelabs/utils'
-import { ChainId } from '@injectivelabs/ts-types'
-import { Network, getNetworkEndpoints } from '@injectivelabs/networks'
+import { MsgSend, MsgBroadcasterWithPk } from "@injectivelabs/sdk-ts";
+import { BigNumberInBase } from "@injectivelabs/utils";
+import { ChainId } from "@injectivelabs/ts-types";
+import { Network, getNetworkEndpoints } from "@injectivelabs/networks";
 
-const privateKey = '0x...'
-const injectiveAddress = 'inj1...'
+const privateKey = "0x...";
+const injectiveAddress = "inj1...";
 const amount = {
-  denom: 'inj',
-  amount: new BigNumberInBase(1).toWei()
-}
+  denom: "inj",
+  amount: new BigNumberInBase(1).toWei(),
+};
 const msg = MsgSend.fromJSON({
   amount,
   srcInjectiveAddress: injectiveAddress,
@@ -242,12 +243,11 @@ const msg = MsgSend.fromJSON({
 const txHash = await new MsgBroadcasterWithPk({
   privateKey,
   chainId: ChainId.Testnet,
-  endpoints: getNetworkEndpoints(Network.Testnet)
+  endpoints: getNetworkEndpoints(Network.Testnet),
 }).broadcast({
   msgs: msg,
   injectiveAddress,
-})
+});
 
-console.log(txHash)
+console.log(txHash);
 ```
-

@@ -1,3 +1,5 @@
+## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+
 Example code snippets to query the wasm module on chain
 
 ### Using gRPC
@@ -26,73 +28,75 @@ console.log(contractAccountsBalance)
 - Get info related to a contract
 
 ```ts
-import { ChainGrpcWasmApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { ChainGrpcWasmApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const chainGrpcWasmApi = new ChainGrpcWasmApi(endpoints.grpc)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const chainGrpcWasmApi = new ChainGrpcWasmApi(endpoints.grpc);
 
-const contractAddress = 'inj...'
+const contractAddress = "inj...";
 
-const contractInfo = await chainGrpcWasmApi.fetchContractInfo(contractAddress)
+const contractInfo = await chainGrpcWasmApi.fetchContractInfo(contractAddress);
 
-console.log(contractInfo)
+console.log(contractInfo);
 ```
 
 - Get contract history
 
 ```ts
-import { ChainGrpcWasmApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { ChainGrpcWasmApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const chainGrpcWasmApi = new ChainGrpcWasmApi(endpoints.grpc)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const chainGrpcWasmApi = new ChainGrpcWasmApi(endpoints.grpc);
 
-const contractAddress = 'inj...'
+const contractAddress = "inj...";
 
-const contractHistory = await chainGrpcWasmApi.fetchContractHistory(contractAddress)
+const contractHistory = await chainGrpcWasmApi.fetchContractHistory(
+  contractAddress
+);
 
-console.log(contractHistory)
+console.log(contractHistory);
 ```
 
 - Get the state of a smart contract
 
 ```ts
-import { ChainGrpcWasmApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { ChainGrpcWasmApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const chainGrpcWasmApi = new ChainGrpcWasmApi(endpoints.grpc)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const chainGrpcWasmApi = new ChainGrpcWasmApi(endpoints.grpc);
 
-const contractAddress = 'inj...'
-const query = '...'
+const contractAddress = "inj...";
+const query = "...";
 
 const contractState = await chainGrpcWasmApi.fetchSmartContractState({
   contractAddress,
-  query /* optional string query */
-})
+  query /* optional string query */,
+});
 
-console.log(contractState)
+console.log(contractState);
 ```
 
 - Get the raw state of a smart contract
 
 ```ts
-import { ChainGrpcWasmApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { ChainGrpcWasmApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const chainGrpcWasmApi = new ChainGrpcWasmApi(endpoints.grpc)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const chainGrpcWasmApi = new ChainGrpcWasmApi(endpoints.grpc);
 
-const contractAddress = 'inj...'
-const query = '...'
+const contractAddress = "inj...";
+const query = "...";
 
 const rawContractState = await chainGrpcWasmApi.fetchRawContractState({
   contractAddress,
-  query /* optional string query */
-})
+  query /* optional string query */,
+});
 
-console.log(rawContractState)
+console.log(rawContractState);
 ```
 
 - Get the codes associated with a contract
@@ -117,17 +121,17 @@ console.log(rawContractState)
 - Get info associated with a contract code
 
 ```ts
-import { ChainGrpcWasmApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { ChainGrpcWasmApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const chainGrpcWasmApi = new ChainGrpcWasmApi(endpoints.grpc)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const chainGrpcWasmApi = new ChainGrpcWasmApi(endpoints.grpc);
 
-const codeId = 1
+const codeId = 1;
 
-const codeDetails = await chainGrpcWasmApi.fetchContractCode(codeId)
+const codeDetails = await chainGrpcWasmApi.fetchContractCode(codeId);
 
-console.log(codeDetails)
+console.log(codeDetails);
 ```
 
 - Get the contracts associated with a code
@@ -149,5 +153,3 @@ const contracts = await chainGrpcWasmApi.fetchContractCodeContracts({
 
 console.log(contracts)
 ```
-
-

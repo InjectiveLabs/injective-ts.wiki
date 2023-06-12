@@ -1,3 +1,5 @@
+## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+
 Example code snippets to query the indexer for insurance fund module related data.
 
 ### Using gRPC
@@ -5,29 +7,35 @@ Example code snippets to query the indexer for insurance fund module related dat
 - Get redemptions for an injective address
 
 ```ts
-import { IndexerGrpcInsuranceFundApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcInsuranceFundApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcInsuranceFundApi = new IndexerGrpcInsuranceFundApi(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcInsuranceFundApi = new IndexerGrpcInsuranceFundApi(
+  endpoints.indexer
+);
 
-const injectiveAddress = 'inj...'
+const injectiveAddress = "inj...";
 
-const redemptions = await indexerGrpcInsuranceFundApi.fetchRedemptions({ injectiveAddress })
+const redemptions = await indexerGrpcInsuranceFundApi.fetchRedemptions({
+  injectiveAddress,
+});
 
-console.log(redemptions)
+console.log(redemptions);
 ```
 
 - Get insurance funds
 
 ```ts
-import { IndexerGrpcInsuranceFundApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcInsuranceFundApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcInsuranceFundApi = new IndexerGrpcInsuranceFundApi(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcInsuranceFundApi = new IndexerGrpcInsuranceFundApi(
+  endpoints.indexer
+);
 
-const insuranceFunds = await indexerGrpcInsuranceFundApi.fetchInsuranceFunds()
+const insuranceFunds = await indexerGrpcInsuranceFundApi.fetchInsuranceFunds();
 
-console.log(insuranceFunds)
+console.log(insuranceFunds);
 ```

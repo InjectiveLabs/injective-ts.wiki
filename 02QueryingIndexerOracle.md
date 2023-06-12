@@ -1,3 +1,5 @@
+## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+
 Example code snippets to query the indexer for oracle module related data.
 
 ### Using gRPC
@@ -5,35 +7,35 @@ Example code snippets to query the indexer for oracle module related data.
 - Get a list of oracles
 
 ```ts
-import { IndexerGrpcOracleApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcOracleApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcOracleApi = new IndexerGrpcOracleApi(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcOracleApi = new IndexerGrpcOracleApi(endpoints.indexer);
 
-const oracleList = await indexerGrpcOracleApi.fetchOracleList()
+const oracleList = await indexerGrpcOracleApi.fetchOracleList();
 
-console.log(oracleList)
+console.log(oracleList);
 ```
 
 - Get price from oracle
 
 ```ts
-import { IndexerGrpcOracleApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcOracleApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcOracleApi = new IndexerGrpcOracleApi(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcOracleApi = new IndexerGrpcOracleApi(endpoints.indexer);
 
-const baseSymbol = 'INJ'
-const quoteSymbol = 'USDT'
-const oracleType = 'bandibc' // primary oracle we use
+const baseSymbol = "INJ";
+const quoteSymbol = "USDT";
+const oracleType = "bandibc"; // primary oracle we use
 
 const oraclePrice = await indexerGrpcOracleApi.fetchOraclePriceNoThrow({
   baseSymbol,
   quoteSymbol,
-  oracleType
-})
+  oracleType,
+});
 
-console.log(oraclePrice)
+console.log(oraclePrice);
 ```

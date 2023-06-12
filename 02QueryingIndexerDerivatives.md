@@ -1,3 +1,5 @@
+## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+
 Example code snippets to query the indexer for derivative module related data.
 
 ### Using gRPC
@@ -5,78 +7,89 @@ Example code snippets to query the indexer for derivative module related data.
 - fetch markets
 
 ```ts
-import { IndexerGrpcDerivativesApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcDerivativesApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcDerivativesApi = new IndexerGrpcDerivativesApi(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcDerivativesApi = new IndexerGrpcDerivativesApi(
+  endpoints.indexer
+);
 
-const markets = await indexerGrpcDerivativesApi.fetchMarkets()
+const markets = await indexerGrpcDerivativesApi.fetchMarkets();
 
-console.log(markets)
+console.log(markets);
 ```
 
 - fetch market based on a market id
 
 ```ts
-import { IndexerGrpcDerivativesApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcDerivativesApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcDerivativesApi = new IndexerGrpcDerivativesApi(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcDerivativesApi = new IndexerGrpcDerivativesApi(
+  endpoints.indexer
+);
 
-const marketId = '0x...'
+const marketId = "0x...";
 
-const market = await indexerGrpcDerivativesApi.fetchMarket(marketId)
+const market = await indexerGrpcDerivativesApi.fetchMarket(marketId);
 
-console.log(market)
+console.log(market);
 ```
 
 - fetch binary options markets
 
 ```ts
-import { IndexerGrpcDerivativesApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcDerivativesApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcDerivativesApi = new IndexerGrpcDerivativesApi(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcDerivativesApi = new IndexerGrpcDerivativesApi(
+  endpoints.indexer
+);
 
+const binaryOptionsMarket =
+  await indexerGrpcDerivativesApi.fetchBinaryOptionsMarkets();
 
-const binaryOptionsMarket = await indexerGrpcDerivativesApi.fetchBinaryOptionsMarkets()
-
-console.log(binaryOptionsMarket)
+console.log(binaryOptionsMarket);
 ```
 
 - fetch binary options market based on market id
 
 ```ts
-import { IndexerGrpcDerivativesApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcDerivativesApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcDerivativesApi = new IndexerGrpcDerivativesApi(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcDerivativesApi = new IndexerGrpcDerivativesApi(
+  endpoints.indexer
+);
 
-const marketId = '0x...'
+const marketId = "0x...";
 
-const binaryOptionsMarket = await indexerGrpcDerivativesApi.fetchBinaryOptionsMarket(marketId)
+const binaryOptionsMarket =
+  await indexerGrpcDerivativesApi.fetchBinaryOptionsMarket(marketId);
 
-console.log(binaryOptionsMarket)
+console.log(binaryOptionsMarket);
 ```
 
 - fetch a market's orderbook based on market id
 
 ```ts
-import { IndexerGrpcDerivativesApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcDerivativesApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcDerivativesApi = new IndexerGrpcDerivativesApi(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcDerivativesApi = new IndexerGrpcDerivativesApi(
+  endpoints.indexer
+);
 
-const marketId = '0x...'
+const marketId = "0x...";
 
-const orderbook = await indexerGrpcDerivativesApi.fetchOrderbook(marketId)
+const orderbook = await indexerGrpcDerivativesApi.fetchOrderbook(marketId);
 
-console.log(orderbook)
+console.log(orderbook);
 ```
 
 - fetch a market's orders
@@ -302,33 +315,37 @@ console.log(subaccountTrades)
 - get orderbooks for multiple markets
 
 ```ts
-import { IndexerGrpcDerivativesApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcDerivativesApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcDerivativesApi = new IndexerGrpcDerivativesApi(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcDerivativesApi = new IndexerGrpcDerivativesApi(
+  endpoints.indexer
+);
 
-const marketIds = ['0x...']
+const marketIds = ["0x..."];
 
-const orderbooks = await indexerGrpcDerivativesApi.fetchOrderbooksV2(marketIds)
+const orderbooks = await indexerGrpcDerivativesApi.fetchOrderbooksV2(marketIds);
 
-console.log(orderbooks)
+console.log(orderbooks);
 ```
 
 - get orderbook for a market
 
 ```ts
-import { IndexerGrpcDerivativesApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcDerivativesApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcDerivativesApi = new IndexerGrpcDerivativesApi(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcDerivativesApi = new IndexerGrpcDerivativesApi(
+  endpoints.indexer
+);
 
-const marketId = '0x...'
+const marketId = "0x...";
 
-const orderbook = await indexerGrpcDerivativesApi.fetchOrderbookV2(marketId)
+const orderbook = await indexerGrpcDerivativesApi.fetchOrderbookV2(marketId);
 
-console.log(orderbook)
+console.log(orderbook);
 ```
 
 ### Using HTTP REST
@@ -336,29 +353,36 @@ console.log(orderbook)
 - get market summary, such as a history of prices and 24 hr volume
 
 ```ts
-import { IndexerRestDerivativesChronosApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerRestDerivativesChronosApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerRestDerivativesChronosApi = new IndexerRestDerivativesChronosApi(`${endpoints.chronos}/api/chronos/v1/derivative`)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerRestDerivativesChronosApi = new IndexerRestDerivativesChronosApi(
+  `${endpoints.chronos}/api/chronos/v1/derivative`
+);
 
-const marketId = '0x...'
+const marketId = "0x...";
 
-const marketSummary = await indexerRestDerivativesChronosApi.fetchMarketSummary(marketId)
+const marketSummary = await indexerRestDerivativesChronosApi.fetchMarketSummary(
+  marketId
+);
 
-console.log(marketSummary)
+console.log(marketSummary);
 ```
 
 - get all markets' summaries, such as a history of prices and 24 hr volume
 
 ```ts
-import { IndexerRestDerivativesChronosApi } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerRestDerivativesChronosApi } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerRestDerivativesChronosApi = new IndexerRestDerivativesChronosApi(`${endpoints.chronos}/api/chronos/v1/derivative`)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerRestDerivativesChronosApi = new IndexerRestDerivativesChronosApi(
+  `${endpoints.chronos}/api/chronos/v1/derivative`
+);
 
-const marketSummaries = await indexerRestDerivativesChronosApi.fetchMarketsSummary(marketId)
+const marketSummaries =
+  await indexerRestDerivativesChronosApi.fetchMarketsSummary(marketId);
 
-console.log(marketSummaries)
+console.log(marketSummaries);
 ```

@@ -1,3 +1,5 @@
+## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+
 There are 2 data sources that can be accessed through the `sdk-ts`:
 
 - The Injective chain itself through a sentry node,
@@ -16,11 +18,12 @@ For the 2 main data sources, there are abstraction classes that developers can u
 
 ## Topics
 
-| Topic                                                 | Description                                                  |
-| ----------------------------------------------------- | ------------------------------------------------------------ |
-| [Querying the Chain](02QueryingChain)                 | Querying data from the chain                                 |
-| [Querying the Indexer API](02QueryingAPI)             | Querying data from the Indexer API                           |
-| [Steaming from the Indexer API](02StreamingAPI)       | Streaming data from the Indexer API                           |
-| [Querying Ethereum from the Graph](02QueryingEthereum)       | Querying Ethereum via GraphQL                           |
-| [CosmWasm Query Payloads](02QueryingCosmWasm)       | Get payloads for CosmWasm queries                      |
+| Topic                                                  | Description                         |
+| ------------------------------------------------------ | ----------------------------------- |
+| [Querying the Chain](02QueryingChain)                  | Querying data from the chain        |
+| [Querying the Indexer API](02QueryingAPI)              | Querying data from the Indexer API  |
+| [Steaming from the Indexer API](02StreamingAPI)        | Streaming data from the Indexer API |
+| [Querying Ethereum from the Graph](02QueryingEthereum) | Querying Ethereum via GraphQL       |
+| [CosmWasm Query Payloads](02QueryingCosmWasm)          | Get payloads for CosmWasm queries   |
+
 ---

@@ -1,3 +1,5 @@
+## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+
 Example code snippets to stream from the indexer for subaccount related data.
 
 ### Using gRPC stream
@@ -5,24 +7,28 @@ Example code snippets to stream from the indexer for subaccount related data.
 - Stream a subaccount balance
 
 ```ts
-import { IndexerGrpcAccountStream } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcAccountStream } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcAccountStream = new IndexerGrpcAccountStream(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcAccountStream = new IndexerGrpcAccountStream(
+  endpoints.indexer
+);
 
-const subaccountId = '0x...'
+const subaccountId = "0x...";
 
-const streamFn = indexerGrpcAccountStream.streamSubaccountBalance.bind(indexerGrpcAccountStream)
+const streamFn = indexerGrpcAccountStream.streamSubaccountBalance.bind(
+  indexerGrpcAccountStream
+);
 
 const callback = (subaccountBalance) => {
-  console.log(subaccountBalance)
-}
+  console.log(subaccountBalance);
+};
 
 const streamFnArgs = {
   subaccountId,
-  callback
-}
+  callback,
+};
 
-streamFn(streamFnArgs)
+streamFn(streamFnArgs);
 ```

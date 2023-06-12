@@ -1,3 +1,5 @@
+## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+
 Example code snippets to stream from the indexer for auction module related data.
 
 ### Using gRPC Stream
@@ -5,21 +7,25 @@ Example code snippets to stream from the indexer for auction module related data
 - stream auction bids
 
 ```ts
-import { IndexerGrpcAuctionStream } from '@injectivelabs/sdk-ts'
-import { getNetworkEndpoints, Network } from '@injectivelabs/networks'
+import { IndexerGrpcAuctionStream } from "@injectivelabs/sdk-ts";
+import { getNetworkEndpoints, Network } from "@injectivelabs/networks";
 
-const endpoints = getNetworkEndpoints(Network.TestnetK8s)
-const indexerGrpcAuctionStream = new IndexerGrpcAuctionStream(endpoints.indexer)
+const endpoints = getNetworkEndpoints(Network.TestnetK8s);
+const indexerGrpcAuctionStream = new IndexerGrpcAuctionStream(
+  endpoints.indexer
+);
 
-const streamFn = indexerGrpcAuctionStream.streamBids.bind(indexerGrpcAuctionStream)
+const streamFn = indexerGrpcAuctionStream.streamBids.bind(
+  indexerGrpcAuctionStream
+);
 
 const callback = (bids) => {
-  console.log(bids)
-}
+  console.log(bids);
+};
 
 const streamFnArgs = {
-  callback
-}
+  callback,
+};
 
-streamFn(streamFnArgs)
+streamFn(streamFnArgs);
 ```

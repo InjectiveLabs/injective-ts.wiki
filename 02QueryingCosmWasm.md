@@ -1,3 +1,5 @@
+## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+
 ## Querying CosmWasm smart contracts
 
 We can retrieve data from the smart contract using it's query function with the ChainGrpcWasmApi `fetchSmartContractState` grpc function.
