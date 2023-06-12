@@ -1,4 +1,4 @@
-## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+### :warning: The Docs have been moved to [https://docs.ts.injective.network/core-modules](https://docs.ts.injective.network/core-modules)
 
 Within this section we are going to explore the core modules of the Injective chain and provide examples on how to make and broadcast transactions for each of the Messages defined on-chain.
 

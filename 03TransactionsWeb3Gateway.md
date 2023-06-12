@@ -1,4 +1,4 @@
-## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+### :warning: The Docs have been moved to [https://docs.ts.injective.network/transactions/web3-gateway](https://docs.ts.injective.network/transactions/web3-gateway)
 
 _Pre-requisite reading #1:_ [Transaction Lifecycle](https://docs.cosmos.network/main/basics/tx-lifecycle)
 

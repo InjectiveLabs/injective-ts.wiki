@@ -1,4 +1,4 @@
-## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+### :warning: The Docs have been moved to [https://docs.ts.injective.network/wallet/wallet-accounts](https://docs.ts.injective.network/wallet/wallet-accounts)
 
 Injective defines its own custom Account type that uses Ethereum's ECDSA secp256k1 curve for keys. This satisfies the [EIP84](https://github.com/ethereum/EIPs/issues/84) for full [BIP44](https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki) paths. The root HD path for Injective-based accounts is `m/44'/60'/0'/0.`
 

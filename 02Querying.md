@@ -1,4 +1,4 @@
-## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+### :warning: The Docs have been moved to [https://docs.ts.injective.network/querying](https://docs.ts.injective.network/querying)
 
 There are 2 data sources that can be accessed through the `sdk-ts`:
 

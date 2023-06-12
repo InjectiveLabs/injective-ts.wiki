@@ -1,4 +1,4 @@
-## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+### :warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-api/streaming/streaming-indexer-oracle](https://docs.ts.injective.network/querying/querying-api/streaming/streaming-indexer-oracle)
 
 Example code snippets to query the indexer for oracle module related data.
 

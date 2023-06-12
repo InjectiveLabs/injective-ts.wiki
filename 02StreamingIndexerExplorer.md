@@ -1,4 +1,4 @@
-## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+### :warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-api/streaming/streaming-indexer-explorer](https://docs.ts.injective.network/querying/querying-api/streaming/streaming-indexer-explorer)
 
 Example code snippets to stream from the indexer for explorer module related data.
 

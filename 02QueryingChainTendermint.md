@@ -1,4 +1,4 @@
-## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+### :warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-chain/querying-chain-tendermint](https://docs.ts.injective.network/querying/querying-chain/querying-chain-tendermint)
 
 Example code snippets to query for chain node related data.
 

@@ -1,4 +1,4 @@
-## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+### :warning: The Docs have been moved to [https://docs.ts.injective.network/readme/networks](https://docs.ts.injective.network/readme/networks)
 
 Building dApps on Injective requires being able to tap into different environments and networks where you can test your dApp with ease. As part of the `injective-ts` monorepo, we have the `@injectivelabs/networks` package which allows developers to easily access pre-defined environments to connect to different pieces of Injective.
 

@@ -1,4 +1,4 @@
-## Attention! The Docs have been moved to [https://docs.ts.injective.network/](https://docs.ts.injective.network/)
+### :warning: The Docs have been moved to [https://docs.ts.injective.network/querying/querying-chain/querying-chain-auction-module](https://docs.ts.injective.network/querying/querying-chain/querying-chain-auction-module)
 
 Example code snippets to query the auction module on the chain.
 
