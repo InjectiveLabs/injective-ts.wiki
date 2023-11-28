@@ -17,6 +17,7 @@ import {
   ChainRestTendermintApi,
   BaseAccount,
   DEFAULT_STD_FEE,
+  BroadcastModeKeplr,
   createTransaction,
 } from "@injectivelabs/sdk-ts";
 import {
@@ -106,7 +107,7 @@ Once we have the signature ready, we need to broadcast the transaction to the In
 
 ```ts
 import { ChainId } from '@injectivelabs/ts-types'
-import { getTxRawFromTxRawOrDirectSignResponse, TxRestClient } from '@injectivelabs/sdk-ts'
+import { BroadcastModeKeplr, getTxRawFromTxRawOrDirectSignResponse, TxRestClient } from '@injectivelabs/sdk-ts'
 import { Network, getNetworkEndpoints } from '@injectivelabs/networks'
 
 /**
@@ -135,7 +136,7 @@ const broadcastTx = async (chainId, txRaw) => {
   const result = await keplr.sendTx(
     chainId,
     txRaw.serializeBinary(),
-    BroadcastMode.Sync,
+    BroadcastModeKeplr.Sync,
   )
 
   if (!result || result.length === 0) {
@@ -211,8 +212,10 @@ const broadcastTx = async (chainId, txRaw) => {
   return Buffer.from(result).toString("hex");
 };
 
-const injectiveAddress = "inj1";
 const chainId = "injective-1"; /* ChainId.Mainnet */
+const { key } = await getKeplr(chainId);
+const pubKey = Buffer.from(key.pubKey).toString("base64");
+const injectiveAddress = key.bech32Address;
 const restEndpoint =
   "https://lcd.injective.network"; /* getNetworkEndpoints(Network.Mainnet).rest */
 const amount = {
